@@ -84,11 +84,11 @@ begin
 end;
 
 //AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A ESTADISTICAS (1).
-procedure busqueda_polizas_entre_fechas(var ap:t_archivo_polizas;reg_fecha_d,reg_fecha_h:reg_fecha;tipo:word;var tipo_cob:string; var contador:word);
+procedure busqueda_polizas_entre_fechas(var ap:t_archivo_polizas;reg_fecha_d,reg_fecha_h:reg_fecha;tipo:word; var contador:word);
         var
           i: cardinal;
           leido: t_reg_polizas;
-          aux_fvd_reg,aux_fvd1,aux_fvd2:string;
+          aux_fvd_reg,aux_fvd1,aux_fvd2,tipo_cob:string;
 
         begin
           contador:=0;
@@ -119,6 +119,8 @@ begin
     clrscr;
     gotoxy(46,2);
     writeln('------- ESTADISTICAS  -------');
+    gotoxy(52,4);
+    writeln('POLIZAS VENDIDAS');
     writeln('              DESDE: ',fvd.dia,'/',fvd.mes,'/',fvd.ano,'                                                       HASTA:',FVDH.dia,'/',FVDH.mes,'/',FVDH.ano);
     write('------------------------------------------------------------------------------------------------------------------------')
 end;
@@ -131,9 +133,16 @@ procedure mostrar_polizas_distribucion_FVD(var ap:t_archivo_polizas;FVD,FVDH:reg
            encabezado1(fvd,fvdh);
            for i:=1 to 5 do
              begin
-             busqueda_polizas_entre_fechas(ap,fvd,fvdh,i,tipo,cant_polizas);
-             gotoxy(46,5+i);
-             write('Polizas vendidas :', tipo,'= ',cant_polizas);
+               case i of
+                1:tipo:='TODO RIESGO';
+                2:tipo:='RESPONSABILIDAD CIVIL';
+                3:tipo:='INCENDIO Y ROBO TOTAL';
+                4:tipo:='INCENDIO Y ROBO TOTAL Y PARCIAL';
+                5:tipo:='TERCERO COMPLETO';
+               end;
+             busqueda_polizas_entre_fechas(ap,fvd,fvdh,i,cant_polizas);
+             gotoxy(38,8+i);
+             write('Polizas vendidas ', tipo,': ',cant_polizas);
              end;
            readkey;
 
@@ -145,13 +154,13 @@ procedure mostrar_polizas_distribucion_FVD(var ap:t_archivo_polizas;FVD,FVDH:reg
       tipo_cob:shortstring;
        begin
          clrscr;
-         gotoxy(25,8);
-         writeln('Ingrese la fehca de vigencia desde, de donde quiere filtrar los datos');
+         gotoxy(28,8);
+         writeln('Ingrese la fecha de inicio del período que desea consultar: ');
          ingresar_validar_fecha_completo_2(reg_fecha_d,1,1);
          ingresar_validar_fecha_completo_2(reg_fecha_d,2,1);
          ingresar_validar_fecha_completo_2(reg_fecha_d,3,1);
-         gotoxy(25,14);
-         writeln('Ingrese la fehca de vigencia desde, limite para la busqueda');//acomodar, no se como dar la instruccion
+         gotoxy(28,14);
+         writeln('Ingrese la fecha de fin del período que desea consultar:');
           ingresar_validar_fecha_completo_2(reg_fecha_h,1,11);
          ingresar_validar_fecha_completo_2(reg_fecha_h,2,11);
          ingresar_validar_fecha_completo_2(reg_fecha_h,3,11);
