@@ -3,7 +3,7 @@ unit menu;
 interface
   uses
     archivo_clientes,archivo_polizas, u_clientes,validaciones, menu_polizas,u_polizas, //, ARBOL, ESTADÍSTICAS
-    crt,sysutils,listados,u_arbol;
+    crt,sysutils,listados,u_arbol,u_estadisticas;
     //LISTADOS; //LLAMADA A TODAS LAS UNIT NECESARIAS
     procedure menu_principal;
 implementation
@@ -176,7 +176,7 @@ repeat
     '1': menu_clientes(arch_clientes,arbol_clientes,arbol_clientes_dni);
     '2': menu_poliza(arch_polizas,arch_clientes,arbol_polizas_activas,arbol_polizas_patente);
     '3': menu_listados(arch_clientes , arch_polizas,arbol_clientes_dni,arbol_polizas_activas,arbol_polizas_patente);
-    //'4': ESTADÍSTICAS (ARCH_CLIENTES,ARCH_POLIZAS);}
+    '4':menu_estadistica(arch_polizas,arch_clientes);
     else
       mensaje_opcion_invalida;
     end;
