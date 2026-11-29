@@ -405,6 +405,14 @@ begin
               readkey();
               NormVideo;
            end;
+           if not(control) then
+             begin
+                TextBackground(red);
+                gotoxy(35,12);
+                writeln('POLIZA INVALIDA. PULSE UNA TECLA PARA VOLVER A INGRESAR');
+                readkey();
+                NormVideo;
+             end;
   until control=true;
 end;
 //fecha ingresar validar

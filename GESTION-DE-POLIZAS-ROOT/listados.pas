@@ -359,30 +359,23 @@ procedure consulta_poliza(var ap:t_archivo_polizas ;var a:t_archivo_clientes);
             reg_clientes:t_reg_clientes;
             nombre,apellido:string;
               begin
-                ingresar_validar_poliza(poliza);
-                poliza_int:=StrToInt(poliza);
-                if (poliza_int<=filesize(ap)) then
-                  begin
-                    busqueda_poliza(ap,poliza_int,pos,enc);
-                    if (enc) then
-                      begin
-                        leer_dato_pol(ap,pos,reg_poliza);
-                        busqueda_dni(a,reg_poliza.dni,pos);  //misma variable pos que la busqueda anterior, no se si esta bien, creo que si;
-                        leer_dato(a,pos,reg_clientes);
-                        nombre:=reg_clientes.nombres;
-                        apellido:=reg_clientes.apellido;
-                        clrscr;
-                        mostrar_registro_pol_apynom(reg_poliza,nombre,apellido);
-                        readkey
-                      end
-                    else
-                      begin
-                        mensaje_poliza_no_encontrada;
-                      end;
-                  end
-                else
-                mensaje_poliza_no_encontrada
-end;
+                  ingresar_validar_poliza(poliza);
+                  poliza_int:=StrToInt(poliza);
+                  if (poliza_int<=filesize(ap)) and (poliza_int>0) then
+                    begin
+                      busqueda_poliza(ap,poliza_int,pos,enc);// siempre se va a encontrar
+                          leer_dato_pol(ap,pos,reg_poliza);
+                          busqueda_dni(a,reg_poliza.dni,pos);  //misma variable pos que la busqueda anterior, no se si esta bien, creo que si;
+                          leer_dato(a,pos,reg_clientes);
+                          nombre:=reg_clientes.nombres;
+                          apellido:=reg_clientes.apellido;
+                          clrscr;
+                          mostrar_registro_pol_apynom(reg_poliza,nombre,apellido);
+                          readkey;
+                    end
+                  else
+                  mensaje_poliza_no_encontrada
+                end;
 
 procedure menu_listados(var a:t_archivo_clientes ; var ap:t_archivo_polizas;var arbol_clientes,arbol_polizas,arbol_polizas_patente:T_PUNT_ARBOL);
 var res:string;
