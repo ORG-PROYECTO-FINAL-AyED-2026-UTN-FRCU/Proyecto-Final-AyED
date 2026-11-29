@@ -4,11 +4,11 @@ unit listados;
 
 interface
 uses
-  u_clientes,u_polizas,crt,ARCHIVO_POLIZAS,archivo_clientes,validaciones,unit_base_cola_dinamica,u_arbol,SysUtils;
-procedure menu_listados(var a:t_archivo_clientes ; var ap:t_archivo_polizas;var arbol_clientes,arbol_polizas,arbol_polizas_patente:T_PUNT_ARBOL);
+  u_clientes,u_polizas,crt,ARCHIVO_POLIZAS,archivo_clientes,validaciones,u_arbol,SysUtils,lista_soc_dinamica,unit_base_cola_dinamica;
+procedure menu_listados(var a:t_archivo_clientes ; var ap:t_archivo_polizas;var arbol_clientes,arbol_polizas_patente:T_PUNT_ARBOL);
 Procedure mostrar_dato_listado_clientes(var A:t_archivo_clientes;var arbol:T_PUNT_ARBOL);
 procedure Listado_clientes(var a:t_archivo_clientes; var reg:t_reg_clientes;var auxy:integer;var arbol:T_PUNT_ARBOL);
-procedure listado_de_polizas_vigentes (var a:t_archivo_polizas;var ac:t_archivo_clientes;var arbol_polizas,arbol_clientes:t_punt_arbol);
+procedure listado_de_polizas_vigentes (var a:t_archivo_polizas;var ac:t_archivo_clientes;var arbol_clientes:t_punt_arbol);
 
 implementation
 //listado clientes
@@ -35,12 +35,11 @@ end;
 procedure Listado_clientes(var a:t_archivo_clientes; var reg:t_reg_clientes;var auxy:integer;var arbol:T_PUNT_ARBOL);
 var
   pos,i:integer;
-  cola1:t_cola;
   dir:word;
+  cola1:t_cola;
 begin
  pos:=filesize(a);
  auxy:=3;
- crear_cola(cola1);
  inorden_listado_cliente(arbol,cola1);
  for i:=0 to (pos-1) do
      begin
@@ -270,7 +269,19 @@ begin
     gotoxy(x,y+5);
     write('TIPO DE COBERTURA: ',r.cobertura);
 end;
-procedure listado_de_polizas_vigentes (var a:t_archivo_polizas;var ac:t_archivo_clientes;var arbol_polizas,arbol_clientes:t_punt_arbol);
+procedure cargar_soc_poliza_vigente(var ap:t_archivo_polizas;var lista_soc:t_lista);
+          var
+           i:integer;
+           reg_polizas:t_reg_polizas;
+          begin
+            for i:=0 to filesize(ap)-1 do
+                begin
+                    leer_dato_pol(ap,i,reg_polizas);
+                    if reg_polizas.estado then
+                       cargar_soc(lista_soc,reg_polizas);
+                end;
+          end;
+procedure listado_de_polizas_vigentes (var a:t_archivo_polizas;var ac:t_archivo_clientes;var arbol_clientes:t_punt_arbol);
 var
   i,x,y:integer;
   cola1:t_cola;
@@ -280,18 +291,18 @@ var
   aux_reg_clientes:t_reg_clientes;
   nombre,apellido:string;
   dato_arbol_cliente:T_DATO_ARBOL;
+  lista_soc:t_lista;
 begin
    x:=1;              // X e Y sera para ubicar el gotoxy al mostrar
    y:=5;
-  crear_cola(cola1);
-  inorden_listado_cliente(arbol_polizas,cola1);  // DESCAGRA EL ARBOL EN UNA COLA( YA ORDENADO ), PARA DESPUES BUSCAR DE A UN DATO CON EL FOR, Y POSTERIORMENTE MOSTRARLO;
+  crear_lista(lista_soc);
+  cargar_soc_poliza_vigente(a,lista_soc);
   encabezado3;
-  for i:=1 to filesize(a) do
-    begin
-      if not(cola_vacia(cola1)) then
+  primero(lista_soc);
+  i:=1;
+      while not(fin(lista_soc)) do
         begin
-          desencolar(cola1,dir);
-          leer_dato_pol(a,dir,reg);
+          recuperar_soc(lista_soc,reg);
           PREORDEN(arbol_clientes,reg.dni,enc,dato_arbol_cliente);       // BUSCAMOS EL DATO FALTANTE (APYNOM) EN EL REG_CLIENTES;
           leer_dato(ac,dato_arbol_cliente.pos_arch,aux_reg_clientes);
           nombre:=aux_reg_clientes.nombres;
@@ -324,10 +335,11 @@ begin
               x:=1;
               y:=5;
             end;
+          siguiente(lista_soc);
+          i:=i+1;
         end;
+      readkey();
     end;
-  readkey();
-end;
 procedure consulta_patente(var a:t_archivo_polizas; var arbol_polizas_patente:T_PUNT_ARBOL);
 var
   patente:string;
@@ -377,7 +389,7 @@ procedure consulta_poliza(var ap:t_archivo_polizas ;var a:t_archivo_clientes);
                   mensaje_poliza_no_encontrada
                 end;
 
-procedure menu_listados(var a:t_archivo_clientes ; var ap:t_archivo_polizas;var arbol_clientes,arbol_polizas,arbol_polizas_patente:T_PUNT_ARBOL);
+procedure menu_listados(var a:t_archivo_clientes ; var ap:t_archivo_polizas;var arbol_clientes,arbol_polizas_patente:T_PUNT_ARBOL);
 var res:string;
   vc:boolean;
 begin
@@ -412,7 +424,7 @@ begin
          end;
      '3':
          begin
-           listado_de_polizas_vigentes(ap,a,arbol_polizas,arbol_clientes);
+           listado_de_polizas_vigentes(ap,a,arbol_clientes);
            vc:=True;
          end;
      '4':

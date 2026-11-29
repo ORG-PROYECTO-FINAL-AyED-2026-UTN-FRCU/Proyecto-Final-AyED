@@ -5,6 +5,7 @@ interface
   function validar_formato_cardinal(s: string; var num: cardinal): boolean;
   function Validar_ano(ano:integer): boolean;
   function ValidarDNI(dni:string): BOOLEAN;
+  function EsFechaMayor(f1, f2: reg_fecha1): boolean;
   function validar_formato_word(s: string; var num: word): boolean;
   function Validar_rango_fecha(var dato: word; min, max: word): boolean;
   function Validar_String(dato: string):boolean;
@@ -57,6 +58,23 @@ begin
   end;
 
   validar_formato_word := valido;
+end;
+ function EsFechaMayor(f1, f2: reg_fecha1): boolean;
+
+begin
+  if f1.ano > f2.ano then
+    EsFechaMayor := True
+  else
+    if f1.ano < f2.ano then
+    EsFechaMayor := False
+  else
+    if f1.mes > f2.mes then
+    EsFechaMayor := True
+  else
+    if f1.mes < f2.mes then
+    EsFechaMayor := False
+  else
+    EsFechaMayor := (f1.dia > f2.dia);
 end;
 
 
