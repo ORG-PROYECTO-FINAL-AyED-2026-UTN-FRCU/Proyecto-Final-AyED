@@ -117,6 +117,129 @@ procedure mostrar_polizas_distribucion_FVD(var ap:t_archivo_polizas;FVD,FVDH:reg
 
        end;
  //AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A ESTADISTICAS (2).
+ function calculo_porcentaje(var ap:t_archivo_polizas;ano:cardinal):real;
+          var
+            cant_polizas_vigentes_ano,cant_polizas_vigentes:word;
+            i:integer;
+            reg_pol:t_reg_polizas;
+          begin
+           cant_polizas_vigentes:=0;
+           cant_polizas_vigentes_ano:=0;
+            for i:=0 to filesize(ap)-1 do
+              begin
+                   leer_dato_pol(ap,i,reg_pol);
+                   if (reg_pol.estado) then
+                     begin
+                       cant_polizas_vigentes:=cant_polizas_vigentes+1;
+                       if (reg_pol.ano_vehiculo=ano) then
+                       cant_polizas_vigentes_ano:=cant_polizas_vigentes_ano+1;
+                     end;
+              end;
+            if filesize(ap)<>0 then
+            calculo_porcentaje:=cant_polizas_vigentes_ano*100/cant_polizas_vigentes;
+          end;
+ procedure porcentaje_de_cartera(var ap:t_archivo_polizas);
+  var
+   ano:cardinal;
+   porcentaje:real;
+ begin
+  writeln('Ingrese el año del vehiculo');
+  ingresar_ano(ano);
+  porcentaje:=calculo_porcentaje(ap,ano);
+  clrscr;
+  gotoxy(7,15);
+
+  write('La cantidad de polizas vigentes de vehiculos fabricados en ',ano,' sobre el total de polizas vigentes es: ');
+  textcolor(green);
+  writeln(porcentaje:0:2,'%');
+  normvideo;
+  textbackground(Blue);
+    gotoxy(35,20);
+    writeln('PRESIONE UNA TECLA PARA MOSTRAR NUEVAMENTE EL MENU');
+    readkey;
+    normvideo;
+ end;
+ //AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A ESTADISTICAS (3).
+procedure buscar_edades(var a:t_archivo_clientes;var menores_30,_30_a_menor_40,_40_a_menor_50,_50_a_menor_60,_60_a_mas,total_vigentes:word);
+          var
+           i,aux_edad:integer;
+           reg_clientes:t_reg_clientes;
+          begin
+              menores_30:=0;
+              _30_a_menor_40:=0;
+              _40_a_menor_50:=0;
+              _50_a_menor_60:=0;
+              _60_a_mas:=0;
+              total_vigentes:=0;
+              for i:=1 to filesize(a)-1 do
+                begin
+                  leer_dato(a,i,reg_clientes);
+                  aux_edad:=2026-reg_clientes.fecha_nacimiento.ano;
+                  if (reg_clientes.estado) then
+                  begin
+                     inc(total_vigentes);
+                    if (aux_edad<30) then
+                       Inc(menores_30)
+                       else
+                         if (aux_edad<50) then
+                           inc(_40_a_menor_50)
+                           else
+                             if (aux_edad<60) then
+                               inc(_50_a_menor_60)
+                               else
+                                 if (aux_edad>=60) then
+                                   inc(_60_a_mas);
+                  end;
+
+                end;
+          end;
+function porcentaje(var x,y:word):real;
+         begin
+           if y<>0 then
+           porcentaje:=x*100/y
+           else
+             porcentaje:=0;
+         end;
+procedure listado_estadistica_edad(var menores_30,_30_a_menor_40,_40_a_menor_50,_50_a_menor_60,_60_a_mas,total_vigentes:word);
+          begin
+            clrscr;
+            gotoxy(15,5);
+            write('Clientes menores de 30 años              :', menores_30,'            %');
+            textcolor(green);
+            writeln(porcentaje(menores_30,total_vigentes):0:2);
+            textcolor(lightgray);
+            gotoxy(15,7);
+            write('Clientes de 30 años a menores de 40 años :', _30_a_menor_40,'             %');
+            textcolor(green);
+            writeln(porcentaje(_30_a_menor_40,total_vigentes):0:2);
+            textcolor(lightgray);
+            gotoxy(15,9);
+            write('Clientes de 40 años a menores de 50 años :', _40_a_menor_50,'             %');
+            textcolor(green);
+            writeln(porcentaje(_40_a_menor_50,total_vigentes):0:2);
+            textcolor(lightgray);
+            gotoxy(15,11);
+            write('Clientes de 50 años a menores de 60 años :', _50_a_menor_60,'             ');
+            textcolor(green);
+            writeln('%',porcentaje(_50_a_menor_60,total_vigentes):0:2);
+            textcolor(lightgray);
+            gotoxy(15,13);
+            write('Clientes de 60 años o mas                :', _60_a_mas,'             %');
+            textcolor(green);
+            writeln(porcentaje(_60_a_mas,total_vigentes):0:2);
+            textcolor(lightgray);
+            readkey;
+          end;
+
+procedure DISTRIBUCION_CARTERA_EDAD(var a:t_archivo_clientes);
+          var i,ctt:integer;
+           menores_30,_30_a_menor_40,_40_a_menor_50,_50_a_menor_60,_60_a_mas,total_vigentes:word;
+          begin
+              buscar_edades(a,menores_30,_30_a_menor_40,_40_a_menor_50,_50_a_menor_60,_60_a_mas,total_vigentes);
+              listado_estadistica_edad(menores_30,_30_a_menor_40,_40_a_menor_50,_50_a_menor_60,_60_a_mas,total_vigentes);
+
+
+          end;
 
  procedure menu_estadistica(var Ap:t_archivo_polizas;var a:t_archivo_clientes);
            var
@@ -128,7 +251,7 @@ procedure mostrar_polizas_distribucion_FVD(var ap:t_archivo_polizas;FVD,FVDH:reg
                    gotoxy(35,12);
                    writeln('1: DISTRIBUCION(FECHA DE VIGENCIA DESDE)');
                    gotoxy(35,14);
-                   writeln('2:PORCENTAJE DE LA CARTERA DE POLIZAS VIGENTES');
+                   writeln('2: PORCENTAJE DE LA CARTERA DE POLIZAS VIGENTES');
                    gotoxy(35,16);
                    writeln('3:DISTRIBUCION DE LA CARTERA POR EDAD DE CONTRATANTE ');
                    gotoxy(35,18);
@@ -136,8 +259,8 @@ procedure mostrar_polizas_distribucion_FVD(var ap:t_archivo_polizas;FVD,FVDH:reg
                    res:=readkey;
                    case res of
                      '1':DISTRUBUCION_FVD(AP);
-                     //'2':PORCENTAJE_DE_CARTERA(AP);
-                     //'3':DISTRIBUCION_CARTERA_EDAD(AP,A);
+                     '2':PORCENTAJE_DE_CARTERA(AP);
+                     '3':DISTRIBUCION_CARTERA_EDAD(A);
                    else
                       mensaje_opcion_invalida;
                end;
