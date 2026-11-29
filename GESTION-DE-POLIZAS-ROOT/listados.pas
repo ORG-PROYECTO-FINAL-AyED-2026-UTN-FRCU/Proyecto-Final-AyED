@@ -282,7 +282,7 @@ var
   dato_arbol_cliente:T_DATO_ARBOL;
 begin
    x:=1;              // X e Y sera para ubicar el gotoxy al mostrar
-   y:=4;
+   y:=5;
   crear_cola(cola1);
   inorden_listado_cliente(arbol_polizas,cola1);  // DESCAGRA EL ARBOL EN UNA COLA( YA ORDENADO ), PARA DESPUES BUSCAR DE A UN DATO CON EL FOR, Y POSTERIORMENTE MOSTRARLO;
   encabezado3;
@@ -302,9 +302,9 @@ begin
               if x > 71 then
                 begin
                   x:=1;
-                  if y < 18 then
+                  if y < 22 then
                     begin
-                      y:=y+7;
+                      y:=y+8;
                       gotoxy(1,y-1);
                       write('------------------------------------------------------------------------------------------------------------------------')
                     end
@@ -322,7 +322,7 @@ begin
               clrscr;
               encabezado3;
               x:=1;
-              y:=6;
+              y:=5;
             end;
         end;
     end;
