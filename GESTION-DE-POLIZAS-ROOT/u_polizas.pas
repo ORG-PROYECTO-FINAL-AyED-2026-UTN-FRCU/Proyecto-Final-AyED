@@ -9,7 +9,7 @@ procedure abrir_crear_pol (var a:t_archivo_polizas);
 procedure leer_dato_pol (var a:t_archivo_polizas ; pos:cardinal ; var dato:t_reg_polizas);
 procedure guardar_registro_pol (var a:t_archivo_polizas ; pos:cardinal ; registro:t_reg_polizas);
 procedure mostrar_registro_pol (r:t_reg_polizas);
-procedure campo_valido_pol(var campo:string);
+procedure campo_valido_pol(var campo:char);
 //ingresar validar
 procedure menu_chevy(var modelo:shortstring);
 procedure menu_ford(var modelo:shortstring);
@@ -17,22 +17,22 @@ procedure menu_fiat(var modelo:shortstring);
 procedure menu_renault(var modelo:shortstring);
 procedure menu_vw(var modelo:shortstring);
 procedure ingresar_marca_modelo(var marca,modelo:shortstring);
-procedure ingresar_ano (var ano:cardinal );
+procedure ingresar_ano (var ano:cardinal);
 procedure ingreso_automatico_vig_hasta(var fecha_hasta,fecha_desde:reg_fecha1);
 procedure ingresar_validar_fecha_completo_pol(var reg: reg_fecha1; opc: BYTE; opc_mostrar:byte; ano_vehiculo:word);
 procedure ingresar_validar_patente(var patente:string);
 procedure ingresar_validar_poliza(var poliza:string);
 procedure ingresar_cobertura (var COBERTURA:shortstring);
 //procedure ingresar_poliza (var poliza:shortstring);
-//fin ingresar validar
-procedure modificar_registro_pol (var registro:t_reg_polizas; campo:string; dato_modificado,dato_modificado2:string;dato_modificado_cardinal:cardinal;dato_modificado_real:real;dato_modificado_fecha_desde,dato_modificado_fecha_hasta:reg_fecha1);
-procedure modificar_datos_pol(var arch_polizas:t_archivo_polizas ; campo:string ; var pos:longint);
+//fin ingresar validar);
 procedure carga_registro_pol (var r:t_reg_polizas ; dni_1:string;Patente_1:string;pos:integer);
 procedure busqueda_patente (var a: t_archivo_polizas; patente_buscada:string; var pos: longint);
 procedure busqueda_poliza (var a: t_archivo_polizas; poliza:integer; var pos: longint;var enc:boolean);
 procedure calcular_valores_pol (var r:t_reg_polizas);
 procedure mensaje_poliza_no_encontrada;
 procedure mensaje_patente_no_encontrada;
+procedure Confirmar_pol(var r:t_reg_polizas; var confirmar:boolean);
+procedure modificar_registro_pol (var Reg: t_reg_polizas; campo: char);
 implementation
 Procedure abrir_crear_pol(var a:t_archivo_polizas);
 begin
@@ -161,29 +161,29 @@ procedure mostrar_registro_pol (r:t_reg_polizas);
 begin
   with r do
     begin
-      gotoxy(35,10);
+      gotoxy(35,8);
       writeln('Poliza: ', numero_poliza);
-      gotoxy(35,11);
+      gotoxy(35,9);
       writeln('DNI: ', dni);
-      gotoxy(35,12);
+      gotoxy(35,10);
       writeln('Marca: ', marca);
-      gotoxy(35,13);
+      gotoxy(35,11);
       writeln('Modelo: ', modelo);
-      gotoxy(35,14);
+      gotoxy(35,12);
       writeln('Año del vehiculo: ', Ano_Vehiculo);
-      gotoxy(35,15);
+      gotoxy(35,13);
       writeln('Patente: ', patente);
-      gotoxy(35,16);
+      gotoxy(35,14);
       writeln('Suma asegurada: $', Suma_asegurada:0:2);
-      gotoxy(35,17);
+      gotoxy(35,15);
       writeln('Cobertura: ', cobertura);
-      gotoxy(35,18);
+      gotoxy(35,16);
       WriteLn('Vigencia desde: ', vigencia_desde.dia,'/',vigencia_desde.mes,'/',vigencia_desde.ano);
-      gotoxy(35,19);
+      gotoxy(35,17);
       WriteLn('Vigencia hasta: ', vigencia_hasta.dia,'/',vigencia_hasta.mes,'/',vigencia_hasta.ano);
-      gotoxy(35,20);
+      gotoxy(35,18);
       writeln('Valor de cuota: $', Valor_cuota:0:2);
-      gotoxy(35,21);
+      gotoxy(35,19);
       if estado = true then
          begin
               write('Estado: ');
@@ -200,7 +200,7 @@ begin
           end;
     end;
 end;
-procedure campo_valido_pol(var campo:string);
+procedure campo_valido_pol(var campo:char);
 var
   valido:boolean;
 begin
@@ -265,25 +265,6 @@ begin
   until es_valido;
 end;
 
-procedure modificar_registro_pol (var registro:t_reg_polizas; campo:string; dato_modificado,dato_modificado2:string;dato_modificado_cardinal:cardinal;dato_modificado_real:real;dato_modificado_fecha_desde,dato_modificado_fecha_hasta:reg_fecha1);
-begin
-  with registro do
-    begin
-      case campo of
-      '1':begin
-            marca:=dato_modificado;
-            modelo:=dato_modificado2;
-           end;
-      '2': ano_vehiculo:=dato_modificado_cardinal;
-      '3': cobertura:=dato_modificado;
-      '4':begin
-               vigencia_desde:=dato_modificado_fecha_desde;
-               vigencia_hasta:=dato_modificado_fecha_hasta;
-          end;
-      end;
-    end;
-end;
-
 
 // se precarga la fecha de vigencia hasta para 1 año despues.
 procedure ingreso_automatico_vig_hasta(var fecha_hasta,fecha_desde:reg_fecha1);
@@ -292,52 +273,6 @@ begin
      fecha_hasta.mes:= Fecha_desde.mes ;
      fecha_hasta.ano:=Fecha_desde.ano +1; // se le suma 1 para que se venza en un año exacto
 end;
-
-procedure modificar_datos_pol(var arch_polizas:t_archivo_polizas ; campo:string ; var pos:longint);
-var
-  registro_polizas : t_reg_polizas;
-  dato_modificado,dato_modificado2:shortstring;
-  dato_modificado_cardinal:cardinal;
-  dato_modificado_Real:real;
-  dato_modificado_fecha_hasta,dato_modificado_fecha_desde:reg_fecha1;
-  ano_vehiculo:word;
-begin
-  campo_valido_pol(campo);
-  leer_dato_pol(arch_polizas,pos,registro_polizas);
-  clrscr;
-  if campo <> '0' then
-    begin
-    case campo of
-    '1': begin          //marca  y modelo
-          gotoxy(35,10);
-          ingresar_marca_modelo(dato_modificado,dato_modificado2);
-         end;
-    '2': begin         //ano_vehiculo
-           clrscr;
-           gotoxy(35,10);
-           ingresar_ano(dato_modificado_cardinal);
-         end;
-    '3':begin     //cobertura
-          gotoxy(35,10);
-          Ingresar_cobertura(dato_Modificado);
-        end;
-    '4': begin    //fecha desde
-            ano_vehiculo:=registro_polizas.ano_vehiculo;
-            gotoxy(35,8);
-            writeln('Ingrese fecha de vigencia desde');
-            ingresar_validar_fecha_completo_pol(dato_modificado_fecha_desde,1,4,ano_vehiculo);
-            ingresar_validar_fecha_completo_pol(dato_modificado_fecha_desde,2,4,ano_vehiculo);
-            ingresar_validar_fecha_completo_pol(dato_modificado_fecha_desde,3,4,ano_vehiculo);
-            ingreso_automatico_vig_hasta(dato_modificado_fecha_hasta,dato_modificado_fecha_desde);  //modificar la fecha de vigencia desde implica modificar la vigencia hasta
-          end;
-    end;
-      modificar_registro_pol(registro_polizas,campo,dato_modificado,dato_modificado2,dato_modificado_cardinal,dato_modificado_real,dato_modificado_fecha_desde,dato_modificado_fecha_hasta);
-      calcular_valores_pol(registro_polizas);      //SE RECALCULA VALOR DE CUOTA Y SUMA ASEGURADA
-      guardar_registro_pol(arch_polizas,pos,registro_polizas);
-    end;
-end;
-
-
 procedure carga_registro_pol (var r:t_reg_polizas ; dni_1:string;Patente_1:string;pos:integer);
 begin
   with r do
@@ -791,17 +726,41 @@ begin
     end;
   until es_valido;
 end;
-
-
-
-
-     //esto me falta seguir e implementar. Fede
-
-
-{procedure no_confirmar_pol (var a:t_archivo_polizas;var vc:boolean; pos:integer);
+procedure modificar_registro_pol (var Reg: t_reg_polizas; campo: char);
+var
+  marca,modelo,cobertura:shortstring;
+  ano:cardinal;
+begin
+  campo_valido_pol(campo);
+  clrscr;
+   if campo <> '0' then
+    begin
+    case campo of
+    '1': begin
+           ingresar_marca_modelo(marca,modelo);;
+           reg.marca:=marca;
+           reg.modelo:=modelo;
+         end;
+    '2': begin
+           ingresar_ano(ano);
+           reg.ano_vehiculo:=ano;
+         end;
+    '3':begin
+          ingresar_cobertura(cobertura);
+          reg.cobertura:=cobertura;
+        end;
+    '4': begin
+           ingresar_validar_fecha_completo_pol(reg.vigencia_desde,1,1,reg.ano_vehiculo);
+           ingresar_validar_fecha_completo_pol(reg.vigencia_desde,2,1,reg.ano_vehiculo);
+           ingresar_validar_fecha_completo_pol(reg.vigencia_desde,3,1,reg.ano_vehiculo);
+         end;
+    end;
+    end;
+end;
+procedure no_confirmar_pol (var r:t_reg_polizas;var vc:boolean);
 var
   resp:char;
-  campo:string;
+  campo:char;
   vc_aux:Boolean;
 begin
  vc_aux:=false;
@@ -825,8 +784,11 @@ repeat
          vc:=true;
        end;
   '1':begin
+        clrscr;
         campo_valido_pol(campo);
-        modificar_datos_pol(a,campo,pos);
+        modificar_registro_pol(r,campo);
+        clrscr;
+        mostrar_registro_pol(r);
         vc_aux:=True;
       end;
   else
@@ -840,11 +802,11 @@ repeat
   end;
 until vc_aux =true;
 end;
-Function Confirmar_pol(var a:t_archivo_polizas; pos:integer):boolean;
+procedure Confirmar_pol(var r:t_reg_polizas; var confirmar:boolean);
 Var resp:char;
     vc:boolean;
 begin
-   confirmar_pol:=false;
+   confirmar:=false;
    vc:=false;
 repeat
   gotoxy(50,22);
@@ -856,11 +818,11 @@ repeat
   resp:=readkey;
   case resp of
     '0':Begin
-          no_confirmar_pol(a,vc,pos);
+          no_confirmar_pol(r,vc);
         end;
     '1':begin
           vc:=true;
-          Confirmar_pol:=true;
+          Confirmar:=true;
           textbackground(green);
           gotoxy(36,26);
           write('DATOS CARGADOS CORRECTAMENTE. PULSE UNA TECLA PARA CONTINUAR') ;
@@ -877,6 +839,6 @@ repeat
         end;
   end;
 until vc;
-end;     }
+end;
 end.
 

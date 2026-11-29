@@ -11,12 +11,12 @@ implementation
 procedure menu_poliza_encontrado (var arch_polizas:t_archivo_polizas ; var pos:longint);
 var
   registro_polizas : t_reg_polizas;
-  VC:boolean;
+  VC,confirmar:boolean;
   respuesta:char;
-  campo:string;
+  campo:char;
   reg_arbol:T_DATO_ARBOL;
 begin
-  campo:='';
+  campo:=' ';
   clrscr;
   leer_dato_pol(arch_polizas,pos,registro_polizas);
   mostrar_registro_pol(registro_polizas);
@@ -58,8 +58,13 @@ begin
       '2': begin
              vc:=true;
              clrscr;
-             modificar_datos_pol(arch_polizas,campo,pos);
-             mensaje_datos_modificados
+             modificar_registro_pol(registro_polizas,campo);
+             confirmar_pol(registro_polizas,confirmar);
+             if confirmar then
+               begin
+                 mensaje_datos_modificados;
+                 guardar_registro_pol(arch_polizas,pos,registro_polizas);
+               end;
            end;
       else
         mensaje_opcion_invalida;
@@ -71,7 +76,7 @@ end;
 procedure menu_poliza_no_encontrado(var arch_polizas:t_archivo_polizas;dni1:string;patente_1:string;var arbol_poliza_patente:T_PUNT_ARBOL);
 var
   registro_polizas:t_reg_polizas;
-  VC:boolean;
+  VC,confirmar:boolean;
   respuesta:char;
   pos:integer;
 dato_arbol1,dato_arbol2:t_dato_arbol;
@@ -94,7 +99,11 @@ begin
             clrscr;
             pos:=filesize(arch_polizas);
             carga_registro_pol(registro_polizas,dni1,patente_1,pos);
-            guardar_registro_pol(arch_polizas,pos,registro_polizas);
+            clrscr;
+            mostrar_registro_pol(registro_polizas);
+            Confirmar_pol(registro_polizas,confirmar);
+            if confirmar then
+              guardar_registro_pol(arch_polizas,pos,registro_polizas);
           end
         else
           mensaje_opcion_invalida;
