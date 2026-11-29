@@ -390,20 +390,15 @@ begin
     gotoxy(35,10);
     write('Ingrese un numero de poliza: ');
     readln(poliza);
-    for i := 1 to length(poliza) do
-        begin
-         if (not (poliza[i] in ['1'..'9'])) and (poliza <> '') then
-           begin
-            control := false;
-           end;
-         end;
-         if not(control) then
-           begin
-              TextBackground(red);
-              gotoxy(35,12);
-              writeln('POLIZA INVALIDA. PULSE UNA TECLA PARA VOLVER A INGRESAR');
-              readkey();
-              NormVideo;
+    if poliza='' then
+      control:=false
+    else
+      for i := 1 to length(poliza) do
+          begin
+           if (not (poliza[i] in ['0'..'9'])) then
+             begin
+              control := false;
+             end;
            end;
            if not(control) then
              begin
