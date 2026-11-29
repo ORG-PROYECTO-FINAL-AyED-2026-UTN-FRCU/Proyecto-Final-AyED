@@ -4,87 +4,14 @@ interface
 uses
     crt,ARCHIVO_POLIZAS,ARCHIVO_CLIENTES,u_clientes,u_polizas,SysUtils,listados,validaciones;
 //encabezados formales de procedimientos
-procedure ingresar_validar_fecha_completo_2(var reg:reg_fecha; opc:BYTE; opc_mostrar:byte);  // CAMBIAR
 procedure menu_estadistica(var Ap:t_archivo_polizas;var a:t_archivo_clientes);
 
 
 implementation
- procedure ingresar_validar_fecha_completo_2(var reg: reg_fecha; opc: BYTE; opc_mostrar:byte);        //procedimiento similar a un existente, implementacion de los gotoxy variables;
-var
- vc:boolean;
- i:byte;
-begin
- vc:=false;
- if opc_mostrar = 1 then
-   i:=opc_mostrar+9
- else
-   i:=opc_mostrar+5;
-   case opc of
-     1:
-       begin
-         repeat
-           gotoxy(35,i);
-           write('                                                                                                       ');    //limpia esa linea
-           gotoxy(35,i);
-           write('Dia: ');
-           vc:=validar_rango_fecha(reg.dia, 1, 31);
-           if not vc then
-             begin
-               gotoxy(35,i+2);
-               TextBackground(red);
-               write('ERROR. PULSE UNA TECLA PARA VOLVER A INGRESAR');
-               readkey();
-               normvideo;
-               gotoxy(35,i+2);
-               write('                                                   ');  //limpia la linea
-             end;
-         until vc=True;
-       end;
-     2:
-       begin
-         repeat
-           gotoxy(35,i+1);
-           write('                                                                                                         ');    //limpia esa linea
-           gotoxy(35,i+1);
-           write('Mes: ');
-           vc:=validar_rango_fecha(reg.mes, 1, 12);
-           if not vc then
-             begin
-               gotoxy(35,i+3);                                                             //validar_rango_fecha(reg.ano, 1900, 2049);
-               TextBackground(red);
-               write('ERROR. PULSE UNA TECLA PARA VOLVER A INGRESAR');
-               readkey();
-               normvideo;
-               gotoxy(35,i+3);
-               write('                                                   ');  //limpia la linea
-             end;
-           until vc=True;
-         end;
-     3:
-       begin
-         repeat
-           gotoxy(35,i+2);
-           write('                                                                                                          ');    //limpia esa linea
-           gotoxy(35,i+2);
-           write('Año: ');
-           vc:=validar_rango_fecha(reg.ano, 1900, 2049);
-           if not vc then
-             begin
-               gotoxy(35,i+4);
-               TextBackground(red);
-               write('ERROR. PULSE UNA TECLA PARA VOLVER A INGRESAR');
-               readkey();
-               normvideo;
-               gotoxy(35,i+4);
-               write('                                                   ');  //limpia la linea
-             end;
-           until vc=True;
-         end;
-   end;
-end;
+
 
 //AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A ESTADISTICAS (1).
-procedure busqueda_polizas_entre_fechas(var ap:t_archivo_polizas;reg_fecha_d,reg_fecha_h:reg_fecha;tipo:word; var contador:word);
+procedure busqueda_polizas_entre_fechas(var ap:t_archivo_polizas;reg_fecha_d,reg_fecha_h:reg_fecha1;tipo:word; var contador:word);
         var
           i: cardinal;
           leido: t_reg_polizas;
@@ -114,7 +41,7 @@ procedure busqueda_polizas_entre_fechas(var ap:t_archivo_polizas;reg_fecha_d,reg
               i := i + 1;
           end;
         end;
-procedure encabezado1(FVD,FVDH:reg_fecha);
+procedure encabezado1(FVD,FVDH:reg_fecha1);
 begin
     clrscr;
     gotoxy(46,2);
@@ -125,7 +52,7 @@ begin
     write('------------------------------------------------------------------------------------------------------------------------')
 end;
 
-procedure mostrar_polizas_distribucion_FVD(var ap:t_archivo_polizas;FVD,FVDH:reg_fecha);
+procedure mostrar_polizas_distribucion_FVD(var ap:t_archivo_polizas;FVD,FVDH:reg_fecha1);
           var
             i,cant_polizas:word;
             tipo:string;
@@ -150,20 +77,20 @@ procedure mostrar_polizas_distribucion_FVD(var ap:t_archivo_polizas;FVD,FVDH:reg
 
  procedure DISTRUBUCION_FVD(var ap:t_archivo_polizas);
     var
-      reg_fecha_d,reg_fecha_h:reg_fecha;
+      reg_fecha_d,reg_fecha_h:reg_fecha1;
       tipo_cob:shortstring;
        begin
          clrscr;
          gotoxy(28,8);
          writeln('Ingrese la fecha de inicio del período que desea consultar: ');
-         ingresar_validar_fecha_completo_2(reg_fecha_d,1,1);
-         ingresar_validar_fecha_completo_2(reg_fecha_d,2,1);
-         ingresar_validar_fecha_completo_2(reg_fecha_d,3,1);
+         ingresar_validar_fecha_completo_pol(reg_fecha_d,1,1);
+         ingresar_validar_fecha_completo_pol(reg_fecha_d,2,1);
+         ingresar_validar_fecha_completo_pol(reg_fecha_d,3,1);
          gotoxy(28,14);
          writeln('Ingrese la fecha de fin del período que desea consultar:');
-          ingresar_validar_fecha_completo_2(reg_fecha_h,1,11);
-         ingresar_validar_fecha_completo_2(reg_fecha_h,2,11);
-         ingresar_validar_fecha_completo_2(reg_fecha_h,3,11);
+          ingresar_validar_fecha_completo_pol(reg_fecha_h,1,11);
+         ingresar_validar_fecha_completo_pol(reg_fecha_h,2,11);
+         ingresar_validar_fecha_completo_pol(reg_fecha_h,3,11);
          mostrar_polizas_distribucion_FVD(ap,reg_fecha_d,reg_fecha_h);
 
 

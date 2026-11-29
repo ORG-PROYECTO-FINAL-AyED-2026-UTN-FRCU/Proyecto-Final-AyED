@@ -321,9 +321,11 @@ begin
           Ingresar_cobertura(dato_Modificado);
         end;
     '4': begin    //fecha desde
-            ingresar_validar_fecha_completo_pol(dato_modificado_fecha_desde,1,2);
-            ingresar_validar_fecha_completo_pol(dato_modificado_fecha_desde,2,2);
-            ingresar_validar_fecha_completo_pol(dato_modificado_fecha_desde,3,2);
+            gotoxy(35,8);
+            writeln('Ingrese fecha de vigencia desde');
+            ingresar_validar_fecha_completo_pol(dato_modificado_fecha_desde,1,4);
+            ingresar_validar_fecha_completo_pol(dato_modificado_fecha_desde,2,4);
+            ingresar_validar_fecha_completo_pol(dato_modificado_fecha_desde,3,4);
             ingreso_automatico_vig_hasta(dato_modificado_fecha_hasta,dato_modificado_fecha_desde);  //modificar la fecha de vigencia desde implica modificar la vigencia hasta
           end;
     end;
@@ -346,9 +348,11 @@ begin
       Ingresar_cobertura(cobertura);
       calcular_valores_pol(r);  //suma asegurada y valor de cuota se calculan aca
       clrscr;
-      ingresar_validar_fecha_completo_pol(vigencia_desde,1,2);
-      ingresar_validar_fecha_completo_pol(vigencia_desde,2,2);
-      ingresar_validar_fecha_completo_pol(vigencia_desde,3,2);
+      gotoxy(35,8);
+      writeln('Ingrese fecha de vigencia desde');
+      ingresar_validar_fecha_completo_pol(vigencia_desde,1,4);
+      ingresar_validar_fecha_completo_pol(vigencia_desde,2,4);
+      ingresar_validar_fecha_completo_pol(vigencia_desde,3,4);
       ingreso_automatico_vig_hasta(vigencia_hasta,Vigencia_desde);  //se precarga esto
       estado:=True;
      end;
@@ -402,13 +406,16 @@ begin
   until control=true;
 end;
 //fecha ingresar validar
-procedure ingresar_validar_fecha_completo_pol(var reg: reg_fecha1; opc: BYTE; opc_mostrar:byte);
+procedure ingresar_validar_fecha_completo_pol(var reg: reg_fecha1; opc: BYTE; opc_mostrar:byte);        //procedimiento similar a un existente, implementacion de los gotoxy variables;
 var
  vc:boolean;
  i:byte;
 begin
-   vc:=false;
-   i:=10;
+ vc:=false;
+ if opc_mostrar = 1 then
+   i:=opc_mostrar+9
+ else
+   i:=opc_mostrar+5;
    case opc of
      1:
        begin
@@ -416,7 +423,7 @@ begin
            gotoxy(35,i);
            write('                                                                                                       ');    //limpia esa linea
            gotoxy(35,i);
-           write('Dia vigencia desde: ');
+           write('Dia: ');
            vc:=validar_rango_fecha(reg.dia, 1, 31);
            if not vc then
              begin
@@ -436,7 +443,7 @@ begin
            gotoxy(35,i+1);
            write('                                                                                                         ');    //limpia esa linea
            gotoxy(35,i+1);
-           write('Mes vigencia desde: ');
+           write('Mes: ');
            vc:=validar_rango_fecha(reg.mes, 1, 12);
            if not vc then
              begin
@@ -456,7 +463,7 @@ begin
            gotoxy(35,i+2);
            write('                                                                                                          ');    //limpia esa linea
            gotoxy(35,i+2);
-           write('Año vigencia desde: ');
+           write('Año: ');
            vc:=validar_rango_fecha(reg.ano, 1900, 2049);
            if not vc then
              begin
