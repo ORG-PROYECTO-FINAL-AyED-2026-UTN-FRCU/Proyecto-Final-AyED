@@ -88,11 +88,29 @@ procedure mostrar_polizas_distribucion_FVD(var ap:t_archivo_polizas;FVD,FVDH:reg
          ingresar_validar_fecha_completo_pol(reg_fecha_d,1,1,ano_vehiculo);
          ingresar_validar_fecha_completo_pol(reg_fecha_d,2,1,ano_vehiculo);
          ingresar_validar_fecha_completo_pol(reg_fecha_d,3,1,ano_vehiculo);
-         gotoxy(28,14);
-         writeln('Ingrese la fecha de fin del período que desea consultar:');
-          ingresar_validar_fecha_completo_pol(reg_fecha_h,1,11,ano_vehiculo);
-         ingresar_validar_fecha_completo_pol(reg_fecha_h,2,11,ano_vehiculo);
-         ingresar_validar_fecha_completo_pol(reg_fecha_h,3,11,ano_vehiculo);
+         repeat
+           gotoxy(28,14);
+           writeln('Ingrese la fecha de fin del período que desea consultar:');
+           ingresar_validar_fecha_completo_pol(reg_fecha_h,1,11,ano_vehiculo);
+           ingresar_validar_fecha_completo_pol(reg_fecha_h,2,11,ano_vehiculo);
+           ingresar_validar_fecha_completo_pol(reg_fecha_h,3,11,ano_vehiculo);
+           if not esfechamayor(reg_fecha_h,reg_fecha_d) then
+             begin
+               textbackground(red);
+               gotoxy(18,20);
+               writeln('LA FECHA DEL INFERIOR DEL INTERVALO NO PUEDE SER POSTERIOR QUE LA FECHA SUPERIOR DEL INTERVALO');
+               normvideo;
+               readkey();
+               gotoxy(18,20);
+               write('                                                                                                     ');
+               gotoxy(28,16);
+               write('                                                                                                     ');
+               gotoxy(28,17);
+               write('                                                                                                     ');
+               gotoxy(28,18);
+               write('                                                                                                     ');
+             end;
+         until esfechamayor(reg_fecha_h,reg_fecha_d);
          mostrar_polizas_distribucion_FVD(ap,reg_fecha_d,reg_fecha_h);
 
 

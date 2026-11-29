@@ -351,7 +351,6 @@ begin
   clrscr;
   ingresar_validar_patente(patente);
   PREORDEN(arbol_polizas_patente,patente,enc,dato_arbol);
-  //busqueda_patente(a,patente,pos);                                            //busqueda vieja
   clrscr;
   if enc then
     begin
