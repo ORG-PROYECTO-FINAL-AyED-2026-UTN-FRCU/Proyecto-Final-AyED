@@ -19,7 +19,7 @@ procedure menu_vw(var modelo:shortstring);
 procedure ingresar_marca_modelo(var marca,modelo:shortstring);
 procedure ingresar_ano (var ano:cardinal );
 procedure ingreso_automatico_vig_hasta(var fecha_hasta,fecha_desde:reg_fecha1);
-procedure ingresar_validar_fecha_completo_pol(var reg: reg_fecha1; opc: BYTE; opc_mostrar:byte);
+procedure ingresar_validar_fecha_completo_pol(var reg: reg_fecha1; opc: BYTE; opc_mostrar:byte; ano_vehiculo:word);
 procedure ingresar_validar_patente(var patente:string);
 procedure ingresar_validar_poliza(var poliza:string);
 procedure ingresar_cobertura (var COBERTURA:shortstring);
@@ -300,6 +300,7 @@ var
   dato_modificado_cardinal:cardinal;
   dato_modificado_Real:real;
   dato_modificado_fecha_hasta,dato_modificado_fecha_desde:reg_fecha1;
+  ano_vehiculo:word;
 begin
   campo_valido_pol(campo);
   leer_dato_pol(arch_polizas,pos,registro_polizas);
@@ -321,11 +322,12 @@ begin
           Ingresar_cobertura(dato_Modificado);
         end;
     '4': begin    //fecha desde
+            ano_vehiculo:=registro_polizas.ano_vehiculo;
             gotoxy(35,8);
             writeln('Ingrese fecha de vigencia desde');
-            ingresar_validar_fecha_completo_pol(dato_modificado_fecha_desde,1,4);
-            ingresar_validar_fecha_completo_pol(dato_modificado_fecha_desde,2,4);
-            ingresar_validar_fecha_completo_pol(dato_modificado_fecha_desde,3,4);
+            ingresar_validar_fecha_completo_pol(dato_modificado_fecha_desde,1,4,ano_vehiculo);
+            ingresar_validar_fecha_completo_pol(dato_modificado_fecha_desde,2,4,ano_vehiculo);
+            ingresar_validar_fecha_completo_pol(dato_modificado_fecha_desde,3,4,ano_vehiculo);
             ingreso_automatico_vig_hasta(dato_modificado_fecha_hasta,dato_modificado_fecha_desde);  //modificar la fecha de vigencia desde implica modificar la vigencia hasta
           end;
     end;
@@ -350,9 +352,9 @@ begin
       clrscr;
       gotoxy(35,8);
       writeln('Ingrese fecha de vigencia desde');
-      ingresar_validar_fecha_completo_pol(vigencia_desde,1,4);
-      ingresar_validar_fecha_completo_pol(vigencia_desde,2,4);
-      ingresar_validar_fecha_completo_pol(vigencia_desde,3,4);
+      ingresar_validar_fecha_completo_pol(vigencia_desde,1,4,ano_vehiculo);
+      ingresar_validar_fecha_completo_pol(vigencia_desde,2,4,ano_vehiculo);
+      ingresar_validar_fecha_completo_pol(vigencia_desde,3,4,ano_vehiculo);
       ingreso_automatico_vig_hasta(vigencia_hasta,Vigencia_desde);  //se precarga esto
       estado:=True;
      end;
@@ -390,7 +392,7 @@ begin
     readln(poliza);
     for i := 1 to length(poliza) do
         begin
-         if not (poliza[i] in ['1'..'9']) then
+         if (not (poliza[i] in ['1'..'9'])) and (poliza <> '') then
            begin
             control := false;
            end;
@@ -406,7 +408,7 @@ begin
   until control=true;
 end;
 //fecha ingresar validar
-procedure ingresar_validar_fecha_completo_pol(var reg: reg_fecha1; opc: BYTE; opc_mostrar:byte);        //procedimiento similar a un existente, implementacion de los gotoxy variables;
+procedure ingresar_validar_fecha_completo_pol(var reg: reg_fecha1; opc: BYTE; opc_mostrar:byte; ano_vehiculo:word);        //procedimiento similar a un existente, implementacion de los gotoxy variables;
 var
  vc:boolean;
  i:byte;
@@ -464,7 +466,7 @@ begin
            write('                                                                                                          ');    //limpia esa linea
            gotoxy(35,i+2);
            write('Año: ');
-           vc:=validar_rango_fecha(reg.ano, 1900, 2049);
+           vc:=validar_rango_fecha(reg.ano, ano_vehiculo, 2026); //la poliza no puede ser creada antes que el año del vehiculo
            if not vc then
              begin
                gotoxy(35,i+4);

@@ -79,18 +79,20 @@ procedure mostrar_polizas_distribucion_FVD(var ap:t_archivo_polizas;FVD,FVDH:reg
     var
       reg_fecha_d,reg_fecha_h:reg_fecha1;
       tipo_cob:shortstring;
+      ano_vehiculo:word;
        begin
+         ano_vehiculo:=2020;
          clrscr;
          gotoxy(28,8);
          writeln('Ingrese la fecha de inicio del período que desea consultar: ');
-         ingresar_validar_fecha_completo_pol(reg_fecha_d,1,1);
-         ingresar_validar_fecha_completo_pol(reg_fecha_d,2,1);
-         ingresar_validar_fecha_completo_pol(reg_fecha_d,3,1);
+         ingresar_validar_fecha_completo_pol(reg_fecha_d,1,1,ano_vehiculo);
+         ingresar_validar_fecha_completo_pol(reg_fecha_d,2,1,ano_vehiculo);
+         ingresar_validar_fecha_completo_pol(reg_fecha_d,3,1,ano_vehiculo);
          gotoxy(28,14);
          writeln('Ingrese la fecha de fin del período que desea consultar:');
-          ingresar_validar_fecha_completo_pol(reg_fecha_h,1,11);
-         ingresar_validar_fecha_completo_pol(reg_fecha_h,2,11);
-         ingresar_validar_fecha_completo_pol(reg_fecha_h,3,11);
+          ingresar_validar_fecha_completo_pol(reg_fecha_h,1,11,ano_vehiculo);
+         ingresar_validar_fecha_completo_pol(reg_fecha_h,2,11,ano_vehiculo);
+         ingresar_validar_fecha_completo_pol(reg_fecha_h,3,11,ano_vehiculo);
          mostrar_polizas_distribucion_FVD(ap,reg_fecha_d,reg_fecha_h);
 
 
