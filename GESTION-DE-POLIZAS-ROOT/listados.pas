@@ -40,6 +40,7 @@ var
 begin
  pos:=filesize(a);
  auxy:=3;
+ crear_cola(cola1);
  inorden_listado_cliente(arbol,cola1);
  for i:=0 to (pos-1) do
      begin
