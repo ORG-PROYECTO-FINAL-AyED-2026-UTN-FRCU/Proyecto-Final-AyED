@@ -10,7 +10,7 @@ implementation
 procedure menu_Cliente_no_encontrado(var arch_clientes:t_archivo_clientes;dni1:string;var arbol,arbol_clientes_dni:T_PUNT_ARBOL);
 var
   registro_clientes:t_reg_clientes;
-  VC:boolean;
+  VC,confirmar:boolean;
   respuesta:char;
   pos:integer;
   aux_arbol,aux_arbol_dni:t_dato_arbol;
@@ -33,7 +33,8 @@ begin
             clrscr;
             pos:=filesize(arch_clientes);
             carga_registro(registro_clientes,dni1);
-            if confirmar(registro_clientes) then
+            confirmar_clientes(registro_clientes,confirmar);
+            if confirmar then
               begin
                    guardar_registro(arch_clientes,pos,registro_clientes);
                    aux_arbol.clave:=(registro_clientes.apellido+registro_clientes.nombres);
@@ -51,11 +52,11 @@ end;
 procedure menu_cliente_encontrado (var arch_clientes:t_archivo_clientes ; dni1:string; var pos:word);
 var
   registro_clientes : t_reg_clientes;
-  VC:boolean;
+  VC,confirmar:boolean;
   respuesta:char;
-  campo:string;
+  campo:char;
 begin
-  campo:='';
+  campo:=' ';
   clrscr;
   leer_dato(arch_clientes,pos,registro_clientes);
   mostrar_registro(registro_clientes);
@@ -108,7 +109,10 @@ begin
       '2': begin
              vc:=true;
              clrscr;
-             modificar_datos(arch_clientes,campo,pos);
+             modificar_reg_confirmacion(registro_clientes,campo);
+             confirmar_clientes(registro_clientes,confirmar);
+             if confirmar then
+               guardar_registro(arch_clientes,pos,registro_clientes);
            end;
       else
         mensaje_opcion_invalida;

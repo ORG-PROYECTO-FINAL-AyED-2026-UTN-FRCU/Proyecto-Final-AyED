@@ -2,7 +2,7 @@ unit u_polizas;
 interface
 {$codepage UTF8}
 uses
-  Classes, SysUtils,ARCHIVO_POLIZAS,validaciones,crt,TABLAS_PROYECTO_FINAL;
+  Classes, SysUtils,ARCHIVO_POLIZAS,validaciones,crt,TABLAS_PROYECTO_FINAL, u_clientes;
 const
   ruta_polizas='arch_polizas.dat';
 procedure abrir_crear_pol (var a:t_archivo_polizas);
@@ -756,6 +756,8 @@ begin
          end;
     end;
     end;
+    clrscr;
+    mostrar_registro_pol(reg);
 end;
 procedure no_confirmar_pol (var r:t_reg_polizas;var vc:boolean);
 var
@@ -782,10 +784,10 @@ repeat
   '0': begin
          vc_aux:=true;
          vc:=true;
+         mensaje_datos_descartados;
        end;
   '1':begin
         clrscr;
-        campo_valido_pol(campo);
         modificar_registro_pol(r,campo);
         clrscr;
         mostrar_registro_pol(r);

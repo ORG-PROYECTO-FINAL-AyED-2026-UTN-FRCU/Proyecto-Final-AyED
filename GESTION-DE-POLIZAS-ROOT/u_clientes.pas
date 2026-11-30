@@ -28,9 +28,20 @@ procedure modificar_datos (var arch_clientes:t_archivo_clientes ; campo:string ;
 procedure mensaje_continuar_menu;
 procedure mensaje_opcion_invalida;
 procedure mensaje_datos_modificados;
-Function Confirmar(var reg:t_reg_clientes):boolean;
+procedure Confirmar_clientes(var reg:t_reg_clientes;var confirmar:boolean);
+procedure mensaje_datos_descartados;
 procedure modificar_reg_Confirmacion (var Reg: t_reg_clientes; campo: char);
 implementation
+procedure mensaje_datos_descartados;
+begin
+  clrscr;
+  textbackground(green);
+  gotoxy(40,16);
+  write('SE HAN DESCARTADO LOS DATOS');
+  readkey;
+  normvideo;
+  clrscr;
+end;
 procedure mensaje_datos_modificados;
 begin
   clrscr;
@@ -602,6 +613,7 @@ repeat
   '0': begin
          vc_aux:=true;
          vc:=true;
+         mensaje_datos_descartados;
        end;
   '1':begin
         Modificar_Reg_confirmacion(Reg,campo);
@@ -618,7 +630,7 @@ repeat
   end;
 until vc_aux =true;
 end;
-Function Confirmar(var reg:t_reg_clientes):boolean;
+procedure Confirmar_clientes(var reg:t_reg_clientes; var confirmar:boolean);
 Var resp:char;
     vc:boolean;
 begin

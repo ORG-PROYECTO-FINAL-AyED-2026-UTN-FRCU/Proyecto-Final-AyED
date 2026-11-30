@@ -61,10 +61,7 @@ begin
              modificar_registro_pol(registro_polizas,campo);
              confirmar_pol(registro_polizas,confirmar);
              if confirmar then
-               begin
-                 mensaje_datos_modificados;
-                 guardar_registro_pol(arch_polizas,pos,registro_polizas);
-               end;
+               guardar_registro_pol(arch_polizas,pos,registro_polizas);
            end;
       else
         mensaje_opcion_invalida;
