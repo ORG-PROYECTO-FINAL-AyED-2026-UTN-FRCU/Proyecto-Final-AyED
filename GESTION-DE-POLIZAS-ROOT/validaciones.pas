@@ -12,7 +12,7 @@ interface
   function validar_formato_celular( dato: string):boolean;
   function Validar_formato_patente (patente:String):boolean;
   function validar_mail(var dato: shortstring):boolean;
-  procedure campo_valido_confirmar(var campo:string);
+  procedure campo_valido_confirmar(var campo:char);
   function Validar_formato_patente_vieja (patente:String):boolean;
 
 implementation
@@ -285,7 +285,7 @@ end;
 
 {CONFIRMACIÓN}
 
-procedure campo_valido_confirmar(var campo:string);
+procedure campo_valido_confirmar(var campo:char);
 var
   valido:boolean;
 begin

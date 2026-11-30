@@ -29,7 +29,7 @@ procedure mensaje_continuar_menu;
 procedure mensaje_opcion_invalida;
 procedure mensaje_datos_modificados;
 Function Confirmar(var reg:t_reg_clientes):boolean;
-procedure modificar_reg_Confirmacion (var Reg: t_reg_clientes; campo: string);
+procedure modificar_reg_Confirmacion (var Reg: t_reg_clientes; campo: char);
 implementation
 procedure mensaje_datos_modificados;
 begin
@@ -541,7 +541,7 @@ begin
   else
     pos:=-1;
 end;
-procedure modificar_reg_Confirmacion (var Reg: t_reg_clientes; campo: string);
+procedure modificar_reg_Confirmacion (var Reg: t_reg_clientes; campo: char);
 var dato_modificado:shortstring;
   dir_modificada:reg_direccion ;
   fecha_modificada:reg_fecha;
@@ -580,7 +580,7 @@ end;
 procedure no_confirmar (var reg:t_reg_clientes;var vc:boolean);
 var
   resp:char;
-  campo:string;
+  campo:char;
   vc_aux:Boolean;
 begin
  vc_aux:=false;
