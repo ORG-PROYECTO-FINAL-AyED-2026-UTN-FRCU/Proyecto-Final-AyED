@@ -44,10 +44,21 @@ begin
  inorden_listado_cliente(arbol,cola1);
  for i:=0 to (pos-1) do
      begin
-       desencolar(cola1,dir);
-       write('-------------------------------------------------------------------------------------------------------------------------');
-      leer_dato(a,dir,reg);
-      auxy:=auxy+2;
+     if (i mod 10=0) and (i<>0) then  //Reinicia la lista
+       begin
+         textcolor(red);
+         gotoxy(32,auxy+4);
+         writeln('Toque una tecla para mostrar la siguiente pagina');
+         textcolor(lightgray);
+         readkey;
+         clrscr;
+         auxy:=3;
+         encabezado1;
+       end;
+     desencolar(cola1,dir);
+     write('-------------------------------------------------------------------------------------------------------------------------');
+     leer_dato(a,dir,reg);
+     auxy:=auxy+2;
           begin
             with reg do
                       begin
@@ -61,9 +72,9 @@ begin
                         write(direccion.calle,' ',direccion.nro);
                         gotoxy(58,auxy);
                         write(fecha_nacimiento.dia,'/',fecha_nacimiento.mes,'/',fecha_nacimiento.ano);
-                        gotoxy(75,auxy);
+                        gotoxy(72,auxy);
                         write(celular);
-                        gotoxy(87,auxy);
+                        gotoxy(84,auxy);
                         write(email);
                         gotoxy(116,auxy);
                         if estado=true then
@@ -80,18 +91,11 @@ begin
                         end;
                       end;
           end;
-          if (i mod 9=0) and (i<>0) then  //Reinicia la lista
-          begin
-          textcolor(red);
-          gotoxy(32,auxy+4);
-          writeln('Toque una tecla para mostrar la siguiente pagina');
-          textcolor(lightgray);
-          readkey;
-          clrscr;
-          auxy:=3;
-          encabezado1;
-          end;
      end;
+  textbackground(blue);
+  gotoxy(38,27);
+  write('Pulse una tecla para volver al menu');
+  normvideo;
 end;
 Procedure mostrar_dato_listado_clientes(var a:t_archivo_clientes;var arbol:T_PUNT_ARBOL);
 var
@@ -343,6 +347,10 @@ begin
           siguiente(lista_soc);
           i:=i+1;
         end;
+      textbackground(blue);
+      gotoxy(38,29);
+      write('Pulse una tecla para volver al menu');
+      normvideo;
       readkey();
     end;
 procedure consulta_patente(var a:t_archivo_polizas; var arbol_polizas_patente:T_PUNT_ARBOL);
@@ -361,7 +369,11 @@ begin
     begin
       leer_dato_pol(a,dato_arbol.pos_arch,r);
       mostrar_registro_pol(r);
-      readkey;
+      textbackground(blue);
+      gotoxy(35,22);
+      write('Pulse una tecla para continuar');
+      normvideo;
+      readkey();
     end
   else
   mensaje_patente_no_encontrada;

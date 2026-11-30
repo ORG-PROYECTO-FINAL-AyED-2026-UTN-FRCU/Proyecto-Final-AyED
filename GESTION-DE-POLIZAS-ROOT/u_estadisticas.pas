@@ -53,29 +53,31 @@ begin
 end;
 
 procedure mostrar_polizas_distribucion_FVD(var ap:t_archivo_polizas;FVD,FVDH:reg_fecha1);
-          var
-            i,cant_polizas:word;
-            tipo:string;
-          begin
-           encabezado1(fvd,fvdh);
-           for i:=1 to 5 do
-             begin
-               case i of
-                1:tipo:='TODO RIESGO';
-                2:tipo:='RESPONSABILIDAD CIVIL';
-                3:tipo:='INCENDIO Y ROBO TOTAL';
-                4:tipo:='INCENDIO Y ROBO TOTAL Y PARCIAL';
-                5:tipo:='TERCERO COMPLETO';
-               end;
-             busqueda_polizas_entre_fechas(ap,fvd,fvdh,i,cant_polizas);
-             gotoxy(38,8+i);
-             write('Polizas vendidas ', tipo,': ',cant_polizas);
-             end;
-           readkey;
-
-          end;
-
- procedure DISTRUBUCION_FVD(var ap:t_archivo_polizas);
+var
+  i,cant_polizas:word;
+  tipo:string;
+begin
+  encabezado1(fvd,fvdh);
+  for i:=1 to 5 do
+    begin
+      case i of
+      1:tipo:='TODO RIESGO';
+      2:tipo:='RESPONSABILIDAD CIVIL';
+      3:tipo:='INCENDIO Y ROBO TOTAL';
+      4:tipo:='INCENDIO Y ROBO TOTAL Y PARCIAL';
+      5:tipo:='TERCERO COMPLETO';
+      end;
+      busqueda_polizas_entre_fechas(ap,fvd,fvdh,i,cant_polizas);
+      gotoxy(38,8+i);
+      write('Polizas vendidas ', tipo,': ',cant_polizas);
+    end;
+    textbackground(blue);
+    gotoxy(42,16);
+    write('Pulse una tecla para continuar');
+    normvideo;
+    readkey();
+end;
+procedure DISTRUBUCION_FVD(var ap:t_archivo_polizas);
     var
       reg_fecha_d,reg_fecha_h:reg_fecha1;
       tipo_cob:shortstring;
@@ -112,10 +114,7 @@ procedure mostrar_polizas_distribucion_FVD(var ap:t_archivo_polizas;FVD,FVDH:reg
              end;
          until esfechamayor(reg_fecha_h,reg_fecha_d);
          mostrar_polizas_distribucion_FVD(ap,reg_fecha_d,reg_fecha_h);
-
-
-
-       end;
+end;
  //AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A ESTADISTICAS (2).
  function calculo_porcentaje(var ap:t_archivo_polizas;ano:cardinal):real;
           var
@@ -228,43 +227,63 @@ procedure listado_estadistica_edad(var menores_30,_30_a_menor_40,_40_a_menor_50,
             textcolor(green);
             writeln('%',porcentaje(_60_a_mas,total_vigentes):0:2);
             textcolor(lightgray);
-            readkey;
           end;
 
 procedure DISTRIBUCION_CARTERA_EDAD(var a:t_archivo_clientes);
-          var i,ctt:integer;
-           menores_30,_30_a_menor_40,_40_a_menor_50,_50_a_menor_60,_60_a_mas,total_vigentes:word;
-          begin
-              buscar_edades(a,menores_30,_30_a_menor_40,_40_a_menor_50,_50_a_menor_60,_60_a_mas,total_vigentes);
-              listado_estadistica_edad(menores_30,_30_a_menor_40,_40_a_menor_50,_50_a_menor_60,_60_a_mas,total_vigentes);
-
-
+var
+  i,ctt:integer;
+  menores_30,_30_a_menor_40,_40_a_menor_50,_50_a_menor_60,_60_a_mas,total_vigentes:word;
+begin
+  buscar_edades(a,menores_30,_30_a_menor_40,_40_a_menor_50,_50_a_menor_60,_60_a_mas,total_vigentes);
+  listado_estadistica_edad(menores_30,_30_a_menor_40,_40_a_menor_50,_50_a_menor_60,_60_a_mas,total_vigentes);
+  textbackground(blue);
+  gotoxy(42,16);
+  write('Pulse una tecla para continuar');
+  normvideo;
+  readkey();
+end;
+procedure menu_estadistica(var Ap:t_archivo_polizas;var a:t_archivo_clientes);
+var
+  res:string;
+  vc:Boolean;
+begin
+  repeat
+      vc:=False;
+      clrscr;
+      gotoxy(35,10);
+      writeln('0: VOLVER');
+      gotoxy(35,12);
+      writeln('1: DISTRIBUCION(FECHA DE VIGENCIA DESDE)');
+      gotoxy(35,14);
+      writeln('2: PORCENTAJE DE LA CARTERA DE POLIZAS VIGENTES');
+      gotoxy(35,16);
+      writeln('3: DISTRIBUCION DE LA CARTERA POR EDAD DE CONTRATANTE ');
+      gotoxy(35,18);
+      writeln('4: ELECCION');
+      res:=readkey;
+      case res of
+      '0':vc:=True;
+      '1':begin
+            DISTRUBUCION_FVD(AP);
+            vc:=True;
           end;
-
- procedure menu_estadistica(var Ap:t_archivo_polizas;var a:t_archivo_clientes);
-           var
-             res:string;
-             begin
-                   clrscr;
-                   gotoxy(35,10);
-                   writeln('0: VOLVER');
-                   gotoxy(35,12);
-                   writeln('1: DISTRIBUCION(FECHA DE VIGENCIA DESDE)');
-                   gotoxy(35,14);
-                   writeln('2: PORCENTAJE DE LA CARTERA DE POLIZAS VIGENTES');
-                   gotoxy(35,16);
-                   writeln('3: DISTRIBUCION DE LA CARTERA POR EDAD DE CONTRATANTE ');
-                   gotoxy(35,18);
-                   writeln('4: ELECCION');
-                   res:=readkey;
-                   case res of
-                     '1':DISTRUBUCION_FVD(AP);
-                     '2':PORCENTAJE_DE_CARTERA(AP);
-                     '3':DISTRIBUCION_CARTERA_EDAD(A);
-                   else
-                      mensaje_opcion_invalida;
-               end;
-             end;
+      '2':begin
+            PORCENTAJE_DE_CARTERA(AP);
+            vc:=True;
+          end;
+      '3':begin
+           DISTRIBUCION_CARTERA_EDAD(A);
+           vc:=True;
+          end;
+      '4':begin
+            vc:=True;
+            //falta crear y agregar aca
+          end
+      else
+        mensaje_opcion_invalida;
+      end;
+  until vc=true;
+end;
 
 begin
 
