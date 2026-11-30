@@ -202,27 +202,29 @@ function porcentaje(var x,y:word):real;
 procedure listado_estadistica_edad(var menores_30,_30_a_menor_40,_40_a_menor_50,_50_a_menor_60,_60_a_mas,total_vigentes:word);
           begin
             clrscr;
-            gotoxy(15,5);
+            gotoxy(40,4);
+            writeln('DISTRIBUCION DE CLIENTES ACTIVOS POR EDAD');
+            gotoxy(32,6);
             write('Clientes menores de 30 años              :', menores_30,'            ');
             textcolor(green);
             writeln(porcentaje(menores_30,total_vigentes):0:2,'%');
             textcolor(lightgray);
-            gotoxy(15,7);
+            gotoxy(32,8);
             write('Clientes de 30 años a menores de 40 años :', _30_a_menor_40,'             ');
             textcolor(green);
             writeln('%',porcentaje(_30_a_menor_40,total_vigentes):0:2);
             textcolor(lightgray);
-            gotoxy(15,9);
+            gotoxy(32,10);
             write('Clientes de 40 años a menores de 50 años :', _40_a_menor_50,'             ');
             textcolor(green);
             writeln('%',porcentaje(_40_a_menor_50,total_vigentes):0:2);
             textcolor(lightgray);
-            gotoxy(15,11);
+            gotoxy(32,12);
             write('Clientes de 50 años a menores de 60 años :', _50_a_menor_60,'             ');
             textcolor(green);
             writeln('%',porcentaje(_50_a_menor_60,total_vigentes):0:2);
             textcolor(lightgray);
-            gotoxy(15,13);
+            gotoxy(32,14);
             write('Clientes de 60 años o mas                :', _60_a_mas,'             ');
             textcolor(green);
             writeln('%',porcentaje(_60_a_mas,total_vigentes):0:2);
@@ -237,7 +239,7 @@ begin
   buscar_edades(a,menores_30,_30_a_menor_40,_40_a_menor_50,_50_a_menor_60,_60_a_mas,total_vigentes);
   listado_estadistica_edad(menores_30,_30_a_menor_40,_40_a_menor_50,_50_a_menor_60,_60_a_mas,total_vigentes);
   textbackground(blue);
-  gotoxy(42,16);
+  gotoxy(46,18);
   write('Pulse una tecla para continuar');
   normvideo;
   readkey();
@@ -249,41 +251,41 @@ begin
    gotoxy(40,4);
    writeln('DISTRIBUCION DE POLIZAS ACTIVAS POR MARCA');
 
-   gotoxy(35,6);
-   write('CHEVROLET:   ',Cont_C,'          ');
+   gotoxy(40,6);
+   write('CHEVROLET:   ',Cont_C,'       ');
    textcolor(green);
    writeln(porcentaje(Cont_C,Total):0:2,'%');
    normvideo;
 
-   gotoxy(35,8);
-   write('FORD:        ',Cont_FORD,'          ');
+   gotoxy(40,8);
+   write('FORD:        ',Cont_FORD,'       ');
    textcolor(green);
    writeln(porcentaje(Cont_FORD,Total):0:2,'%');
    normvideo;
 
-   gotoxy(35,10);
-   write('FIAT:        ',Cont_F,'          ');
+   gotoxy(40,10);
+   write('FIAT:        ',Cont_F,'       ');
    textcolor(green);
    writeln(porcentaje(Cont_F,Total):0:2,'%');
    normvideo;
 
-   gotoxy(35,12);
-   write('VOLKSWAGEN:  ',Cont_VW,'          ');
+   gotoxy(40,12);
+   write('VOLKSWAGEN:  ',Cont_VW,'       ');
    textcolor(green);
    writeln(porcentaje(Cont_VW,Total):0:2,'%');
    normvideo;
 
-   gotoxy(35,14);
-   write('RENAULT:     ',Cont_R,'          ');
+   gotoxy(40,14);
+   write('RENAULT:     ',Cont_R,'       ');
    textcolor(green);
    writeln(porcentaje(Cont_R,Total):0:2,'%');
    normvideo;
 
-   gotoxy(35,16);
+   gotoxy(40,16);
    writeln('TOTAL DE POLIZAS ACTIVAS: ',Total);
 
    textbackground(blue);
-   gotoxy(42,20);
+   gotoxy(44,20);
    write('Pulse una tecla para continuar');
    normvideo;
    readkey();
@@ -341,7 +343,7 @@ begin
       gotoxy(35,16);
       writeln('3: DISTRIBUCION DE LA CARTERA POR EDAD DE CONTRATANTE ');
       gotoxy(35,18);
-      writeln('4: ELECCION');
+      writeln('4: DISTRIBUCION DE POLIZAS ACTIVAS POR MARCA');
       res:=readkey;
       case res of
       '0':vc:=True;
