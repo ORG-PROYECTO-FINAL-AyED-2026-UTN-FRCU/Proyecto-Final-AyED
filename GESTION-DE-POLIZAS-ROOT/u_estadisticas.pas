@@ -242,6 +242,88 @@ begin
   normvideo;
   readkey();
 end;
+//AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A ESTADISTICAS (4).
+Procedure MOSTRAR_CANTIDAD_POLIZAS_ACTIVAS(Cont_C,Cont_FORD,Cont_F,Cont_VW,Cont_R,Total:word);
+begin
+   clrscr;
+   gotoxy(40,4);
+   writeln('DISTRIBUCION DE POLIZAS ACTIVAS POR MARCA');
+
+   gotoxy(35,6);
+   write('CHEVROLET:   ',Cont_C,'          ');
+   textcolor(green);
+   writeln(porcentaje(Cont_C,Total):0:2,'%');
+   normvideo;
+
+   gotoxy(35,8);
+   write('FORD:        ',Cont_FORD,'          ');
+   textcolor(green);
+   writeln(porcentaje(Cont_FORD,Total):0:2,'%');
+   normvideo;
+
+   gotoxy(35,10);
+   write('FIAT:        ',Cont_F,'          ');
+   textcolor(green);
+   writeln(porcentaje(Cont_F,Total):0:2,'%');
+   normvideo;
+
+   gotoxy(35,12);
+   write('VOLKSWAGEN:  ',Cont_VW,'          ');
+   textcolor(green);
+   writeln(porcentaje(Cont_VW,Total):0:2,'%');
+   normvideo;
+
+   gotoxy(35,14);
+   write('RENAULT:     ',Cont_R,'          ');
+   textcolor(green);
+   writeln(porcentaje(Cont_R,Total):0:2,'%');
+   normvideo;
+
+   gotoxy(35,16);
+   writeln('TOTAL DE POLIZAS ACTIVAS: ',Total);
+
+   textbackground(blue);
+   gotoxy(42,20);
+   write('Pulse una tecla para continuar');
+   normvideo;
+   readkey();
+end;
+
+
+
+Procedure CANTIDAD_POLIZAS_ACTIVAS(var AP:t_archivo_polizas);
+var
+   Cont_C,Cont_FORD,Cont_F,Cont_VW,Cont_R,Total:word;
+   Reg:t_reg_polizas;
+   I:Integer;
+begin
+   Cont_C:=0;
+   Cont_FORD:=0;
+   Cont_F:=0;
+   Cont_VW:=0;
+   Cont_R:=0;
+   Total:=0;
+   for I:=0 to filesize(AP)-1 do
+   begin
+      leer_dato_pol(AP,I,Reg);
+      if Reg.estado=true then
+      begin
+         case Reg.marca of
+            'Chevrolet':Inc(Cont_C);
+            'Ford':Inc(Cont_FORD);
+            'Fiat':Inc(Cont_F);
+            'Volkswagen':Inc(Cont_VW);
+            'Renault':Inc(Cont_R);
+         end;
+         Inc(Total);
+      end;
+   end;
+   MOSTRAR_CANTIDAD_POLIZAS_ACTIVAS(Cont_C,Cont_FORD,Cont_F,Cont_VW,Cont_R,Total);
+end;
+
+
+
+
 procedure menu_estadistica(var Ap:t_archivo_polizas;var a:t_archivo_clientes);
 var
   res:string;
@@ -277,7 +359,7 @@ begin
           end;
       '4':begin
             vc:=True;
-            //falta crear y agregar aca
+            CANTIDAD_POLIZAS_ACTIVAS(AP)
           end
       else
         mensaje_opcion_invalida;
