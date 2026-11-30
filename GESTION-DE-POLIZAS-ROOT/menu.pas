@@ -57,14 +57,14 @@ var
   campo:char;
 begin
   campo:=' ';
-  clrscr;
+  mensaje_cliente_encontrado;
   leer_dato(arch_clientes,pos,registro_clientes);
   mostrar_registro(registro_clientes);
   textbackground(Blue);
-  gotoxy(35,20);
-  write('PULSE UNA TECLA PARA CONTINUAR');
-  readkey();
-  normVideo;
+  gotoxy(35,18);
+  writeln('PRESIONE UNA TECLA PARA CONTINUAR');
+  readkey;
+  normvideo;
   clrscr;
   vc:=false;
   while vc=false do

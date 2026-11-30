@@ -299,8 +299,9 @@ begin
 procedure ingresar_validar_patente(var patente:string);
 begin
   repeat
-    clrscr;
-    gotoxy(35,10);
+    gotoxy(30,8);
+    write('                                                                                                                                   ');
+    gotoxy(30,8);
     write('Ingrese patente formato nuevo o viejo (AB123BB, ABC012) ');
     readln(patente);
     patente:=upcase(patente);
@@ -311,6 +312,8 @@ begin
           writeln('PATENTE INVALIDA. PULSE UNA TECLA PARA VOLVER A INGRESAR');
           readkey();
           NormVideo;
+          gotoxy(35,12);
+          write('                                                               ');
       end;
   until Validar_formato_patente(patente) or Validar_formato_patente_vieja(patente);
 end;
@@ -369,11 +372,11 @@ begin
              begin
                gotoxy(35,i+2);
                TextBackground(red);
-               write('ERROR. PULSE UNA TECLA PARA VOLVER A INGRESAR');
+               write('ERROR, DIA FUERA DE RANGO. PULSE UNA TECLA PARA VOLVER A INGRESAR');
                readkey();
                normvideo;
                gotoxy(35,i+2);
-               write('                                                   ');  //limpia la linea
+               write('                                                                      ');  //limpia la linea
              end;
          until vc=True;
        end;
@@ -389,11 +392,11 @@ begin
              begin
                gotoxy(35,i+3);                                                             //validar_rango_fecha(reg.ano, 1900, 2049);
                TextBackground(red);
-               write('ERROR. PULSE UNA TECLA PARA VOLVER A INGRESAR');
+               write('ERROR, MES FUERA DE RANGO PULSE UNA TECLA PARA VOLVER A INGRESAR');
                readkey();
                normvideo;
                gotoxy(35,i+3);
-               write('                                                   ');  //limpia la linea
+               write('                                                                     ');  //limpia la linea
              end;
            until vc=True;
          end;
@@ -409,11 +412,11 @@ begin
              begin
                gotoxy(35,i+4);
                TextBackground(red);
-               write('ERROR. PULSE UNA TECLA PARA VOLVER A INGRESAR');
+               write('ERROR, AÑO FUERA DE RANGO. PULSE UNA TECLA PARA VOLVER A INGRESAR');
                readkey();
                normvideo;
                gotoxy(35,i+4);
-               write('                                                   ');  //limpia la linea
+               write('                                                                      ');  //limpia la linea
              end;
            until vc=True;
          end;
@@ -744,6 +747,19 @@ begin
     '2': begin
            ingresar_ano(ano);
            reg.ano_vehiculo:=ano;
+           if ano > reg.vigencia_desde.ano then
+             begin
+               textcolor(blue);
+               gotoxy(9,12);
+               write('El año del vehiculo es superior al de poliza. Pulse una tecla para volver a ingresar fecha de vigencia desde');
+               normvideo;
+               readkey;
+               clrscr;
+               ingresar_validar_fecha_completo_pol(reg.vigencia_desde,1,1,reg.ano_vehiculo);
+               ingresar_validar_fecha_completo_pol(reg.vigencia_desde,2,1,reg.ano_vehiculo);
+               ingresar_validar_fecha_completo_pol(reg.vigencia_desde,3,1,reg.ano_vehiculo);
+               ingreso_automatico_vig_hasta(reg.vigencia_hasta,reg.vigencia_desde);
+             end;
          end;
     '3':begin
           ingresar_cobertura(cobertura);
@@ -756,6 +772,7 @@ begin
          end;
     end;
     end;
+    calcular_valores_pol(reg);
     clrscr;
     mostrar_registro_pol(reg);
 end;
@@ -795,9 +812,11 @@ repeat
       end;
   else
     begin
+      textbackground(red);
       gotoxy(36,26);
       writeln('OPCION SELECCIONADA INVALIDA. PULSE UNA TECLA PARA VOLVER A INGRESAR.');
       readkey();
+      normvideo;
       gotoxy(36,26);
       write('                                                                             ');
     end;
@@ -833,9 +852,11 @@ repeat
         end;
     else
         begin
+          textbackground(red);
           gotoxy(36,26);
           writeln('OPCION SELECCIONADA INVALIDA. PULSE UNA TECLA PARA VOLVER A INGRESAR.');
           readkey();
+          normvideo;
           gotoxy(36,26);
           writeln('                                                                        ');
         end;

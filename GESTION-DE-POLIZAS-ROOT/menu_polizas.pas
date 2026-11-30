@@ -21,10 +21,11 @@ begin
   leer_dato_pol(arch_polizas,pos,registro_polizas);
   mostrar_registro_pol(registro_polizas);
   textbackground(Blue);
-  gotoxy(35,23);
-  write('PULSE UNA TECLA PARA CONTINUAR');
-  readkey();
-  normVideo;
+  gotoxy(35,22);
+  writeln('PRESIONE UNA TECLA PARA CONTINUAR');
+  readkey;
+  normvideo;
+  clrscr;
   clrscr;
   vc:=false;
   while vc=false do
@@ -33,11 +34,13 @@ begin
       writeln('0: VOLVER');
       gotoxy(35,11);
       if registro_polizas.estado = true then
-        writeln('1: DAR DE BAJA')
+        begin
+          writeln('1: DAR DE BAJA');
+          gotoxy(35,12);
+          writeln('2: MODIFICAR');
+        end
       else
         writeln('1: DAR DE ALTA');
-      gotoxy(35,12);
-      writeln('2: MODIFICAR');
       respuesta:=readkey;
       case respuesta of
       '0': begin
@@ -46,29 +49,41 @@ begin
            end;
       '1': begin
             vc:=True;
+            clrscr;
+            textbackground(green);
+            gotoxy(30,14);
             if registro_polizas.estado = true then
               begin
-              registro_polizas.estado:=False;
+                registro_polizas.estado:=False;
+                writeln('POLIZA DADA DE BAJA CORRECTAMENTE. PULSE UNA TECLA PARA CONTINUAR');
+                readkey;
               end
             else
-              registro_polizas.estado:=True;
-            guardar_registro_pol(arch_polizas,pos,registro_polizas);
-            clrscr;
+              begin
+                registro_polizas.estado:=True;
+                writeln('POLIZA DADA DE ALTA CORRECTAMENTE. PULSE UNA TECLA PARA CONTINUAR');
+                readkey;
+              end;
+              normvideo;
+              guardar_registro_pol(arch_polizas,pos,registro_polizas);
+              clrscr;
            end;
       '2': begin
-             vc:=true;
-             clrscr;
-             modificar_registro_pol(registro_polizas,campo);
-             confirmar_pol(registro_polizas,confirmar);
-             if confirmar then
-               guardar_registro_pol(arch_polizas,pos,registro_polizas);
-           end;
+             if registro_polizas.estado = true then
+               begin
+                 vc:=true;
+                 clrscr;
+                 modificar_registro_pol(registro_polizas,campo);
+                 confirmar_pol(registro_polizas,confirmar);
+                 if confirmar then
+                   guardar_registro_pol(arch_polizas,pos,registro_polizas);
+                 end
       else
         mensaje_opcion_invalida;
       end;
     end;
 end;
-
+end;
 {MENU NO ENCONTRADO}
 procedure menu_poliza_no_encontrado(var arch_polizas:t_archivo_polizas;dni1:string;patente_1:string;var arbol_poliza_patente:T_PUNT_ARBOL);
 var
@@ -113,6 +128,7 @@ var
   es_valido:boolean;
   aux:t_reg_polizas;
 begin
+  mensaje_cliente_encontrado;
   ingresar_validar_patente(patente);
   busqueda_patente(arch_polizas,patente,pos);
   if pos <> -1 then

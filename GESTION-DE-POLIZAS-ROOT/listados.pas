@@ -180,6 +180,10 @@ begin
               encabezado2(reg);
         end;
     end;
+  textbackground(blue);
+  gotoxy(38,30);
+  write('Pulse una tecla para volver al menu');
+  normvideo;
   readkey;
 end;
 procedure mostrar_registro_pol_apynom (r:t_reg_polizas;nombre,apellido:string);
