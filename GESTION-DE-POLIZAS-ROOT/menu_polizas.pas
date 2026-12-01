@@ -160,7 +160,7 @@ var
   aux:t_reg_clientes;
 begin
 ingresar_dni_opciones(dni,es_valido_dni,res);
-if es_valido_dni = True then
+if es_valido_dni = True then                    // este if filtra si el usuario ingreso 0 (volver) ya que si ingreso un 1, el procedimiento ingresar_dni se va a repetir hasta que ingrese uno valido
   begin
     busqueda_dni(arch_clientes,dni,pos);
     if pos = -1 then
