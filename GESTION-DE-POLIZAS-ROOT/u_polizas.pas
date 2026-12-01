@@ -320,7 +320,8 @@ end;
 procedure ingresar_validar_poliza(var poliza:string);
 var
   control:boolean;
-  i:integer;
+  i,cod:integer;
+  num:longint;
 begin
   repeat
     control:=true;
@@ -334,9 +335,14 @@ begin
       for i := 1 to length(poliza) do
           begin
            if (not (poliza[i] in ['0'..'9'])) then
-             begin
               control := false;
-             end;
+           end;
+
+           if control then
+           begin
+               val(poliza,num,cod);
+               if (cod<>0) or (num<=0) or (num>2000000) then
+               Control:=false;
            end;
            if not(control) then
              begin
