@@ -686,8 +686,6 @@ repeat
   end;
 until vc;
 end;
-
-
 begin
 
 end.

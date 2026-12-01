@@ -2,10 +2,9 @@ unit menu;
 {$codepage UTF8}
 interface
   uses
-    archivo_clientes,archivo_polizas, u_clientes,validaciones, menu_polizas,u_polizas, //, ARBOL, ESTADÍSTICAS
-    crt,sysutils,listados,u_arbol,u_estadisticas;
-    //LISTADOS; //LLAMADA A TODAS LAS UNIT NECESARIAS
-    procedure menu_principal;
+    archivo_clientes,archivo_polizas, u_clientes,validaciones, menu_polizas,u_polizas,crt,listados,u_arbol,u_estadisticas;
+
+  procedure menu_principal;
 implementation
 procedure menu_Cliente_no_encontrado(var arch_clientes:t_archivo_clientes;dni1:string;var arbol,arbol_clientes_dni:T_PUNT_ARBOL);
 var

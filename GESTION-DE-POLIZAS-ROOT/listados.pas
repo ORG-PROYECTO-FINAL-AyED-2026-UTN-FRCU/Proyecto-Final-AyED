@@ -38,12 +38,12 @@ var
   dir:word;
   cola1:t_cola;
 begin
- pos:=filesize(a);
- auxy:=3;
- crear_cola(cola1);
- inorden_listado_cliente(arbol,cola1);
- for i:=0 to (pos-1) do
-     begin
+  pos:=filesize(a);
+  auxy:=3;
+  crear_cola(cola1);
+  inorden_listado_cliente(arbol,cola1);
+  for i:=0 to (pos-1) do
+    begin
      if (i mod 10=0) and (i<>0) then  //Reinicia la lista
        begin
          textcolor(red);
@@ -59,39 +59,37 @@ begin
      write('-------------------------------------------------------------------------------------------------------------------------');
      leer_dato(a,dir,reg);
      auxy:=auxy+2;
-          begin
-            with reg do
-                      begin
-                        gotoxy(1,auxy);
-                        write(apellido);
-                        gotoxy(17,auxy);
-                        write(nombres);
-                        gotoxy(28,auxy);
-                        write(dni);
-                        gotoxy(40,auxy);
-                        write(direccion.calle,' ',direccion.nro);
-                        gotoxy(58,auxy);
-                        write(fecha_nacimiento.dia,'/',fecha_nacimiento.mes,'/',fecha_nacimiento.ano);
-                        gotoxy(72,auxy);
-                        write(celular);
-                        gotoxy(84,auxy);
-                        write(email);
-                        gotoxy(116,auxy);
-                        if estado=true then
-                        begin
-                        textcolor(green);
-                        writeln('Alta');
-                        textcolor(lightgray);
-                        end
-                        else
-                        begin
-                          textcolor(red);
-                          writeln('Baja');
-                          textcolor(lightgray);
-                        end;
-                      end;
-          end;
-     end;
+     with reg do
+       begin
+         gotoxy(1,auxy);
+         write(apellido);
+         gotoxy(17,auxy);
+         write(nombres);
+         gotoxy(28,auxy);
+         write(dni);
+         gotoxy(40,auxy);
+         write(direccion.calle,' ',direccion.nro);
+         gotoxy(58,auxy);
+         write(fecha_nacimiento.dia,'/',fecha_nacimiento.mes,'/',fecha_nacimiento.ano);
+         gotoxy(72,auxy);
+         write(celular);
+         gotoxy(84,auxy);
+         write(email);
+         gotoxy(116,auxy);
+         if estado=true then
+           begin
+             textcolor(green);
+             writeln('Alta');
+             textcolor(lightgray);
+           end
+         else
+           begin
+             textcolor(red);
+             writeln('Baja');
+             textcolor(lightgray);
+           end;
+       end;
+    end;
   textbackground(blue);
   gotoxy(38,27);
   write('Pulse una tecla para volver al menu');
@@ -220,8 +218,10 @@ end;
 procedure encabezado3;
 begin
     clrscr;
+    textcolor(green);
     gotoxy(46,2);
     writeln('--- POLIZAS VIGENTES ---');
+    normvideo;
     write('------------------------------------------------------------------------------------------------------------------------')
 end;
 procedure lista_poliza_vigente(r:t_reg_polizas ; x,y:integer;var nombre,apellido:string);
