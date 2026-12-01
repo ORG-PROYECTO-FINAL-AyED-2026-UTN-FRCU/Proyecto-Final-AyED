@@ -250,32 +250,37 @@ begin
    writeln('DISTRIBUCION DE POLIZAS ACTIVAS POR MARCA');
 
    gotoxy(40,6);
-   write('CHEVROLET:   ',Cont_C,'       ');
+   write('CHEVROLET:   ',Cont_C);
    textcolor(green);
+   gotoxy(61,6);
    writeln(porcentaje(Cont_C,Total):0:2,'%');
    normvideo;
 
    gotoxy(40,8);
-   write('FORD:        ',Cont_FORD,'       ');
+   write('FORD:        ',Cont_FORD);
    textcolor(green);
+   gotoxy(61,8);
    writeln(porcentaje(Cont_FORD,Total):0:2,'%');
    normvideo;
 
    gotoxy(40,10);
-   write('FIAT:        ',Cont_F,'       ');
+   write('FIAT:        ',Cont_F);
    textcolor(green);
+   gotoxy(61,10);
    writeln(porcentaje(Cont_F,Total):0:2,'%');
    normvideo;
 
    gotoxy(40,12);
-   write('VOLKSWAGEN:  ',Cont_VW,'       ');
+   write('VOLKSWAGEN:  ',Cont_VW);
    textcolor(green);
+   gotoxy(61,12);
    writeln(porcentaje(Cont_VW,Total):0:2,'%');
    normvideo;
 
    gotoxy(40,14);
-   write('RENAULT:     ',Cont_R,'       ');
+   write('RENAULT:     ',Cont_R);
    textcolor(green);
+   gotoxy(61,14);
    writeln(porcentaje(Cont_R,Total):0:2,'%');
    normvideo;
 
