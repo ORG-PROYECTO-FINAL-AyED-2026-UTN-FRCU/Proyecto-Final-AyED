@@ -210,7 +210,7 @@ begin
   gotoxy(32,6);
   write('Clientes menores de 30 años              :', menores_30,'            ');
   textcolor(green);
-  writeln(porcentaje(menores_30,total_vigentes):0:2,'%');
+  writeln('%',porcentaje(menores_30,total_vigentes):0:2);
   textcolor(lightgray);
   gotoxy(32,8);
   write('Clientes de 30 años a menores de 40 años :', _30_a_menor_40,'             ');
