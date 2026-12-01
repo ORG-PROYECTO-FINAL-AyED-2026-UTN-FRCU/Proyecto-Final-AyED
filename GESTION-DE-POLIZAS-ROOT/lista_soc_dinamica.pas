@@ -59,7 +59,7 @@ procedure cargar_soc(var l:t_lista;x:t_dato);
                  l.cab:=dir;
                end
             else
-            if EsFechaMayor(l.cab^.info.vigencia_desde,x.vigencia_desde) then
+            if EsFechaMayor_o_igual(l.cab^.info.vigencia_desde,x.vigencia_desde) then
                begin
                  dir^.siguiente:=l.cab;
                  l.cab:=dir;
@@ -75,7 +75,7 @@ procedure cargar_soc(var l:t_lista;x:t_dato);
                       end
                     else
                       begin
-                        while (l.act<>nil) and not(esfechamayor(l.act^.info.vigencia_desde,x.vigencia_desde)) do
+                        while (l.act<>nil) and not(esfechamayor_o_igual(l.act^.info.vigencia_desde,x.vigencia_desde)) do
                           begin
                               ant:=l.act;
                               l.act:=l.act^.siguiente;

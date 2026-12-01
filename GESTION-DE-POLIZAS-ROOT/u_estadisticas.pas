@@ -94,7 +94,7 @@ procedure DISTRUBUCION_FVD(var ap:t_archivo_polizas);
            ingresar_validar_fecha_completo_pol(reg_fecha_h,1,11,ano_vehiculo);
            ingresar_validar_fecha_completo_pol(reg_fecha_h,2,11,ano_vehiculo);
            ingresar_validar_fecha_completo_pol(reg_fecha_h,3,11,ano_vehiculo);
-           if not esfechamayor(reg_fecha_h,reg_fecha_d) then
+           if not esfechamayor_o_igual(reg_fecha_h,reg_fecha_d) then
              begin
                textbackground(red);
                gotoxy(18,20);
@@ -110,7 +110,7 @@ procedure DISTRUBUCION_FVD(var ap:t_archivo_polizas);
                gotoxy(28,18);
                write('                                                                                                     ');
              end;
-         until esfechamayor(reg_fecha_h,reg_fecha_d);
+         until esfechamayor_o_igual(reg_fecha_h,reg_fecha_d);
          mostrar_polizas_distribucion_FVD(ap,reg_fecha_d,reg_fecha_h);
 end;
 
