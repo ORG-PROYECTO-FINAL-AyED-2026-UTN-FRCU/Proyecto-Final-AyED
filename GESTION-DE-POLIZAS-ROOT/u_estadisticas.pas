@@ -118,7 +118,7 @@ end;
 function calculo_porcentaje(var ap:t_archivo_polizas;ano:cardinal):real;
 var
   cant_polizas_vigentes_ano,cant_polizas_vigentes:word;
-  i:integer;
+  i:longint;
   reg_pol:t_reg_polizas;
 begin
   cant_polizas_vigentes:=0;
@@ -133,8 +133,10 @@ begin
             cant_polizas_vigentes_ano:=cant_polizas_vigentes_ano+1;
         end;
     end;
-  if filesize(ap)<>0 then
-    calculo_porcentaje:=cant_polizas_vigentes_ano*100/cant_polizas_vigentes;
+  if cant_polizas_vigentes <>0 then
+    calculo_porcentaje:=cant_polizas_vigentes_ano*100/cant_polizas_vigentes
+  else
+   calculo_porcentaje:=0;
 end;
 procedure porcentaje_de_cartera(var ap:t_archivo_polizas);
 var

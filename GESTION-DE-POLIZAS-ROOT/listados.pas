@@ -240,17 +240,17 @@ begin
     write('TIPO DE COBERTURA: ',r.cobertura);
 end;
 procedure cargar_soc_poliza_vigente(var ap:t_archivo_polizas;var lista_soc:t_lista);
-          var
-           i:integer;
-           reg_polizas:t_reg_polizas;
-          begin
-            for i:=0 to filesize(ap)-1 do
-                begin
-                    leer_dato_pol(ap,i,reg_polizas);
-                    if reg_polizas.estado then
-                       cargar_soc(lista_soc,reg_polizas);
-                end;
-          end;
+var
+  i:integer;
+  reg_polizas:t_reg_polizas;
+begin
+  for i:=0 to filesize(ap)-1 do
+    begin
+    leer_dato_pol(ap,i,reg_polizas);
+    if reg_polizas.estado then
+      cargar_soc(lista_soc,reg_polizas);
+    end;
+end;
 procedure listado_de_polizas_vigentes (var a:t_archivo_polizas;var ac:t_archivo_clientes;var arbol_clientes:t_punt_arbol);
 var
   i,x,y:integer;
@@ -261,57 +261,56 @@ var
   dato_arbol_cliente:T_DATO_ARBOL;
   lista_soc:t_lista;
 begin
-   x:=1;              // X e Y sera para ubicar el gotoxy al mostrar
-   y:=5;
+  x:=1;              // X e Y sera para ubicar el gotoxy al mostrar
+  y:=5;
   crear_lista(lista_soc);
   cargar_soc_poliza_vigente(a,lista_soc);
   encabezado3;
   primero(lista_soc);
   i:=1;
-      while not(fin(lista_soc)) do
+  while not(fin(lista_soc)) do
+    begin
+      recuperar_soc(lista_soc,reg);
+      PREORDEN(arbol_clientes,reg.dni,enc,dato_arbol_cliente);       // BUSCAMOS EL DATO FALTANTE (APYNOM) EN EL REG_CLIENTES;
+      leer_dato(ac,dato_arbol_cliente.pos_arch,aux_reg_clientes);
+      nombre:=aux_reg_clientes.nombres;
+      apellido:=aux_reg_clientes.apellido;
+      lista_poliza_vigente(reg,x,y,nombre,apellido);
+      x:=x+69;
+      if x > 71 then
         begin
-          recuperar_soc(lista_soc,reg);
-          PREORDEN(arbol_clientes,reg.dni,enc,dato_arbol_cliente);       // BUSCAMOS EL DATO FALTANTE (APYNOM) EN EL REG_CLIENTES;
-          leer_dato(ac,dato_arbol_cliente.pos_arch,aux_reg_clientes);
-          nombre:=aux_reg_clientes.nombres;
-          apellido:=aux_reg_clientes.apellido;
+          x:=1;
+          if y < 22 then
             begin
-              lista_poliza_vigente(reg,x,y,nombre,apellido);
-              x:=x+69;
-              if x > 71 then
-                begin
-                  x:=1;
-                  if y < 22 then
-                    begin
-                      y:=y+8;
-                      gotoxy(1,y-1);
-                      write('------------------------------------------------------------------------------------------------------------------------')
-                    end
-                  else
-                    y:=4;
-                end;
-            end;
-          if (i mod 6 = 0) and (i<>0) then
-            begin
-              gotoxy(38,30);
-              textcolor(red);
-              writeln('Para pasar a la siguiente pagina, toque un tecla');
-              textcolor(lightgray);
-              readkey;
-              clrscr;
-              encabezado3;
-              x:=1;
-              y:=5;
-            end;
-          siguiente(lista_soc);
-          i:=i+1;
+              y:=y+8;
+              gotoxy(1,y-1);
+              write('------------------------------------------------------------------------------------------------------------------------')
+            end
+          else
+            y:=4;
         end;
-      textbackground(blue);
-      gotoxy(38,29);
-      write('Pulse una tecla para volver al menu');
-      normvideo;
-      readkey();
+      if (i mod 6 = 0) and (i<>0) then
+        begin
+          gotoxy(38,30);
+          textcolor(red);
+          writeln('Para pasar a la siguiente pagina, toque un tecla');
+          textcolor(lightgray);
+          readkey;
+          clrscr;
+          encabezado3;
+          x:=1;
+          y:=5;
+        end;
+      siguiente(lista_soc);
+      i:=i+1;
     end;
+  textbackground(blue);
+  gotoxy(38,29);
+  write('Pulse una tecla para volver al menu');
+  normvideo;
+  readkey();
+end;
+
 //AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A LISTADO (4) CONSULTA POR PATENTE.
 procedure consulta_patente(var a:t_archivo_polizas; var arbol_polizas_patente:T_PUNT_ARBOL);
 var
