@@ -3,44 +3,42 @@ unit u_estadisticas;
 interface
 uses
     crt,ARCHIVO_POLIZAS,ARCHIVO_CLIENTES,u_clientes,u_polizas,SysUtils,listados,validaciones;
-//encabezados formales de procedimientos
-procedure menu_estadistica(var Ap:t_archivo_polizas;var a:t_archivo_clientes);
 
+//encabezados formales de procedimientos los cuales son llamados en otras units
+procedure menu_estadistica(var Ap:t_archivo_polizas;var a:t_archivo_clientes);
 
 implementation
 
-
 //AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A ESTADISTICAS (1).
 procedure busqueda_polizas_entre_fechas(var ap:t_archivo_polizas;reg_fecha_d,reg_fecha_h:reg_fecha1;tipo:word; var contador:word);
-        var
-          i: cardinal;
-          leido: t_reg_polizas;
-          aux_fvd_reg,aux_fvd1,aux_fvd2,tipo_cob:string;
-
+var
+  i: cardinal;
+  leido: t_reg_polizas;
+  aux_fvd_reg,aux_fvd1,aux_fvd2,tipo_cob:string;
+begin
+  contador:=0;
+  i := 0;
+  case tipo of
+    1:tipo_cob:='TR';
+    2:tipo_cob:='RC';
+    3:tipo_cob:='IRT';
+    4:tipo_cob:='IRTP';
+    5:tipo_cob:='TC';
+  end;
+  while (i < filesize(ap)) do
+    begin
+      leer_dato_pol(ap, i, leido);
+      aux_fvd_reg:=inttostr(leido.vigencia_desde.ano)+inttostr(leido.vigencia_desde.mes)+inttostr(leido.vigencia_desde.dia);     //cargamos la fecha del dato leido
+      aux_fvd1:=inttostr(reg_fecha_d.ano)+inttostr(reg_fecha_d.mes)+inttostr(reg_fecha_d.dia);                                   //cargamos las fronteras
+      aux_fvd2:=inttostr(reg_fecha_h.ano)+inttostr(reg_fecha_h.ano)+inttostr(reg_fecha_h.ano);
+      if (aux_fvd_reg>= aux_fvd1) and (leido.cobertura=tipo_cob) then
+        if aux_fvd_reg<= aux_fvd2 then
         begin
-          contador:=0;
-          i := 0;
-          case tipo of
-            1:tipo_cob:='TR';
-            2:tipo_cob:='RC';
-            3:tipo_cob:='IRT';
-            4:tipo_cob:='IRTP';
-            5:tipo_cob:='TC';
-          end;
-          while (i < filesize(ap)) do
-          begin
-            leer_dato_pol(ap, i, leido);
-            aux_fvd_reg:=inttostr(leido.vigencia_desde.ano)+inttostr(leido.vigencia_desde.mes)+inttostr(leido.vigencia_desde.dia);     //cargamos la fecha del dato leido
-            aux_fvd1:=inttostr(reg_fecha_d.ano)+inttostr(reg_fecha_d.mes)+inttostr(reg_fecha_d.dia);                                   //cargamos las fronteras
-            aux_fvd2:=inttostr(reg_fecha_h.ano)+inttostr(reg_fecha_h.ano)+inttostr(reg_fecha_h.ano);
-            if (aux_fvd_reg>= aux_fvd1) and (leido.cobertura=tipo_cob) then
-              if aux_fvd_reg<= aux_fvd2 then
-                begin
-                     contador:=contador+1;
-                end;
-              i := i + 1;
-          end;
+          contador:=contador+1;
         end;
+      i := i + 1;
+    end;
+end;
 procedure encabezado1(FVD,FVDH:reg_fecha1);
 begin
     clrscr;
@@ -115,122 +113,121 @@ procedure DISTRUBUCION_FVD(var ap:t_archivo_polizas);
          until esfechamayor(reg_fecha_h,reg_fecha_d);
          mostrar_polizas_distribucion_FVD(ap,reg_fecha_d,reg_fecha_h);
 end;
- //AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A ESTADISTICAS (2).
- function calculo_porcentaje(var ap:t_archivo_polizas;ano:cardinal):real;
-          var
-            cant_polizas_vigentes_ano,cant_polizas_vigentes:word;
-            i:integer;
-            reg_pol:t_reg_polizas;
-          begin
-           cant_polizas_vigentes:=0;
-           cant_polizas_vigentes_ano:=0;
-            for i:=0 to filesize(ap)-1 do
-              begin
-                   leer_dato_pol(ap,i,reg_pol);
-                   if (reg_pol.estado) then
-                     begin
-                       cant_polizas_vigentes:=cant_polizas_vigentes+1;
-                       if (reg_pol.ano_vehiculo=ano) then
-                       cant_polizas_vigentes_ano:=cant_polizas_vigentes_ano+1;
-                     end;
-              end;
-            if filesize(ap)<>0 then
-            calculo_porcentaje:=cant_polizas_vigentes_ano*100/cant_polizas_vigentes;
-          end;
- procedure porcentaje_de_cartera(var ap:t_archivo_polizas);
-  var
-   ano:cardinal;
-   porcentaje:real;
- begin
+
+//AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A ESTADISTICAS (2).
+function calculo_porcentaje(var ap:t_archivo_polizas;ano:cardinal):real;
+var
+  cant_polizas_vigentes_ano,cant_polizas_vigentes:word;
+  i:integer;
+  reg_pol:t_reg_polizas;
+begin
+  cant_polizas_vigentes:=0;
+  cant_polizas_vigentes_ano:=0;
+  for i:=0 to filesize(ap)-1 do
+    begin
+      leer_dato_pol(ap,i,reg_pol);
+      if (reg_pol.estado) then
+        begin
+          cant_polizas_vigentes:=cant_polizas_vigentes+1;
+          if (reg_pol.ano_vehiculo=ano) then
+            cant_polizas_vigentes_ano:=cant_polizas_vigentes_ano+1;
+        end;
+    end;
+  if filesize(ap)<>0 then
+    calculo_porcentaje:=cant_polizas_vigentes_ano*100/cant_polizas_vigentes;
+end;
+procedure porcentaje_de_cartera(var ap:t_archivo_polizas);
+var
+  ano:cardinal;
+  porcentaje:real;
+begin
   writeln('Ingrese el año del vehiculo');
   ingresar_ano(ano);
   porcentaje:=calculo_porcentaje(ap,ano);
   clrscr;
   gotoxy(7,15);
-
   write('La cantidad de polizas vigentes de vehiculos fabricados en ',ano,' sobre el total de polizas vigentes es: ');
   textcolor(green);
   writeln(porcentaje:0:2,'%');
   normvideo;
   textbackground(Blue);
-    gotoxy(35,20);
-    writeln('PRESIONE UNA TECLA PARA MOSTRAR NUEVAMENTE EL MENU');
-    readkey;
-    normvideo;
- end;
- //AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A ESTADISTICAS (3).
+  gotoxy(35,20);
+  writeln('PRESIONE UNA TECLA PARA MOSTRAR NUEVAMENTE EL MENU');
+  readkey;
+  normvideo;
+end;
+
+//AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A ESTADISTICAS (3).
 procedure buscar_edades(var a:t_archivo_clientes;var menores_30,_30_a_menor_40,_40_a_menor_50,_50_a_menor_60,_60_a_mas,total_vigentes:word);
-          var
-           i,aux_edad:integer;
-           reg_clientes:t_reg_clientes;
-          begin
-              menores_30:=0;
-              _30_a_menor_40:=0;
-              _40_a_menor_50:=0;
-              _50_a_menor_60:=0;
-              _60_a_mas:=0;
-              total_vigentes:=0;
-              for i:=1 to filesize(a)-1 do
-                begin
-                  leer_dato(a,i,reg_clientes);
-                  aux_edad:=2026-reg_clientes.fecha_nacimiento.ano;
-                  if (reg_clientes.estado) then
-                  begin
-                     inc(total_vigentes);
-                    if (aux_edad<30) then
-                       Inc(menores_30)
-                       else
-                         if (aux_edad<50) then
-                           inc(_40_a_menor_50)
-                           else
-                             if (aux_edad<60) then
-                               inc(_50_a_menor_60)
-                               else
-                                 if (aux_edad>=60) then
-                                   inc(_60_a_mas);
-                  end;
-
-                end;
-          end;
+var
+  i,aux_edad:integer;
+  reg_clientes:t_reg_clientes;
+begin
+  menores_30:=0;
+  _30_a_menor_40:=0;
+  _40_a_menor_50:=0;
+  _50_a_menor_60:=0;
+  _60_a_mas:=0;
+  total_vigentes:=0;
+  for i:=1 to filesize(a)-1 do
+    begin
+      leer_dato(a,i,reg_clientes);
+      aux_edad:=2026-reg_clientes.fecha_nacimiento.ano;
+      if (reg_clientes.estado) then
+        begin
+          inc(total_vigentes);
+          if (aux_edad<30) then
+            Inc(menores_30)
+          else
+            if (aux_edad<50) then
+              inc(_40_a_menor_50)
+            else
+              if (aux_edad<60) then
+                inc(_50_a_menor_60)
+              else
+                if (aux_edad>=60) then
+                  inc(_60_a_mas);
+        end;
+    end;
+end;
 function porcentaje(var x,y:word):real;
-         begin
-           if y<>0 then
-           porcentaje:=x*100/y
-           else
-             porcentaje:=0;
-         end;
+begin
+  if y<>0 then
+    porcentaje:=x*100/y
+  else
+    porcentaje:=0;
+end;
 procedure listado_estadistica_edad(var menores_30,_30_a_menor_40,_40_a_menor_50,_50_a_menor_60,_60_a_mas,total_vigentes:word);
-          begin
-            clrscr;
-            gotoxy(40,4);
-            writeln('DISTRIBUCION DE CLIENTES ACTIVOS POR EDAD');
-            gotoxy(32,6);
-            write('Clientes menores de 30 años              :', menores_30,'            ');
-            textcolor(green);
-            writeln(porcentaje(menores_30,total_vigentes):0:2,'%');
-            textcolor(lightgray);
-            gotoxy(32,8);
-            write('Clientes de 30 años a menores de 40 años :', _30_a_menor_40,'             ');
-            textcolor(green);
-            writeln('%',porcentaje(_30_a_menor_40,total_vigentes):0:2);
-            textcolor(lightgray);
-            gotoxy(32,10);
-            write('Clientes de 40 años a menores de 50 años :', _40_a_menor_50,'             ');
-            textcolor(green);
-            writeln('%',porcentaje(_40_a_menor_50,total_vigentes):0:2);
-            textcolor(lightgray);
-            gotoxy(32,12);
-            write('Clientes de 50 años a menores de 60 años :', _50_a_menor_60,'             ');
-            textcolor(green);
-            writeln('%',porcentaje(_50_a_menor_60,total_vigentes):0:2);
-            textcolor(lightgray);
-            gotoxy(32,14);
-            write('Clientes de 60 años o mas                :', _60_a_mas,'             ');
-            textcolor(green);
-            writeln('%',porcentaje(_60_a_mas,total_vigentes):0:2);
-            textcolor(lightgray);
-          end;
-
+begin
+  clrscr;
+  gotoxy(40,4);
+  writeln('DISTRIBUCION DE CLIENTES ACTIVOS POR EDAD');
+  gotoxy(32,6);
+  write('Clientes menores de 30 años              :', menores_30,'            ');
+  textcolor(green);
+  writeln(porcentaje(menores_30,total_vigentes):0:2,'%');
+  textcolor(lightgray);
+  gotoxy(32,8);
+  write('Clientes de 30 años a menores de 40 años :', _30_a_menor_40,'             ');
+  textcolor(green);
+  writeln('%',porcentaje(_30_a_menor_40,total_vigentes):0:2);
+  textcolor(lightgray);
+  gotoxy(32,10);
+  write('Clientes de 40 años a menores de 50 años :', _40_a_menor_50,'             ');
+  textcolor(green);
+  writeln('%',porcentaje(_40_a_menor_50,total_vigentes):0:2);
+  textcolor(lightgray);
+  gotoxy(32,12);
+  write('Clientes de 50 años a menores de 60 años :', _50_a_menor_60,'             ');
+  textcolor(green);
+  writeln('%',porcentaje(_50_a_menor_60,total_vigentes):0:2);
+  textcolor(lightgray);
+  gotoxy(32,14);
+  write('Clientes de 60 años o mas                :', _60_a_mas,'             ');
+  textcolor(green);
+  writeln('%',porcentaje(_60_a_mas,total_vigentes):0:2);
+  textcolor(lightgray);
+end;
 procedure DISTRIBUCION_CARTERA_EDAD(var a:t_archivo_clientes);
 var
   i,ctt:integer;
@@ -244,6 +241,7 @@ begin
   normvideo;
   readkey();
 end;
+
 //AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A ESTADISTICAS (4).
 Procedure MOSTRAR_CANTIDAD_POLIZAS_ACTIVAS(Cont_C,Cont_FORD,Cont_F,Cont_VW,Cont_R,Total:word);
 begin
@@ -290,9 +288,6 @@ begin
    normvideo;
    readkey();
 end;
-
-
-
 Procedure CANTIDAD_POLIZAS_ACTIVAS(var AP:t_archivo_polizas);
 var
    Cont_C,Cont_FORD,Cont_F,Cont_VW,Cont_R,Total:word;
@@ -323,9 +318,7 @@ begin
    MOSTRAR_CANTIDAD_POLIZAS_ACTIVAS(Cont_C,Cont_FORD,Cont_F,Cont_VW,Cont_R,Total);
 end;
 
-
-
-
+//menu principal estadisticas
 procedure menu_estadistica(var Ap:t_archivo_polizas;var a:t_archivo_clientes);
 var
   res:string;
@@ -368,7 +361,4 @@ begin
       end;
   until vc=true;
 end;
-
-begin
-
 end.
