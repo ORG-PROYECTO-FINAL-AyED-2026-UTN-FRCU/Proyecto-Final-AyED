@@ -180,8 +180,8 @@ if es_valido_dni = True then                    // este if filtra si el usuario 
           end
         else
           menu_patente(arch_polizas,dni,pos,arbol_poliza_patente);
+      end;
   end;
-end;
 end;
 end.
 
