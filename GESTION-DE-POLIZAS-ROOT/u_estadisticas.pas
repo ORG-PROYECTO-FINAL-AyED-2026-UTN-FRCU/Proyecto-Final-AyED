@@ -171,7 +171,7 @@ begin
   _50_a_menor_60:=0;
   _60_a_mas:=0;
   total_vigentes:=0;
-  for i:=1 to filesize(a)-1 do
+  for i:=0 to filesize(a)-1 do
     begin
       leer_dato(a,i,reg_clientes);
       aux_edad:=2026-reg_clientes.fecha_nacimiento.ano;
@@ -181,14 +181,17 @@ begin
           if (aux_edad<30) then
             Inc(menores_30)
           else
-            if (aux_edad<50) then
-              inc(_40_a_menor_50)
-            else
-              if (aux_edad<60) then
-                inc(_50_a_menor_60)
+           if (aux_edad<40) then
+             inc(_30_a_menor_40)
+             else
+              if (aux_edad<50) then
+                inc(_40_a_menor_50)
               else
-                if (aux_edad>=60) then
-                  inc(_60_a_mas);
+                if (aux_edad<60) then
+                  inc(_50_a_menor_60)
+                else
+                  if (aux_edad>=60) then
+                    inc(_60_a_mas);
         end;
     end;
 end;

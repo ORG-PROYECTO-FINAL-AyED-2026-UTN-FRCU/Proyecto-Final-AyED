@@ -8,7 +8,7 @@ uses
 procedure Listado_clientes(var a:t_archivo_clientes; var reg:t_reg_clientes;var auxy:integer;var arbol:T_PUNT_ARBOL);
 Procedure mostrar_dato_listado_clientes(var A:t_archivo_clientes;var arbol:T_PUNT_ARBOL);
 procedure listado_de_polizas_vigentes (var a:t_archivo_polizas;var ac:t_archivo_clientes;var arbol_clientes:t_punt_arbol);
-procedure menu_listados(var a:t_archivo_clientes ; var ap:t_archivo_polizas;var arbol_clientes,arbol_polizas_patente:T_PUNT_ARBOL);
+procedure menu_listados(var a:t_archivo_clientes ; var ap:t_archivo_polizas;var arbol_clientes_dni,arbol_polizas_patente:T_PUNT_ARBOL);
 
 implementation
 //AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A LISTADO (1)  LISTADO CLIENTES.
@@ -189,21 +189,23 @@ begin
   normvideo;
   readkey;
 end;
-procedure Listado_de_Polizas_de_un_contratante(var a:t_archivo_clientes ; var ap:t_archivo_polizas);
+procedure Listado_de_Polizas_de_un_contratante(var a:t_archivo_clientes ; var ap:t_archivo_polizas;var arbol_clientes_dni:T_PUNT_ARBOL);
 var
   dni:string;
-  valido:boolean;
+  valido,enc:boolean;
   res:char;
   pos:integer;
   dato:t_reg_clientes;
+  dato_arbol:T_DATO_ARBOL;
 begin
   ingresar_dni_opciones(dni,valido,res);
   if res <> '0' then
     begin
-      busqueda_dni(a,dni,pos);
-      if pos <> -1 then
+       preorden(arbol_clientes_dni,dni,enc,dato_arbol);
+      //busqueda_dni(a,dni,pos);
+      if enc then
         begin
-          leer_dato(a,pos,dato);
+          leer_dato(a,dato_arbol.pos_arch,dato);
           encabezado2(dato);
           mostrar_polizas(ap,dni,dato);
         end
@@ -384,7 +386,7 @@ begin
           end;
     end;
 end;
-procedure consulta_poliza(var ap:t_archivo_polizas ;var a:t_archivo_clientes);
+procedure consulta_poliza(var ap:t_archivo_polizas ;var a:t_archivo_clientes;var arbol_clientes_dni:T_PUNT_ARBOL);
           var
             poliza:string;
             pos,poliza_int:integer;
@@ -392,6 +394,7 @@ procedure consulta_poliza(var ap:t_archivo_polizas ;var a:t_archivo_clientes);
             reg_poliza:t_reg_polizas;
             reg_clientes:t_reg_clientes;
             nombre,apellido:string;
+            dato_arbol:T_DATO_ARBOL;
               begin
                   ingresar_validar_poliza(poliza);
                   poliza_int:=StrToInt(poliza);
@@ -399,8 +402,9 @@ procedure consulta_poliza(var ap:t_archivo_polizas ;var a:t_archivo_clientes);
                     begin
                       busqueda_poliza(ap,poliza_int,pos,enc);// siempre se va a encontrar
                           leer_dato_pol(ap,pos,reg_poliza);
-                          busqueda_dni(a,reg_poliza.dni,pos);  //misma variable pos que la busqueda anterior, no se si esta bien, creo que si;
-                          leer_dato(a,pos,reg_clientes);
+                          PREORDEN(arbol_clientes_dni,reg_poliza.dni,enc,dato_arbol);
+                          //busqueda_dni(a,reg_poliza.dni,pos);  //misma variable pos que la busqueda anterior, no se si esta bien, creo que si;
+                          leer_dato(a,dato_arbol.pos_arch,reg_clientes);
                           nombre:=reg_clientes.nombres;
                           apellido:=reg_clientes.apellido;
                           clrscr;
@@ -411,7 +415,7 @@ procedure consulta_poliza(var ap:t_archivo_polizas ;var a:t_archivo_clientes);
                   mensaje_poliza_no_encontrada
                 end;
 
-procedure menu_listados(var a:t_archivo_clientes ; var ap:t_archivo_polizas;var arbol_clientes,arbol_polizas_patente:T_PUNT_ARBOL);
+procedure menu_listados(var a:t_archivo_clientes ; var ap:t_archivo_polizas;var arbol_clientes_dni,arbol_polizas_patente:T_PUNT_ARBOL);
 var res:string;
   vc:boolean;
 begin
@@ -436,17 +440,17 @@ begin
          vc:=true;
      '1':
          begin
-              mostrar_dato_listado_clientes(a,arbol_clientes);
+              mostrar_dato_listado_clientes(a,arbol_clientes_dni);
               vc:=true;
          end;
      '2':
          begin
-              Listado_de_Polizas_de_un_contratante(a,ap);
+              Listado_de_Polizas_de_un_contratante(a,ap,arbol_clientes_dni);
               vc:=true;
          end;
      '3':
          begin
-           listado_de_polizas_vigentes(ap,a,arbol_clientes);
+           listado_de_polizas_vigentes(ap,a,arbol_clientes_dni);
            vc:=True;
          end;
      '4':
@@ -456,7 +460,7 @@ begin
          end;
      '5':
          begin
-          consulta_poliza(ap,a);
+          consulta_poliza(ap,a,arbol_clientes_dni);
           vc:=true;
          end
      else

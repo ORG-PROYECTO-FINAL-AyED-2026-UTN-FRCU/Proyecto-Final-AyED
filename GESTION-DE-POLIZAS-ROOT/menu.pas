@@ -175,7 +175,7 @@ repeat
     case opcion of
     '0': ;
     '1': menu_clientes(arch_clientes,arbol_clientes,arbol_clientes_dni);
-    '2': menu_poliza(arch_polizas,arch_clientes,arbol_polizas_patente);
+    '2': menu_poliza(arch_polizas,arch_clientes,arbol_polizas_patente,arbol_clientes_dni);
     '3': menu_listados(arch_clientes , arch_polizas,arbol_clientes_dni,arbol_polizas_patente);
     '4':menu_estadistica(arch_polizas,arch_clientes);
     else

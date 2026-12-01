@@ -4,7 +4,7 @@ uses
   Classes, SysUtils,ARCHIVO_POLIZAS,archivo_clientes,validaciones,u_clientes,u_polizas,crt,u_arbol;
 const
   ruta_polizas='arch_polizas.dat';
-procedure menu_poliza (var arch_polizas:t_archivo_polizas;var arch_clientes:t_archivo_clientes;var arbol_poliza_patente:T_PUNT_ARBOL);
+procedure menu_poliza (var arch_polizas:t_archivo_polizas;var arch_clientes:t_archivo_clientes;var arbol_poliza_patente,arbol_clientes_dni:T_PUNT_ARBOL);
 procedure menu_poliza_encontrado (var arch_polizas:t_archivo_polizas ; var pos:longint);
 procedure menu_poliza_no_encontrado(var arch_polizas:t_archivo_polizas;dni1:string;patente_1:string;var arbol_poliza_patente:T_PUNT_ARBOL);
 implementation
@@ -150,20 +150,21 @@ begin
     menu_poliza_no_encontrado(arch_polizas,dni,patente,arbol_poliza_patente);
 end;
 {MENU POLIZA PRINCIPAL}
-procedure menu_poliza (var arch_polizas:t_archivo_polizas; var arch_clientes:t_archivo_clientes;var arbol_poliza_patente:T_PUNT_ARBOL);
+procedure menu_poliza (var arch_polizas:t_archivo_polizas; var arch_clientes:t_archivo_clientes;var arbol_poliza_patente,arbol_clientes_dni:T_PUNT_ARBOL);
 var
   res:char;
   dni:string;
   patente:String;
-  es_valido_dni,es_valido_Patente:boolean;
+  es_valido_dni,es_valido_Patente,enc:boolean;
   pos:longint;
   aux:t_reg_clientes;
+  dato_arbol:T_DATO_ARBOL;
 begin
 ingresar_dni_opciones(dni,es_valido_dni,res);
 if es_valido_dni = True then                    // este if filtra si el usuario ingreso 0 (volver) ya que si ingreso un 1, el procedimiento ingresar_dni se va a repetir hasta que ingrese uno valido
   begin
-    busqueda_dni(arch_clientes,dni,pos);
-    if pos = -1 then
+    preorden(arbol_clientes_dni,dni,enc,dato_arbol);
+    if not(enc) then
       begin
         gotoxy(35,15);
         writeln('CLIENTE NO ENCONTRADO. DAR DE ALTA');
@@ -171,7 +172,7 @@ if es_valido_dni = True then                    // este if filtra si el usuario 
       end
     else
       begin
-        leer_dato(arch_clientes,pos,aux);
+        leer_dato(arch_clientes,dato_arbol.pos_arch,aux);
         if aux.estado = False then
           begin
             gotoxy(35,15);

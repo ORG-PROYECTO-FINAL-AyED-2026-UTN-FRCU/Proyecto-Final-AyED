@@ -22,7 +22,7 @@ procedure guardar_registro (var a:t_archivo_clientes ; pos:cardinal ; registro:t
 procedure modificar_registro (var registro:t_reg_clientes; campo:string; dato_modificado:string;fecha_modificada:reg_fecha;dir_modificada:reg_direccion);
 procedure mostrar_registro (r:t_reg_clientes);
 procedure carga_registro (var r:t_reg_clientes ; dni_1:string);
-procedure busqueda_dni (var a:t_archivo_clientes ; buscado : string; var pos:longint);
+//procedure busqueda_dni (var a:t_archivo_clientes ; buscado : string; var pos:longint);
 procedure modificar_datos (var arch_clientes:t_archivo_clientes ; campo:string ; var pos:word);
 //otros
 procedure mensaje_continuar_menu;
