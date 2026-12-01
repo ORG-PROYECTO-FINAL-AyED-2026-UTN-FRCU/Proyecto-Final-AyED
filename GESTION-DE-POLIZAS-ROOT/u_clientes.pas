@@ -32,6 +32,7 @@ procedure Confirmar_clientes(var reg:t_reg_clientes;var confirmar:boolean);
 procedure mensaje_datos_descartados;
 procedure modificar_reg_Confirmacion (var Reg: t_reg_clientes; campo: char);
 procedure mensaje_cliente_encontrado;
+procedure mensaje_cliente_no_encontrado;
 implementation
 procedure mensaje_cliente_encontrado;
 begin
@@ -39,6 +40,14 @@ begin
   textbackground(Green);
   gotoxy(35,6);
   write('CLIENTE ENCONTRADO CORRECTAMENTE');
+  normVideo;
+end;
+procedure mensaje_cliente_no_encontrado;
+begin
+  clrscr;
+  textbackground(red);
+  gotoxy(47,15);
+  write('CLIENTE NO ENCONTRADO');
   normVideo;
 end;
 procedure mensaje_datos_descartados;

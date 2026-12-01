@@ -5,13 +5,13 @@ unit listados;
 interface
 uses
   u_clientes,u_polizas,crt,ARCHIVO_POLIZAS,archivo_clientes,validaciones,u_arbol,SysUtils,lista_soc_dinamica,unit_base_cola_dinamica;
-procedure menu_listados(var a:t_archivo_clientes ; var ap:t_archivo_polizas;var arbol_clientes,arbol_polizas_patente:T_PUNT_ARBOL);
-Procedure mostrar_dato_listado_clientes(var A:t_archivo_clientes;var arbol:T_PUNT_ARBOL);
 procedure Listado_clientes(var a:t_archivo_clientes; var reg:t_reg_clientes;var auxy:integer;var arbol:T_PUNT_ARBOL);
+Procedure mostrar_dato_listado_clientes(var A:t_archivo_clientes;var arbol:T_PUNT_ARBOL);
 procedure listado_de_polizas_vigentes (var a:t_archivo_polizas;var ac:t_archivo_clientes;var arbol_clientes:t_punt_arbol);
+procedure menu_listados(var a:t_archivo_clientes ; var ap:t_archivo_polizas;var arbol_clientes,arbol_polizas_patente:T_PUNT_ARBOL);
 
 implementation
-//listado clientes
+//AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A LISTADO (1)  LISTADO CLIENTES.
 procedure encabezado1;
 begin
     clrscr;
@@ -108,6 +108,7 @@ begin //PARTE FIJA
     readkey;
   end;
 end;
+//AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A LISTADO (2) LISTADO DE POLIZAS DE UN CLIENTE.
 procedure encabezado2 (r:t_reg_clientes);
 begin
     clrscr;
@@ -190,54 +191,6 @@ begin
   normvideo;
   readkey;
 end;
-procedure mostrar_registro_pol_apynom (r:t_reg_polizas;nombre,apellido:string);
-begin
-  with r do
-    begin
-      gotoxy(40,10);
-      writeln('Poliza: ', numero_poliza);
-      gotoxy(40,11);
-      writeln('DNI: ', dni);
-      gotoxy(40,12);
-      writeln('Nombre: ', Nombre);
-      gotoxy(40,13);
-      writeln('Apellido: ', apellido);
-      gotoxy(40,14);
-      writeln('Marca: ', marca);
-      gotoxy(40,15);
-      writeln('Modelo: ', modelo);
-      gotoxy(40,16);
-      writeln('Año del vehiculo: ', Ano_Vehiculo);
-      gotoxy(40,17);
-      writeln('Patente: ', patente);
-      gotoxy(40,18);
-      writeln('Suma asegurada: $', Suma_asegurada:0:2);
-      gotoxy(40,19);
-      writeln('Cobertura: ', cobertura);
-      gotoxy(40,20);
-      WriteLn('Vigencia desde: ', vigencia_desde.dia,'/',vigencia_desde.mes,'/',vigencia_desde.ano);
-      gotoxy(40,21);
-      WriteLn('Vigencia hasta: ', vigencia_hasta.dia,'/',vigencia_hasta.mes,'/',vigencia_hasta.ano);
-      gotoxy(40,22);
-      writeln('Valor de cuota: $', Valor_cuota:0:2);
-      gotoxy(40,23);
-      if estado = true then
-         begin
-              write('Estado: ');
-              textcolor(green);
-              writeln('ACTIVO');
-           textcolor(lightgray);
-         end
-      else
-          begin
-               write('Estado: ');
-               textcolor(red);
-               writeln('INACTIVO');
-               textcolor(lightgray);
-          end;
-    end;
-end;
-//Listado de Polizas de un contratante/cliente
 procedure Listado_de_Polizas_de_un_contratante(var a:t_archivo_clientes ; var ap:t_archivo_polizas);
 var
   dni:string;
@@ -251,11 +204,19 @@ begin
     begin
       busqueda_dni(a,dni,pos);
       if pos <> -1 then
-        leer_dato(a,pos,dato);
-      encabezado2(dato);
-      mostrar_polizas(ap,dni,dato);
+        begin
+          leer_dato(a,pos,dato);
+          encabezado2(dato);
+          mostrar_polizas(ap,dni,dato);
+        end
+      else
+      begin
+      mensaje_cliente_no_encontrado;
+      readkey;
+      end;
     end;
 end;
+//AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A LISTADO (3) LISTADO DE POLIZAS VIGENTES.
 procedure encabezado3;
 begin
     clrscr;
@@ -293,8 +254,6 @@ procedure cargar_soc_poliza_vigente(var ap:t_archivo_polizas;var lista_soc:t_lis
 procedure listado_de_polizas_vigentes (var a:t_archivo_polizas;var ac:t_archivo_clientes;var arbol_clientes:t_punt_arbol);
 var
   i,x,y:integer;
-  cola1:t_cola;
-  dir:word;
   reg:t_reg_polizas;
   enc:boolean;
   aux_reg_clientes:t_reg_clientes;
@@ -353,10 +312,10 @@ begin
       normvideo;
       readkey();
     end;
+//AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A LISTADO (4) CONSULTA POR PATENTE.
 procedure consulta_patente(var a:t_archivo_polizas; var arbol_polizas_patente:T_PUNT_ARBOL);
 var
   patente:string;
-  pos:integer;
   r:t_reg_polizas;
   enc:boolean;
   dato_arbol:T_DATO_ARBOL;
@@ -377,6 +336,54 @@ begin
     end
   else
   mensaje_patente_no_encontrada;
+end;
+//AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A LISTADO (5) CONSULTA POR POLIZA.
+procedure mostrar_registro_pol_apynom (r:t_reg_polizas;nombre,apellido:string);
+begin
+  with r do
+    begin
+      gotoxy(40,10);
+      writeln('Poliza: ', numero_poliza);
+      gotoxy(40,11);
+      writeln('DNI: ', dni);
+      gotoxy(40,12);
+      writeln('Nombre: ', Nombre);
+      gotoxy(40,13);
+      writeln('Apellido: ', apellido);
+      gotoxy(40,14);
+      writeln('Marca: ', marca);
+      gotoxy(40,15);
+      writeln('Modelo: ', modelo);
+      gotoxy(40,16);
+      writeln('Año del vehiculo: ', Ano_Vehiculo);
+      gotoxy(40,17);
+      writeln('Patente: ', patente);
+      gotoxy(40,18);
+      writeln('Suma asegurada: $', Suma_asegurada:0:2);
+      gotoxy(40,19);
+      writeln('Cobertura: ', cobertura);
+      gotoxy(40,20);
+      WriteLn('Vigencia desde: ', vigencia_desde.dia,'/',vigencia_desde.mes,'/',vigencia_desde.ano);
+      gotoxy(40,21);
+      WriteLn('Vigencia hasta: ', vigencia_hasta.dia,'/',vigencia_hasta.mes,'/',vigencia_hasta.ano);
+      gotoxy(40,22);
+      writeln('Valor de cuota: $', Valor_cuota:0:2);
+      gotoxy(40,23);
+      if estado = true then
+         begin
+              write('Estado: ');
+              textcolor(green);
+              writeln('ACTIVO');
+           textcolor(lightgray);
+         end
+      else
+          begin
+               write('Estado: ');
+               textcolor(red);
+               writeln('INACTIVO');
+               textcolor(lightgray);
+          end;
+    end;
 end;
 procedure consulta_poliza(var ap:t_archivo_polizas ;var a:t_archivo_clientes);
           var
