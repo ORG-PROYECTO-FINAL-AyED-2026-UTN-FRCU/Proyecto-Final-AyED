@@ -1,7 +1,7 @@
 unit Menu_Polizas;
 interface
 uses
-  Classes, SysUtils,ARCHIVO_POLIZAS,archivo_clientes,validaciones,u_clientes,u_polizas,crt,u_arbol,gestion_experiencia_usuario;
+  ARCHIVO_POLIZAS,archivo_clientes,validaciones,u_clientes,u_polizas,crt,u_arbol,gestion_experiencia_usuario;
 const
   ruta_polizas='arch_polizas.dat';
 procedure menu_poliza (var arch_polizas:t_archivo_polizas;var arch_clientes:t_archivo_clientes;var arbol_poliza_patente,arbol_clientes_dni:T_PUNT_ARBOL);
