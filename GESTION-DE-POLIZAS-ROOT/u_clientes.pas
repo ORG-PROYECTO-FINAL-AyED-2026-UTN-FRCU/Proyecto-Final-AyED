@@ -23,7 +23,6 @@ procedure modificar_registro (var registro:t_reg_clientes; campo:string; dato_mo
 procedure mostrar_registro (r:t_reg_clientes);
 procedure carga_registro (var r:t_reg_clientes ; dni_1:string);
 //procedure busqueda_dni (var a:t_archivo_clientes ; buscado : string; var pos:longint);
-procedure modificar_datos (var arch_clientes:t_archivo_clientes ; campo:string ; var pos:word);
 //otros
 procedure Confirmar_clientes(var reg:t_reg_clientes;var confirmar:boolean);
 procedure modificar_reg_Confirmacion (var Reg: t_reg_clientes; campo: char);
@@ -356,58 +355,6 @@ begin
     end;
   until (valido);
 end;
-procedure modificar_datos (var arch_clientes:t_archivo_clientes ; campo:string ; var pos:word);
-var
-  registro_clientes : t_reg_clientes;
-  dato_modificado:shortstring;  // CAMBIE ESTO DE STRING--->> ShortString por compatibilidad de rangos en Strings acotados
-  fecha_modificada:reg_fecha;
-  reg_modificado:reg_fecha;
-  dir_modificada:reg_direccion;
-  vc2:string;
-begin
- repeat
-  campo_valido(campo);
-  leer_dato(arch_clientes,pos,registro_clientes);
-  clrscr;
-  if campo <> '0' then
-    begin
-    case campo of
-    '1': ingresar_apellido(dato_modificado);
-    '2': ingresar_nombre(dato_modificado);
-    '3':begin
-      ingresar_direccion_calle(dir_modificada.calle,2);
-      ingresar_direccion_nro(dir_modificada.nro,2);
-       end;
-    '4': begin
-           clrscr;
-           gotoxy(35,10);
-           writeln('Ingrese la nueva fecha de nacimiento');
-           ingresar_validar_fecha_completo(fecha_modificada,1,2);
-           ingresar_validar_fecha_completo(fecha_modificada,2,2);
-           ingresar_validar_fecha_completo(fecha_modificada,3,2);
-           modificar_registro(registro_clientes,campo,dato_modificado,fecha_modificada,dir_modificada);
-           guardar_registro(arch_clientes,pos,registro_clientes);
-         end;
-    '5': ingresar_validar_celular(dato_modificado,2);
-    '6':Ingresar_mail(dato_modificado,2);
-
-    end;
-      modificar_registro(registro_clientes,campo,dato_modificado,fecha_modificada,dir_modificada);
-      guardar_registro(arch_clientes,pos,registro_clientes);
-    end;
-  mensaje_datos_modificados;
-  mostrar_registro(registro_clientes);
-   gotoxy(42,20);
-  writeln('Desea moficiar mas datos');
-  gotoxy(44,21);
-  writeln('1:MODIFICAR');
-  gotoxy(44,22);
-  writeln('0: Salir');
-  vc2:=readkey;
-  clrscr;
- until vc2='0' ;
-
-end;
 //---------------- HASTA ACA LAS FUNCIONES DED INGRESO DE DATOS SEGUROS ------------------------
 
 
@@ -539,7 +486,6 @@ begin
     end;
   clrscr;
   mostrar_registro(reg);
-
 end;
 procedure no_confirmar (var reg:t_reg_clientes;var vc:boolean);
 var
@@ -575,8 +521,10 @@ repeat
   else
     begin
       gotoxy(36,26);
+      textbackground(red);
       writeln('OPCION SELECCIONADA INVALIDA. PULSE UNA TECLA PARA VOLVER A INGRESAR.');
       readkey();
+      normvideo;
       gotoxy(36,26);
       write('                                                                             ');
     end;
@@ -613,8 +561,10 @@ repeat
     else
         begin
           gotoxy(36,26);
+          textbackground(red);
           writeln('OPCION SELECCIONADA INVALIDA. PULSE UNA TECLA PARA VOLVER A INGRESAR.');
           readkey();
+          normvideo;
           gotoxy(36,26);
           writeln('                                                                        ');
         end;
