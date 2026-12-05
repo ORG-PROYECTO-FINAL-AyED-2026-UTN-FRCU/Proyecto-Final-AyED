@@ -79,7 +79,7 @@ begin
                    guardar_registro_pol(arch_polizas,pos,registro_polizas);
                  end
       else
-        mensaje_opcion_invalida;
+        mensaje_opcion_invalida_con_clrscr(35,10);
       end;
     end;
 end;
@@ -118,7 +118,7 @@ begin
               guardar_registro_pol(arch_polizas,pos,registro_polizas);
           end
         else
-          mensaje_opcion_invalida;
+          mensaje_opcion_invalida_con_clrscr(35,10);
   end;
 end;
 

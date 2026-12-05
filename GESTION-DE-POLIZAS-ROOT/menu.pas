@@ -45,7 +45,7 @@ begin
               end;
           end
         else
-          mensaje_opcion_invalida;
+          mensaje_opcion_invalida_con_clrscr(35,10);
   end;
 end;
 procedure menu_cliente_encontrado (var arch_clientes:t_archivo_clientes ; dni1:string; var pos:word);
@@ -99,7 +99,7 @@ begin
                guardar_registro(arch_clientes,pos,registro_clientes);
            end;
       else
-        mensaje_opcion_invalida;
+        mensaje_opcion_invalida_con_clrscr(35,10);
       end;
     end;
 end;
@@ -164,7 +164,7 @@ repeat
     '3': menu_listados(arch_clientes , arch_polizas,arbol_clientes_dni,arbol_polizas_patente);
     '4':menu_estadistica(arch_polizas,arch_clientes);
     else
-      mensaje_opcion_invalida;
+      mensaje_opcion_invalida_con_clrscr(35,10);
     end;
 until opcion = '0';
 end;

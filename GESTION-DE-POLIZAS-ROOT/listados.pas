@@ -464,7 +464,7 @@ begin
           vc:=true;
          end
      else
-       mensaje_opcion_invalida;
+       mensaje_opcion_invalida_con_clrscr(30,15);
      end;
    until vc=true;
 end;

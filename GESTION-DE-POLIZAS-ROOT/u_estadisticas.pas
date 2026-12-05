@@ -367,7 +367,7 @@ begin
             CANTIDAD_POLIZAS_ACTIVAS(AP)
           end
       else
-        mensaje_opcion_invalida;
+        mensaje_opcion_invalida_con_clrscr(30,15);
       end;
   until vc=true;
 end;

@@ -263,15 +263,7 @@ begin
            write('Dia: ');
            vc:=validar_rango_fecha(reg.dia, 1, 31);
            if not vc then
-             begin
-               gotoxy(35,i+2);
-               TextBackground(red);
-               write('ERROR. PULSE UNA TECLA PARA VOLVER A INGRESAR');
-               readkey();
-               normvideo;
-               gotoxy(35,i+2);
-               write('                                                   ');  //limpia la linea
-             end;
+             mensaje_entrada_invalida_sin_clrscr(35,i+2)
          until vc=True;
        end;
      2:
@@ -283,15 +275,7 @@ begin
            write('Mes: ');
            vc:=validar_rango_fecha(reg.mes, 1, 12);
            if not vc then
-             begin
-               gotoxy(35,i+3);                                                             //validar_rango_fecha(reg.ano, 1900, 2049);
-               TextBackground(red);
-               write('ERROR. PULSE UNA TECLA PARA VOLVER A INGRESAR');
-               readkey();
-               normvideo;
-               gotoxy(35,i+3);
-               write('                                                   ');  //limpia la linea
-             end;
+             mensaje_entrada_invalida_sin_clrscr(35,i+3)
            until vc=True;
          end;
      3:
@@ -303,15 +287,7 @@ begin
            write('Año: ');
            vc:=validar_rango_fecha(reg.ano, 1900, 2049);
            if not vc then
-             begin
-               gotoxy(35,i+4);
-               TextBackground(red);
-               write('ERROR. PULSE UNA TECLA PARA VOLVER A INGRESAR');
-               readkey();
-               normvideo;
-               gotoxy(35,i+4);
-               write('                                                   ');  //limpia la linea
-             end;
+             mensaje_entrada_invalida_sin_clrscr(35,i+4)
            until vc=True;
          end;
    end;
@@ -342,16 +318,8 @@ begin
     campo:=readkey;
     case lowercase(campo) of
     '1', '2', '3', '4', '5', '6', '0': valido:=True;
-
     else
-      begin
-        textbackground(red);
-        gotoxy(35,20);
-        writeln('CAMPO INVALIDO; PULSE UNA TECLA PARA VOLVER A INGRESAR. ');
-        readkey();
-        normVideo;
-        clrscr;
-      end;
+      mensaje_opcion_invalida_sin_clrscr(35,20);
     end;
   until (valido);
 end;
@@ -519,15 +487,7 @@ repeat
         vc_aux:=True;
       end;
   else
-    begin
-      gotoxy(36,26);
-      textbackground(red);
-      writeln('OPCION SELECCIONADA INVALIDA. PULSE UNA TECLA PARA VOLVER A INGRESAR.');
-      readkey();
-      normvideo;
-      gotoxy(36,26);
-      write('                                                                             ');
-    end;
+    mensaje_opcion_invalida_sin_clrscr(36,26);
   end;
 until vc_aux =true;
 end;
@@ -559,15 +519,7 @@ repeat
           normvideo;
         end;
     else
-        begin
-          gotoxy(36,26);
-          textbackground(red);
-          writeln('OPCION SELECCIONADA INVALIDA. PULSE UNA TECLA PARA VOLVER A INGRESAR.');
-          readkey();
-          normvideo;
-          gotoxy(36,26);
-          writeln('                                                                        ');
-        end;
+      mensaje_opcion_invalida_sin_clrscr(36,26);
   end;
 until vc;
 end;

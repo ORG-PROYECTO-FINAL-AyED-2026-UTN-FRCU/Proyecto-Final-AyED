@@ -7,7 +7,9 @@ procedure mensaje_cliente_encontrado;
 procedure mensaje_cliente_no_encontrado;
 procedure mensaje_datos_descartados;
 procedure mensaje_datos_modificados;
-procedure mensaje_opcion_invalida;
+procedure mensaje_opcion_invalida_con_clrscr(x,y:byte);
+procedure mensaje_opcion_invalida_sin_clrscr(x,y:byte);
+procedure mensaje_entrada_invalida_sin_clrscr (x,y:byte);
 procedure mensaje_continuar_menu;
 procedure mensaje_y_cambio_estado_cliente (var r:t_reg_clientes);
 procedure mostrar_estado_cliente (estado:boolean);
@@ -48,15 +50,35 @@ begin
   normvideo;
   clrscr;
 end;
-procedure mensaje_opcion_invalida;
+procedure mensaje_opcion_invalida_con_clrscr(x,y:byte);
 begin
   clrscr;
-  gotoxy(35,10);
+  gotoxy(x,y);
   textbackground(red);
   writeln('OPCION SELECCIONADA INVALIDA. PULSE UNA TECLA PARA VOLVER.');
   readkey();
   normVideo;
   CLRSCR;
+end;
+procedure mensaje_opcion_invalida_sin_clrscr(x,y:byte);
+begin
+    textbackground(red);
+    gotoxy(x,y);
+    writeln('OPCION SELECCIONADA INVALIDA. PULSE UNA TECLA PARA VOLVER A INGRESAR.');
+    readkey();
+    normvideo;
+    gotoxy(x,y);
+    writeln('                                                                        ');
+end;
+procedure mensaje_entrada_invalida_sin_clrscr (x,y:byte);
+begin
+  gotoxy(x,y);
+  TextBackground(red);
+  write('ERROR, ENTRADA INVALIDA.  PULSE UNA TECLA PARA VOLVER A INGRESAR');
+  readkey();
+  normvideo;
+  gotoxy(x,y);
+  write('                                                                    '); //limpia esa linea
 end;
 procedure mensaje_continuar_menu;
   begin
