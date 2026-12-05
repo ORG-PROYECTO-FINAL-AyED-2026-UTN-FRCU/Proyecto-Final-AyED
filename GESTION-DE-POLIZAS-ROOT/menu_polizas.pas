@@ -91,7 +91,7 @@ var
   VC,confirmar:boolean;
   respuesta:char;
   pos:integer;
-dato_arbol1,dato_arbol2:t_dato_arbol;
+dato_arbol1:t_dato_arbol;
 begin
   vc:=false;
   while vc=false do
@@ -115,7 +115,12 @@ begin
             mostrar_registro_pol(registro_polizas);
             Confirmar_pol(registro_polizas,confirmar);
             if confirmar then
-              guardar_registro_pol(arch_polizas,pos,registro_polizas);
+              begin
+                 guardar_registro_pol(arch_polizas,pos,registro_polizas);
+                 dato_arbol1.clave:=registro_polizas.patente;
+                 dato_arbol1.pos_arch:=pos;
+                 Agregar(arbol_poliza_patente,dato_arbol1);
+              end;
           end
         else
           mensaje_opcion_invalida_con_clrscr(35,10);
