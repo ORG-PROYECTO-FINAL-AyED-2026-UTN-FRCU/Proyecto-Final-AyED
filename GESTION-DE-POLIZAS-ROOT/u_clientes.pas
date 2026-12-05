@@ -462,11 +462,7 @@ begin
       writeln('Celular: ', celular);
       gotoxy(35,14);
       writeln('Direccion e-mail: ', email);
-      gotoxy(35,15);
-      if estado = true then
-        writeln('Estado: ACTIVO')
-      else
-        writeln('Estado: INACTIVO');
+      mostrar_estado_cliente(estado);
     end;
 end;
 procedure carga_registro (var r:t_reg_clientes ; dni_1:string);

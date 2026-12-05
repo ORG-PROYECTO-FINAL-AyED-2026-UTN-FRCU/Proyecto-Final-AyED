@@ -2,13 +2,15 @@ unit Gestion_experiencia_usuario;
 {$codepage UTF8}
 interface
 uses
-  crt;
-procedure mensaje_continuar_menu;
-procedure mensaje_opcion_invalida;
-procedure mensaje_datos_modificados;
-procedure mensaje_datos_descartados;
+  crt,archivo_clientes;
 procedure mensaje_cliente_encontrado;
 procedure mensaje_cliente_no_encontrado;
+procedure mensaje_datos_descartados;
+procedure mensaje_datos_modificados;
+procedure mensaje_opcion_invalida;
+procedure mensaje_continuar_menu;
+procedure mensaje_y_cambio_estado_cliente (var r:t_reg_clientes);
+procedure mostrar_estado_cliente (estado:boolean);
 implementation
 procedure mensaje_cliente_encontrado;
 begin
@@ -65,5 +67,41 @@ procedure mensaje_continuar_menu;
     readkey;
     normvideo;
   end;
+procedure mensaje_y_cambio_estado_cliente (var r:t_reg_clientes);
+begin
+  clrscr;
+  textbackground(green);
+  gotoxy(30,14);
+  if r.estado = true then
+    begin
+      r.estado:=False;
+      writeln('CLIENTE DADO DE BAJA CORRECTAMENTE. PULSE UNA TECLA PARA CONTINUAR');
+      readkey;
+    end
+  else
+    begin
+      r.estado:=True;
+      writeln('CLIENTE DADO DE ALTA CORRECTAMENTE. PULSE UNA TECLA PARA CONTINUAR');
+      readkey;
+    end;
+  normvideo;
+end;
+procedure mostrar_estado_cliente (estado:boolean);
+begin
+  gotoxy(35,15);
+  if estado = true then
+    begin
+      write('Estado: ');
+      textcolor(green);
+      write('ACTIVO');
+    end
+  else
+    begin
+      write('Estado: ');
+      textcolor(red);
+      writeln('INACTIVO');
+    end;
+  normvideo;
+end;
 end.
 

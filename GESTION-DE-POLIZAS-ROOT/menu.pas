@@ -87,22 +87,7 @@ begin
            end;
       '1': begin
             vc:=True;
-            clrscr;
-            textbackground(green);
-            gotoxy(30,14);
-            if registro_clientes.estado = true then
-              begin
-              registro_clientes.estado:=False;
-              writeln('CLIENTE DADO DE BAJA CORRECTAMENTE. PULSE UNA TECLA PARA CONTINUAR');
-              readkey;
-              end
-            else
-              begin
-                registro_clientes.estado:=True;
-                writeln('CLIENTE DADO DE ALTA CORRECTAMENTE. PULSE UNA TECLA PARA CONTINUAR');
-                readkey;
-              end;
-            normvideo;
+            mensaje_y_cambio_estado_cliente(registro_clientes);
             guardar_registro(arch_clientes,pos,registro_clientes);
            end;
       '2': begin
