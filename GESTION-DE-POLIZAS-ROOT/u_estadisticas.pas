@@ -2,7 +2,7 @@ unit u_estadisticas;
 {$codepage UTF8}
 interface
 uses
-    crt,ARCHIVO_POLIZAS,ARCHIVO_CLIENTES,u_clientes,u_polizas,SysUtils,listados,validaciones;
+    crt,ARCHIVO_POLIZAS,ARCHIVO_CLIENTES,u_clientes,u_polizas,SysUtils,listados,validaciones,gestion_experiencia_usuario;
 
 //encabezados formales de procedimientos los cuales son llamados en otras units
 procedure menu_estadistica(var Ap:t_archivo_polizas;var a:t_archivo_clientes);

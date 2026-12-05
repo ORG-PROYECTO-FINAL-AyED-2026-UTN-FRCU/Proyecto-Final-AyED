@@ -4,7 +4,7 @@ unit listados;
 
 interface
 uses
-  u_clientes,u_polizas,crt,ARCHIVO_POLIZAS,archivo_clientes,validaciones,u_arbol,SysUtils,lista_soc_dinamica,unit_base_cola_dinamica;
+  u_clientes,u_polizas,crt,ARCHIVO_POLIZAS,archivo_clientes,validaciones,u_arbol,SysUtils,lista_soc_dinamica,unit_base_cola_dinamica,gestion_experiencia_usuario;
 procedure Listado_clientes(var a:t_archivo_clientes; var reg:t_reg_clientes;var auxy:integer;var arbol:T_PUNT_ARBOL);
 Procedure mostrar_dato_listado_clientes(var A:t_archivo_clientes;var arbol:T_PUNT_ARBOL);
 procedure listado_de_polizas_vigentes (var a:t_archivo_polizas;var ac:t_archivo_clientes;var arbol_clientes:t_punt_arbol);

@@ -52,6 +52,11 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="TABLAS_PROYECTO_FINAL"/>
       </Unit>
+      <Unit>
+        <Filename Value="gestion_experiencia_usuario.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="Gestion_experiencia_usuario"/>
+      </Unit>
     </Units>
   </ProjectOptions>
   <CompilerOptions>

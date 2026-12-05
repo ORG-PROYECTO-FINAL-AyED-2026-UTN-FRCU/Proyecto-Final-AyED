@@ -2,7 +2,7 @@ unit menu;
 {$codepage UTF8}
 interface
   uses
-    archivo_clientes,archivo_polizas, u_clientes,validaciones, menu_polizas,u_polizas,crt,listados,u_arbol,u_estadisticas;
+    archivo_clientes,archivo_polizas, u_clientes,validaciones, menu_polizas,u_polizas,crt,listados,u_arbol,u_estadisticas,gestion_experiencia_usuario;
 
   procedure menu_principal;
 implementation
