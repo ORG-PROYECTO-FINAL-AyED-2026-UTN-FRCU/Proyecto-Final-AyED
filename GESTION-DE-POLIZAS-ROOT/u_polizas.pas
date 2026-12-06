@@ -775,6 +775,7 @@ begin
            ingresar_validar_fecha_completo_pol(reg.vigencia_desde,1,1,reg.ano_vehiculo);
            ingresar_validar_fecha_completo_pol(reg.vigencia_desde,2,1,reg.ano_vehiculo);
            ingresar_validar_fecha_completo_pol(reg.vigencia_desde,3,1,reg.ano_vehiculo);
+           ingreso_automatico_vig_hasta(reg.vigencia_hasta,reg.vigencia_desde);
          end;
     end;
     end;
