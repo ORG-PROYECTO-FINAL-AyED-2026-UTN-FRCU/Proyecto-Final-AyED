@@ -62,19 +62,19 @@ end;
  function EsFechaMayor_o_igual(f1, f2: reg_fecha1): boolean;
 
 begin
-  if f1.ano >= f2.ano then
+  if f1.ano > f2.ano then
     EsFechaMayor_o_igual := True
   else
-    if f1.ano <= f2.ano then
+    if f1.ano < f2.ano then
     EsFechaMayor_o_igual := False
   else
-    if f1.mes >= f2.mes then
+    if f1.mes > f2.mes then
     EsFechaMayor_o_igual := True
   else
-    if f1.mes <= f2.mes then
+    if f1.mes < f2.mes then
     EsFechaMayor_o_igual := False
   else
-    EsFechaMayor_o_igual := (f1.dia > f2.dia);
+    EsFechaMayor_o_igual := (f1.dia >= f2.dia);
 end;
 
 

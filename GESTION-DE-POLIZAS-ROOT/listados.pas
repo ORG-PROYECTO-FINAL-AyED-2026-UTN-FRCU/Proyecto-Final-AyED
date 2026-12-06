@@ -8,7 +8,7 @@ uses
 procedure Listado_clientes(var a:t_archivo_clientes; var reg:t_reg_clientes;var auxy:integer;var arbol:T_PUNT_ARBOL);
 Procedure mostrar_dato_listado_clientes(var A:t_archivo_clientes;var arbol:T_PUNT_ARBOL);
 procedure listado_de_polizas_vigentes (var a:t_archivo_polizas;var ac:t_archivo_clientes;var arbol_clientes:t_punt_arbol);
-procedure menu_listados(var a:t_archivo_clientes ; var ap:t_archivo_polizas;var arbol_clientes_dni,arbol_polizas_patente:T_PUNT_ARBOL);
+procedure menu_listados(var a:t_archivo_clientes ; var ap:t_archivo_polizas;var arbol_clientes,arbol_clientes_dni,arbol_polizas_patente:T_PUNT_ARBOL);
 
 implementation
 //AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A LISTADO (1)  LISTADO CLIENTES.
@@ -415,7 +415,7 @@ procedure consulta_poliza(var ap:t_archivo_polizas ;var a:t_archivo_clientes;var
                   mensaje_poliza_no_encontrada
                 end;
 
-procedure menu_listados(var a:t_archivo_clientes ; var ap:t_archivo_polizas;var arbol_clientes_dni,arbol_polizas_patente:T_PUNT_ARBOL);
+procedure menu_listados(var a:t_archivo_clientes ; var ap:t_archivo_polizas;var arbol_clientes,arbol_clientes_dni,arbol_polizas_patente:T_PUNT_ARBOL);
 var res:string;
   vc:boolean;
 begin
@@ -440,7 +440,7 @@ begin
          vc:=true;
      '1':
          begin
-              mostrar_dato_listado_clientes(a,arbol_clientes_dni);
+              mostrar_dato_listado_clientes(a,arbol_clientes);
               vc:=true;
          end;
      '2':

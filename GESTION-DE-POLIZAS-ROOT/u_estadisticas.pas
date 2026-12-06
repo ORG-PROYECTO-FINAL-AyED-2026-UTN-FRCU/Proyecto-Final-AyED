@@ -14,7 +14,8 @@ procedure busqueda_polizas_entre_fechas(var ap:t_archivo_polizas;reg_fecha_d,reg
 var
   i: cardinal;
   leido: t_reg_polizas;
-  aux_fvd_reg,aux_fvd1,aux_fvd2,tipo_cob:string;
+  aux_fvd_reg,aux_fvd1,aux_fvd2:longInt;
+  tipo_cob:string;
 begin
   contador:=0;
   i := 0;
@@ -25,18 +26,17 @@ begin
     4:tipo_cob:='IRTP';
     5:tipo_cob:='TC';
   end;
+  aux_fvd1:=10000*(reg_fecha_d.ano)+100*(reg_fecha_d.mes)+(reg_fecha_d.dia);
+  aux_fvd2:=10000*(reg_fecha_h.ano)+100*(reg_fecha_h.mes)+(reg_fecha_h.dia);
   while (i < filesize(ap)) do
     begin
       leer_dato_pol(ap, i, leido);
-      aux_fvd_reg:=inttostr(leido.vigencia_desde.ano)+inttostr(leido.vigencia_desde.mes)+inttostr(leido.vigencia_desde.dia);     //cargamos la fecha del dato leido
-      aux_fvd1:=inttostr(reg_fecha_d.ano)+inttostr(reg_fecha_d.mes)+inttostr(reg_fecha_d.dia);                                   //cargamos las fronteras
-      aux_fvd2:=inttostr(reg_fecha_h.ano)+inttostr(reg_fecha_h.ano)+inttostr(reg_fecha_h.ano);
-      if (aux_fvd_reg>= aux_fvd1) and (leido.cobertura=tipo_cob) then
-        if aux_fvd_reg<= aux_fvd2 then
+      aux_fvd_reg:=10000*(leido.vigencia_desde.ano)+100*(leido.vigencia_desde.mes)+(leido.vigencia_desde.dia);     //cargamos la fecha del dato leido
+      if (aux_fvd_reg>=aux_fvd1)and(aux_fvd_reg<=aux_fvd2)and(leido.cobertura=tipo_cob) then
         begin
-          contador:=contador+1;
+             contador:=contador+1;
         end;
-      i := i + 1;
+      I:= I+1;
     end;
 end;
 procedure encabezado1(FVD,FVDH:reg_fecha1);
