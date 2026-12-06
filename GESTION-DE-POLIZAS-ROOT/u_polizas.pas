@@ -761,6 +761,10 @@ begin
                normvideo;
                readkey;
                clrscr;
+               textcolor(blue);
+               gotoxy(40,8);
+               write('INGRESE LA NUEVA FECHA DE VIGENCIA DESDE: ');
+               normvideo;
                ingresar_validar_fecha_completo_pol(reg.vigencia_desde,1,1,reg.ano_vehiculo);
                ingresar_validar_fecha_completo_pol(reg.vigencia_desde,2,1,reg.ano_vehiculo);
                ingresar_validar_fecha_completo_pol(reg.vigencia_desde,3,1,reg.ano_vehiculo);
