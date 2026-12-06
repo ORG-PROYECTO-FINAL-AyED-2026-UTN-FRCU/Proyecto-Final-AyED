@@ -314,31 +314,6 @@ begin
 end;
 
 //AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A LISTADO (4) CONSULTA POR PATENTE.
-procedure consulta_patente(var a:t_archivo_polizas; var arbol_polizas_patente:T_PUNT_ARBOL);
-var
-  patente:string;
-  r:t_reg_polizas;
-  enc:boolean;
-  dato_arbol:T_DATO_ARBOL;
-begin
-  clrscr;
-  ingresar_validar_patente(patente);
-  PREORDEN(arbol_polizas_patente,patente,enc,dato_arbol);
-  clrscr;
-  if enc then
-    begin
-      leer_dato_pol(a,dato_arbol.pos_arch,r);
-      mostrar_registro_pol(r);
-      textbackground(blue);
-      gotoxy(35,22);
-      write('Pulse una tecla para continuar');
-      normvideo;
-      readkey();
-    end
-  else
-  mensaje_patente_no_encontrada;
-end;
-//AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A LISTADO (5) CONSULTA POR POLIZA.
 procedure mostrar_registro_pol_apynom (r:t_reg_polizas;nombre,apellido:string);
 begin
   with r do
@@ -386,6 +361,35 @@ begin
           end;
     end;
 end;
+procedure consulta_patente(var a:t_archivo_polizas; var arbol_polizas_patente,arbol_clientes_dni:T_PUNT_ARBOL;var ac:t_archivo_clientes);
+var
+  patente:string;
+  r:t_reg_polizas;
+  c:t_reg_clientes;
+  enc:boolean;
+  dato_arbol,dato_arbol2:T_DATO_ARBOL;
+begin
+  clrscr;
+  ingresar_validar_patente(patente);
+  PREORDEN(arbol_polizas_patente,patente,enc,dato_arbol);
+  clrscr;
+  if enc then
+    begin
+      leer_dato_pol(a,dato_arbol.pos_arch,r);
+      PREORDEN(arbol_clientes_dni,r.dni,enc,dato_arbol2);   //lo va a encontrar si o si
+      leer_dato(ac,dato_arbol2.pos_arch,c);
+      mostrar_registro_pol_apynom(r,c.nombres,c.apellido);
+      textbackground(blue);
+      gotoxy(38,26);
+      write('Pulse una tecla para continuar');
+      normvideo;
+      readkey();
+    end
+  else
+  mensaje_patente_no_encontrada;
+end;
+//AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A LISTADO (5) CONSULTA POR POLIZA.
+
 procedure consulta_poliza(var ap:t_archivo_polizas ;var a:t_archivo_clientes;var arbol_clientes_dni:T_PUNT_ARBOL);
           var
             poliza:string;
@@ -409,6 +413,10 @@ procedure consulta_poliza(var ap:t_archivo_polizas ;var a:t_archivo_clientes;var
                           apellido:=reg_clientes.apellido;
                           clrscr;
                           mostrar_registro_pol_apynom(reg_poliza,nombre,apellido);
+                          textbackground(blue);
+                          gotoxy(38,26);
+                          write('Pulse una tecla para continuar');
+                          normvideo;
                           readkey;
                     end
                   else
@@ -455,7 +463,7 @@ begin
          end;
      '4':
          begin
-           consulta_patente(ap,arbol_polizas_patente);
+           consulta_patente(ap,arbol_polizas_patente,arbol_clientes_dni,a);
            vc:=True;
          end;
      '5':
