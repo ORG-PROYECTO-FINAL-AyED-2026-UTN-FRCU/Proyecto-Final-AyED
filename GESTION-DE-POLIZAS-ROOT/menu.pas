@@ -2,7 +2,7 @@ unit menu;
 {$codepage UTF8}
 interface
   uses
-    archivo_clientes,archivo_polizas, u_clientes,validaciones, menu_polizas,u_polizas,crt,listados,u_arbol,u_estadisticas,gestion_experiencia_usuario;
+    archivo_clientes,archivo_polizas, u_clientes,validaciones, menu_polizas,u_polizas,crt,listados,u_arbol,u_estadisticas,gestion_experiencia_usuario,SysUtils;
 
   procedure menu_principal;
 implementation
@@ -36,7 +36,7 @@ begin
             if confirmar then
               begin
                    guardar_registro(arch_clientes,pos,registro_clientes);
-                   aux_arbol.clave:=(registro_clientes.apellido+registro_clientes.nombres);
+                   aux_arbol.clave:=UpperCase(registro_clientes.apellido+registro_clientes.nombres);
                    aux_arbol.pos_arch:=pos;
                    AGREGAR(arbol,aux_arbol);
                    aux_arbol_dni.clave:=registro_clientes.dni;
@@ -48,12 +48,13 @@ begin
           mensaje_opcion_invalida_con_clrscr(35,10);
   end;
 end;
-procedure menu_cliente_encontrado (var arch_clientes:t_archivo_clientes ; dni1:string; var pos:word);
+procedure menu_cliente_encontrado (var arch_clientes:t_archivo_clientes ; dni1:string; var pos:word;var arbol_clientes_apynom:T_PUNT_ARBOL);
 var
   registro_clientes : t_reg_clientes;
   VC,confirmar:boolean;
   respuesta:char;
   campo:char;
+  dato_arbol:T_DATO_ARBOL;
 begin
   campo:=' ';
   mensaje_cliente_encontrado;
@@ -93,10 +94,18 @@ begin
       '2': begin
              vc:=true;
              clrscr;
+             dato_arbol.clave:=UpperCase(registro_clientes.apellido+registro_clientes.nombres);
+             dato_arbol.pos_arch:=pos;
              modificar_reg_confirmacion(registro_clientes,campo);
              confirmar_clientes(registro_clientes,confirmar);
              if confirmar then
-               guardar_registro(arch_clientes,pos,registro_clientes);
+               begin
+                 guardar_registro(arch_clientes,pos,registro_clientes);
+                 suprime(arbol_clientes_apynom,dato_arbol);
+                 dato_arbol.clave:=UpperCase(registro_clientes.apellido+registro_clientes.nombres);
+                 dato_arbol.pos_arch:=pos;
+                 AGREGAR(arbol_clientes_apynom,dato_arbol);
+               end;
            end;
       else
         mensaje_opcion_invalida_con_clrscr(35,10);
@@ -118,7 +127,7 @@ begin
       if not(enc) then
         menu_Cliente_no_encontrado(arch_clientes,dni,arbol,arbol_clientes_dni)
       else
-        menu_cliente_encontrado(arch_clientes,dni,pos.pos_arch);
+        menu_cliente_encontrado(arch_clientes,dni,pos.pos_arch,arbol);
     end;
 end;
 procedure menu_principal;
