@@ -201,7 +201,7 @@ procedure CARGAR_ARBOL_CLIENTES(VAR RAIZ:T_PUNT_ARBOL;var archivo:t_archivo_clie
               for i:=0 to tam-1 do
                   begin
                     leer_dato(archivo,i,dato_salida);
-                    dato_arbol.clave:=dato_salida.apellido+dato_salida.nombres;
+                    dato_arbol.clave:=UpperCase(dato_salida.apellido+dato_salida.nombres);
                     dato_arbol.pos_arch:=i;
                     AGREGAR(raiz,dato_arbol);
                   end;
