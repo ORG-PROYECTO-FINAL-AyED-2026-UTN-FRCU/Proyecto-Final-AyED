@@ -19,6 +19,7 @@ procedure menu_vw(var modelo:shortstring);
 procedure ingresar_marca_modelo(var marca,modelo:shortstring);
 procedure ingresar_ano (var ano:cardinal);
 procedure ingreso_automatico_vig_hasta(var fecha_hasta,fecha_desde:reg_fecha1);
+procedure ingresar_validar_fecha_carga(VAR fecha_carga:reg_fecha1; vigencia_desde:reg_fecha1; ano_vehiculo:cardinal);
 procedure ingresar_validar_fecha_completo_pol(var reg: reg_fecha1; opc: BYTE; opc_mostrar:byte; ano_vehiculo:word);
 procedure ingresar_validar_patente(var patente:string);
 procedure ingresar_validar_poliza(var poliza:string);
@@ -170,20 +171,22 @@ begin
       gotoxy(35,11);
       writeln('Modelo: ', modelo);
       gotoxy(35,12);
-      writeln('Año del vehiculo: ', Ano_Vehiculo);
+      writeln('Fecha carga: ', fecha_carga.dia,'/', fecha_carga.mes,'/',fecha_carga.ano);
       gotoxy(35,13);
-      writeln('Patente: ', patente);
+      writeln('Año del vehiculo: ', Ano_Vehiculo);
       gotoxy(35,14);
-      writeln('Suma asegurada: $', Suma_asegurada:0:2);
+      writeln('Patente: ', patente);
       gotoxy(35,15);
-      writeln('Cobertura: ', cobertura);
+      writeln('Suma asegurada: $', Suma_asegurada:0:2);
       gotoxy(35,16);
-      WriteLn('Vigencia desde: ', vigencia_desde.dia,'/',vigencia_desde.mes,'/',vigencia_desde.ano);
+      writeln('Cobertura: ', cobertura);
       gotoxy(35,17);
-      WriteLn('Vigencia hasta: ', vigencia_hasta.dia,'/',vigencia_hasta.mes,'/',vigencia_hasta.ano);
+      WriteLn('Vigencia desde: ', vigencia_desde.dia,'/',vigencia_desde.mes,'/',vigencia_desde.ano);
       gotoxy(35,18);
-      writeln('Valor de cuota: $', Valor_cuota:0:2);
+      WriteLn('Vigencia hasta: ', vigencia_hasta.dia,'/',vigencia_hasta.mes,'/',vigencia_hasta.ano);
       gotoxy(35,19);
+      writeln('Valor de cuota: $', Valor_cuota:0:2);
+      gotoxy(35,20);
       if estado = true then
          begin
               write('Estado: ');
@@ -219,9 +222,11 @@ begin
     gotoxy(35,16);
     writeln('4: Fecha Vigencia Desde');
     gotoxy(35,17);
+    writeln('5: fecha de carga de la póliza');
+    gotoxy(35,18);
     campo:=readkey;
     case lowercase(campo) of
-    '1', '2', '3', '4', '0': valido:=True;
+    '1', '2', '3', '4','5','0': valido:=True;
     else
       begin
         textbackground(red);
@@ -273,6 +278,32 @@ begin
      fecha_hasta.mes:= Fecha_desde.mes ;
      fecha_hasta.ano:=Fecha_desde.ano +1; // se le suma 1 para que se venza en un año exacto
 end;
+
+procedure ingresar_validar_fecha_carga(VAR fecha_carga:reg_fecha1; vigencia_desde:reg_fecha1; ano_vehiculo:cardinal);
+VAR valido:boolean;
+begin
+     valido:=false;
+     repeat
+     clrscr;
+     gotoxy(35,8);
+     writeln('Ingrese fecha de carga de la póliza');
+     ingresar_validar_fecha_completo_pol(fecha_carga,1,4,ano_vehiculo);
+     ingresar_validar_fecha_completo_pol(fecha_carga,2,4,ano_vehiculo);
+     ingresar_validar_fecha_completo_pol(fecha_carga,3,4,ano_vehiculo);
+     valido:=EsFechaMayor_o_igual(vigencia_desde,fecha_carga);
+     if not valido then
+     begin
+           TextBackground(red);
+           gotoxy(35,15);
+           write('ERROR: LA FECHA DE CARGA ES POSTERIOR A LA VIGENCIA DESDE');
+           readkey();
+           normvideo;
+           gotoxy(35,15);
+           write('                                                                                        ');
+     end;
+     until valido;
+end;
+
 procedure carga_registro_pol (var r:t_reg_polizas ; dni_1:string;Patente_1:string;pos:integer);
 begin
   with r do
@@ -286,10 +317,12 @@ begin
       calcular_valores_pol(r);  //suma asegurada y valor de cuota se calculan aca
       clrscr;
       gotoxy(35,8);
-      writeln('Ingrese fecha de vigencia desde');
+      writeln('Ingrese fecha de vigencia desde: ');
       ingresar_validar_fecha_completo_pol(vigencia_desde,1,4,ano_vehiculo);
       ingresar_validar_fecha_completo_pol(vigencia_desde,2,4,ano_vehiculo);
       ingresar_validar_fecha_completo_pol(vigencia_desde,3,4,ano_vehiculo);
+      clrscr;
+      ingresar_validar_fecha_carga(fecha_carga, vigencia_desde, ano_vehiculo);
       ingreso_automatico_vig_hasta(vigencia_hasta,Vigencia_desde);  //se precarga esto
       estado:=True;
      end;
@@ -781,6 +814,10 @@ begin
            ingresar_validar_fecha_completo_pol(reg.vigencia_desde,3,1,reg.ano_vehiculo);
            ingreso_automatico_vig_hasta(reg.vigencia_hasta,reg.vigencia_desde);
          end;
+     '5': begin
+           ingresar_validar_fecha_carga(reg.fecha_carga,reg.vigencia_desde,reg.ano_vehiculo);
+         end;
+
     end;
     end;
     calcular_valores_pol(reg);

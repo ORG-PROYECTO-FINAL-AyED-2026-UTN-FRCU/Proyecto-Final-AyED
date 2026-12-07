@@ -136,12 +136,14 @@ begin
     gotoxy(x,y+5);
     write('AÑO VEHICULO: ', r.ano_vehiculo);
     gotoxy(x,y+6);
-    write('VIGENCIA DESDE: ',r.vigencia_desde.dia, '/',r.vigencia_desde.mes, '/',r.vigencia_desde.ano);
+    write('FECHA CARGA: ', r.fecha_carga.dia,'/',r.fecha_carga.mes,'/',r.fecha_carga.ano);
     gotoxy(x,y+7);
-    write('VIGENCIA HASTA: ', r.vigencia_hasta.dia, '/',r.vigencia_hasta.mes, '/',r.vigencia_hasta.ano);
+    write('VIGENCIA DESDE: ',r.vigencia_desde.dia, '/',r.vigencia_desde.mes, '/',r.vigencia_desde.ano);
     gotoxy(x,y+8);
-    write('VALOR VEHICULO: $', r.suma_asegurada:0:2);
+    write('VIGENCIA HASTA: ', r.vigencia_hasta.dia, '/',r.vigencia_hasta.mes, '/',r.vigencia_hasta.ano);
     gotoxy(x,y+9);
+    write('VALOR VEHICULO: $', r.suma_asegurada:0:2);
+    gotoxy(x,y+10);
     write('CUOTA: $', r.valor_cuota:0:2);
 end;
 procedure mostrar_polizas(var a:t_archivo_polizas ; dni:string; reg:t_reg_clientes);
