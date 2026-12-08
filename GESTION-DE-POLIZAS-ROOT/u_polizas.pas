@@ -823,10 +823,8 @@ begin
                gotoxy(40,8);
                write('INGRESE LA NUEVA FECHA DE VIGENCIA DESDE: ');
                normvideo;
-               ingresar_validar_fecha_completo_pol(reg.vigencia_desde,1,1,reg.ano_vehiculo);
-               ingresar_validar_fecha_completo_pol(reg.vigencia_desde,2,1,reg.ano_vehiculo);
-               ingresar_validar_fecha_completo_pol(reg.vigencia_desde,3,1,reg.ano_vehiculo);
-               ingreso_automatico_vig_hasta(reg.vigencia_hasta,reg.vigencia_desde);
+                ingresar_validar_FVD(reg.fecha_carga,reg.vigencia_desde,reg.ano_vehiculo);
+                ingreso_automatico_vig_hasta(reg.vigencia_hasta,reg.vigencia_desde);
              end;
          end;
     '3':begin
