@@ -19,7 +19,8 @@ procedure menu_vw(var modelo:shortstring);
 procedure ingresar_marca_modelo(var marca,modelo:shortstring);
 procedure ingresar_ano (var ano:cardinal);
 procedure ingreso_automatico_vig_hasta(var fecha_hasta,fecha_desde:reg_fecha1);
-procedure ingresar_validar_fecha_carga(VAR fecha_carga:reg_fecha1; vigencia_desde:reg_fecha1; ano_vehiculo:cardinal);
+procedure ingresar_validar_fecha_carga(VAR fecha_carga:reg_fecha1;vigencia_desde:reg_fecha1; ano_vehiculo:cardinal);
+procedure ingresar_validar_FVD( fecha_carga:reg_fecha1;VAR vigencia_desde:reg_fecha1; ano_vehiculo:cardinal);
 procedure ingresar_validar_fecha_completo_pol(var reg: reg_fecha1; opc: BYTE; opc_mostrar:byte; ano_vehiculo:word);
 procedure ingresar_validar_patente(var patente:string);
 procedure ingresar_validar_poliza(var poliza:string);
@@ -278,15 +279,14 @@ begin
      fecha_hasta.mes:= Fecha_desde.mes ;
      fecha_hasta.ano:=Fecha_desde.ano +1; // se le suma 1 para que se venza en un año exacto
 end;
-
-procedure ingresar_validar_fecha_carga(VAR fecha_carga:reg_fecha1; vigencia_desde:reg_fecha1; ano_vehiculo:cardinal);
+procedure ingresar_validar_fecha_carga(VAR fecha_carga:reg_fecha1;vigencia_desde:reg_fecha1; ano_vehiculo:cardinal);
 VAR valido:boolean;
 begin
      valido:=false;
      repeat
      clrscr;
      gotoxy(35,8);
-     writeln('Ingrese fecha de carga de la póliza');
+     writeln('Ingrese la nueva fecha de carga de la póliza: ');
      ingresar_validar_fecha_completo_pol(fecha_carga,1,4,ano_vehiculo);
      ingresar_validar_fecha_completo_pol(fecha_carga,2,4,ano_vehiculo);
      ingresar_validar_fecha_completo_pol(fecha_carga,3,4,ano_vehiculo);
@@ -295,7 +295,32 @@ begin
      begin
            TextBackground(red);
            gotoxy(35,15);
-           write('ERROR: LA FECHA DE CARGA ES POSTERIOR A LA VIGENCIA DESDE');
+           write('ERROR: LA FECHA DE VIGENCIA DESDE ES ANTERIOR A LA FECHA DE CARGA!');
+           readkey();
+           normvideo;
+           gotoxy(35,15);
+           write('                                                                                        ');
+     end;
+     until valido;
+end;
+
+procedure ingresar_validar_FVD(fecha_carga:reg_fecha1;VAR vigencia_desde:reg_fecha1; ano_vehiculo:cardinal);
+VAR valido:boolean;
+begin
+     valido:=false;
+     repeat
+     clrscr;
+     gotoxy(35,8);
+     writeln('Ingrese fecha de vigencia desde de la póliza: ');
+     ingresar_validar_fecha_completo_pol(vigencia_desde,1,4,ano_vehiculo);
+     ingresar_validar_fecha_completo_pol(vigencia_desde,2,4,ano_vehiculo);
+     ingresar_validar_fecha_completo_pol(vigencia_desde,3,4,ano_vehiculo);
+     valido:=EsFechaMayor_o_igual(vigencia_desde,fecha_carga);
+     if not valido then
+     begin
+           TextBackground(red);
+           gotoxy(35,15);
+           write('ERROR: LA FECHA DE VIGENCIA DESDE ES ANTERIOR A LA FECHA DE CARGA!');
            readkey();
            normvideo;
            gotoxy(35,15);
@@ -317,12 +342,12 @@ begin
       calcular_valores_pol(r);  //suma asegurada y valor de cuota se calculan aca
       clrscr;
       gotoxy(35,8);
-      writeln('Ingrese fecha de vigencia desde: ');
-      ingresar_validar_fecha_completo_pol(vigencia_desde,1,4,ano_vehiculo);
-      ingresar_validar_fecha_completo_pol(vigencia_desde,2,4,ano_vehiculo);
-      ingresar_validar_fecha_completo_pol(vigencia_desde,3,4,ano_vehiculo);
+      writeln('Ingrese fecha de carga: ');
+      ingresar_validar_fecha_completo_pol(fecha_carga,1,4,ano_vehiculo);
+      ingresar_validar_fecha_completo_pol(fecha_carga,2,4,ano_vehiculo);
+      ingresar_validar_fecha_completo_pol(fecha_carga,3,4,ano_vehiculo);
       clrscr;
-      ingresar_validar_fecha_carga(fecha_carga, vigencia_desde, ano_vehiculo);
+      ingresar_validar_FVD(fecha_carga, vigencia_desde, ano_vehiculo);
       ingreso_automatico_vig_hasta(vigencia_hasta,Vigencia_desde);  //se precarga esto
       estado:=True;
      end;
@@ -809,9 +834,7 @@ begin
           reg.cobertura:=cobertura;
         end;
     '4': begin
-           ingresar_validar_fecha_completo_pol(reg.vigencia_desde,1,1,reg.ano_vehiculo);
-           ingresar_validar_fecha_completo_pol(reg.vigencia_desde,2,1,reg.ano_vehiculo);
-           ingresar_validar_fecha_completo_pol(reg.vigencia_desde,3,1,reg.ano_vehiculo);
+         ingresar_validar_FVD(reg.fecha_carga,reg.vigencia_desde,reg.ano_vehiculo);
            ingreso_automatico_vig_hasta(reg.vigencia_hasta,reg.vigencia_desde);
          end;
      '5': begin
