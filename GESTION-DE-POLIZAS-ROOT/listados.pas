@@ -168,7 +168,7 @@ begin
             begin
               x:=1;
               if y = 6 then
-                y:=20
+                y:=19
               else
                 y:=6;
             end;
@@ -242,6 +242,8 @@ begin
     write('PATENTE: ', r.patente);
     gotoxy(x,y+5);
     write('TIPO DE COBERTURA: ',r.cobertura);
+    gotoxy(x,y+6);
+    write('FECHA DE CARGA: ', r.fecha_carga.dia,'/',r.fecha_carga.mes,'/',r.fecha_carga.ano);
 end;
 procedure cargar_soc_poliza_vigente(var ap:t_archivo_polizas;var lista_soc:t_lista);
 var
@@ -335,18 +337,20 @@ begin
       gotoxy(40,16);
       writeln('Año del vehiculo: ', Ano_Vehiculo);
       gotoxy(40,17);
-      writeln('Patente: ', patente);
+      WriteLn('Fecha de carga: ', fecha_carga.dia,'/',fecha_carga.mes,'/',fecha_carga.ano);
       gotoxy(40,18);
-      writeln('Suma asegurada: $', Suma_asegurada:0:2);
+      writeln('Patente: ', patente);
       gotoxy(40,19);
-      writeln('Cobertura: ', cobertura);
+      writeln('Suma asegurada: $', Suma_asegurada:0:2);
       gotoxy(40,20);
-      WriteLn('Vigencia desde: ', vigencia_desde.dia,'/',vigencia_desde.mes,'/',vigencia_desde.ano);
+      writeln('Cobertura: ', cobertura);
       gotoxy(40,21);
-      WriteLn('Vigencia hasta: ', vigencia_hasta.dia,'/',vigencia_hasta.mes,'/',vigencia_hasta.ano);
+      WriteLn('Vigencia desde: ', vigencia_desde.dia,'/',vigencia_desde.mes,'/',vigencia_desde.ano);
       gotoxy(40,22);
-      writeln('Valor de cuota: $', Valor_cuota:0:2);
+      WriteLn('Vigencia hasta: ', vigencia_hasta.dia,'/',vigencia_hasta.mes,'/',vigencia_hasta.ano);
       gotoxy(40,23);
+      writeln('Valor de cuota: $', Valor_cuota:0:2);
+      gotoxy(40,24);
       if estado = true then
          begin
               write('Estado: ');
