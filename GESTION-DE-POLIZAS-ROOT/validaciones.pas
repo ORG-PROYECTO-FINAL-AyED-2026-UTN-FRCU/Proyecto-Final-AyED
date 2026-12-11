@@ -9,6 +9,7 @@ interface
   function validar_formato_word(s: string; var num: word): boolean;
   function Validar_rango_fecha(var dato: word; min, max: word): boolean;
   function Validar_String(dato: string):boolean;
+  function Validar_String_Calle( dato: string):boolean;
   function validar_formato_celular( dato: string):boolean;
   function Validar_formato_patente (patente:String):boolean;
   function validar_mail(var dato: shortstring):boolean;
@@ -136,6 +137,37 @@ begin
     end;
   validar_string:=control;
 end;
+
+//valida dirección calle
+function Validar_String_Calle( dato: string):boolean;
+var
+  i:word;
+  control:boolean;
+  cont_espacios:byte;
+begin
+  cont_espacios:=0;
+  if (length(dato) < 2) then
+    begin
+      control := false;
+    end
+  else
+    begin
+      control := true;
+      for i := 1 to length(dato) do
+        begin
+         if not (upcase(dato[i]) in ['A'..'Z',' ','0'..'9','.',',','-']) then
+           begin
+            control := false;
+           end;
+         if dato[i]=' ' then
+         cont_espacios:=cont_espacios+1;
+        end;
+      if cont_espacios>3 then
+      control:=false;
+    end;
+  validar_string_Calle:=control;
+end;
+
 //validar que un numero de celular cumpla formato y sean todos digitos numericos
 Function validar_formato_celular(dato: string):boolean;
 var

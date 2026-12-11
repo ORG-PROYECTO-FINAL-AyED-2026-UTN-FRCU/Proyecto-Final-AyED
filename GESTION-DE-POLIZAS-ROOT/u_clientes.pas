@@ -140,7 +140,7 @@ begin
      gotoxy(35,i+1);
      write('Nombre de la calle: ');
      readln(calle);
-     if not validar_string(calle) then
+     if not validar_string_Calle(calle) then
        begin
            TextBackground(red);
            gotoxy(35,i+3);
@@ -150,7 +150,7 @@ begin
            gotoxy(35,i+3);
            write('                                                                                                             '); //limpia esa linea
        end;
-   until Validar_String(calle);
+   until Validar_String_Calle(calle);
 end;
 
  procedure ingresar_direccion_nro(var nro: word;opc_mostrar:byte);
