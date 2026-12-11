@@ -1,0 +1,19 @@
+==================================================
+              COMPROBANTE DE POLIZA               
+==================================================
+Poliza           : 5
+DNI              : 47522656
+Nombre           : Guillermina
+Apellido         : Pedemonti
+Marca            : Renault
+Modelo           : KWID
+Ano del vehiculo: 2022
+Fecha de carga   : 21/5/2025
+Patente          : PTO912
+Suma asegurada   : $13000.00
+Cobertura        : IRT
+Vigencia desde   : 1/6/2026
+Vigencia hasta   : 1/6/2027
+Valor de cuota   : $1690.00
+Estado           : ACTIVO
+==================================================
