@@ -6,11 +6,11 @@ uses
 const
   ruta_polizas='arch_polizas.dat';
 procedure abrir_crear_pol (var a:t_archivo_polizas);
-procedure leer_dato_pol (var a:t_archivo_polizas ; pos:cardinal ; var dato:t_reg_polizas);
+procedure leer_dato_pol (var a:t_archivo_polizas ; pos:word ; var dato:t_reg_polizas);
 procedure guardar_registro_pol (var a:t_archivo_polizas ; pos:cardinal ; registro:t_reg_polizas);
 procedure mostrar_registro_pol (r:t_reg_polizas);
+procedure carga_registro_pol (var r:t_reg_polizas ; dni_1:string;Patente_1:string;pos:integer);
 procedure campo_valido_pol(var campo:char);
-//ingresar validar
 procedure menu_chevy(var modelo:shortstring);
 procedure menu_ford(var modelo:shortstring);
 procedure menu_fiat(var modelo:shortstring);
@@ -25,14 +25,12 @@ procedure ingresar_validar_fecha_completo_pol(var reg: reg_fecha1; opc: BYTE; op
 procedure ingresar_validar_patente(var patente:string);
 procedure ingresar_validar_poliza(var poliza:string);
 procedure ingresar_cobertura (var COBERTURA:shortstring);
-//procedure ingresar_poliza (var poliza:shortstring);
-//fin ingresar validar);
-procedure carga_registro_pol (var r:t_reg_polizas ; dni_1:string;Patente_1:string;pos:integer);
 procedure busqueda_patente (var a: t_archivo_polizas; patente_buscada:string; var pos: longint);
 procedure busqueda_poliza (var a: t_archivo_polizas; poliza:integer; var pos: longint;var enc:boolean);
 procedure calcular_valores_pol (var r:t_reg_polizas);
 procedure Confirmar_pol(var r:t_reg_polizas; var confirmar:boolean;var p:t_pila);
 procedure modificar_registro_pol (var Reg: t_reg_polizas; campo: char ; var p:t_pila);
+procedure dar_baja_polizas_de_un_cliente (var a:t_archivo_polizas ; dni:string);
 implementation
 Procedure abrir_crear_pol(var a:t_archivo_polizas);
 begin
@@ -43,7 +41,7 @@ begin
   if IOResult <> 0 then
     ReWrite(a);
 end;
-procedure leer_dato_pol (var a:t_archivo_polizas ; pos:cardinal ; var dato:t_reg_polizas);
+procedure leer_dato_pol (var a:t_archivo_polizas ; pos:word ; var dato:t_reg_polizas);
 begin
   seek(a,pos);
   read(a,dato);
@@ -53,90 +51,6 @@ begin
   seek(a,pos);
   write(a,registro);
 end;
-{BUSQUEDA}
-procedure busqueda_patente (var a: t_archivo_polizas; patente_buscada:string; var pos: longint);
-var
-  i: cardinal;
-  encontrado: boolean;
-  leido: t_reg_polizas;
-begin
-  encontrado := false;
-  i := 0;
-  pos := -1;
-  while (i < filesize(a)) and not encontrado do
-  begin
-    leer_dato_pol(a, i, leido);
-    if leido.patente = patente_buscada then
-    begin
-      encontrado := true;
-      pos := i;
-    end
-    else
-      i := i + 1;
-  end;
-end;
-procedure busqueda_poliza (var a: t_archivo_polizas; poliza:integer; var pos: longint;var enc:boolean);
-var
-  i: cardinal;
-  encontrado: boolean;
-  leido: t_reg_polizas;
-begin
-  encontrado := false;
-  i := 0;
-  pos := -1;
-  while (i < filesize(a)) and not encontrado do
-  begin
-    leer_dato_pol(a, i, leido);
-    if leido.numero_poliza = poliza then
-    begin
-      encontrado := true;
-      pos := i;
-    end
-    else
-      i := i + 1;
-  end;
-end;
-// TRADUCE MARCA, MODELO Y COBERTURA A LOS TIPOS DE LA TABLA Y CALCULA SUMA ASEGURADA Y CUOTA
-procedure calcular_valores_pol (var r:t_reg_polizas);
-var
-  M:T_MATRIZ;
-  VP:T_VECTOR_PORCENTAJE;
-  ma:T_MARCA;
-  mo:T_MODELO;
-  ts:T_TIPO_SEGURO;
-begin
-  CARGAR(M);
-  CARGA_PORCENTAJE(VP);
-  case r.marca of
-    'Chevrolet':  ma:=CHEVROLET;
-    'Ford':       ma:=FORD;
-    'Fiat':       ma:=FIAT;
-    'Renault':    ma:=RENAULT;
-    'Volkswagen': ma:=VW;
-  end;
-  case r.modelo of
-    'CORSA':  mo:=CORSA;
-    'SPIN':   mo:=SPIN;
-    'FIESTA': mo:=FIESTA;
-    'FOCUS':  mo:=FOCUS;
-    'KA':     mo:=KA;
-    'SPAZIO': mo:=SPAZIO;
-    'KWID':   mo:=KWID;
-    'VENTO':  mo:=VENTO;
-    'GOLF':   mo:=GOLF;
-  end;
-  case r.cobertura of
-    'RC':   ts:=RESP_CIVIL;
-    'IRT':  ts:=IRT;
-    'IRTP': ts:=IRTPDT;
-    'TC':   ts:=TERCERO;
-    'TR':   ts:=TODORIESGO;
-  end;
-  r.suma_asegurada:=M[ma,mo,r.ano_vehiculo];
-  r.valor_cuota:=r.suma_asegurada * (VALOR_BASE_PORCENTAJE/100 + VP[ts]);
-end;
-
-
 procedure mostrar_registro_pol (r:t_reg_polizas);
 begin
   with r do
@@ -182,6 +96,29 @@ begin
           end;
     end;
 end;
+procedure carga_registro_pol (var r:t_reg_polizas ; dni_1:string;Patente_1:string;pos:integer);
+begin
+  with r do
+    begin
+      dni:=dni_1;
+      patente:=patente_1;
+      numero_poliza:=pos+1;
+      ingresar_marca_modelo(marca,modelo);
+      ingresar_ano(ano_vehiculo);
+      Ingresar_cobertura(cobertura);
+      calcular_valores_pol(r);  //suma asegurada y valor de cuota se calculan aca
+      clrscr;
+      gotoxy(35,8);
+      writeln('Ingrese fecha de carga: ');
+      ingresar_validar_fecha_completo_pol(fecha_carga,1,4,ano_vehiculo);
+      ingresar_validar_fecha_completo_pol(fecha_carga,2,4,ano_vehiculo);
+      ingresar_validar_fecha_completo_pol(fecha_carga,3,4,ano_vehiculo);
+      clrscr;
+      ingresar_validar_FVD(fecha_carga, vigencia_desde, ano_vehiculo);
+      ingreso_automatico_vig_hasta(vigencia_hasta,Vigencia_desde);  //se precarga esto
+      estado:=True;
+     end;
+end;
 procedure campo_valido_pol(var campo:char);
 var
   valido:boolean;
@@ -218,253 +155,6 @@ begin
     end;
   until (valido);
 end;
-
- procedure ingresar_ano (var ano: cardinal);
-var
-  es_valido: boolean;
-  s: shortstring;
-  cod: integer;
-  num: longint;
-begin
-  es_valido:=false;
-  repeat
-    clrscr;
-    gotoxy(35, 10);
-    write('Año del vehiculo: ');
-    readln(s);
-
-    val(s, num, cod);
-    es_valido := (cod = 0) and (length(s) = 4) and (num >= 2020) and (num <= 2026);
-
-    if es_valido then
-      ano := cardinal(num)
-    else
-      begin
-        gotoxy(35, 12);
-        textbackground(red);
-        writeln('AÑO INVALIDO. PULSE UNA TECLA PARA VOLVER A INGRESAR');
-        readkey();
-        normvideo;
-      end;
-  until es_valido;
-end;
-
-
-// se precarga la fecha de vigencia hasta para 1 año despues.
-procedure ingreso_automatico_vig_hasta(var fecha_hasta,fecha_desde:reg_fecha1);
-begin
-     fecha_hasta.dia:= Fecha_desde.dia;
-     fecha_hasta.mes:= Fecha_desde.mes ;
-     fecha_hasta.ano:=Fecha_desde.ano +1; // se le suma 1 para que se venza en un año exacto
-end;
-procedure ingresar_validar_fecha_carga(VAR fecha_carga:reg_fecha1;vigencia_desde:reg_fecha1; ano_vehiculo:cardinal);
-VAR valido:boolean;
-begin
-     valido:=false;
-     repeat
-     clrscr;
-     gotoxy(35,8);
-     writeln('Ingrese la nueva fecha de carga de la póliza: ');
-     ingresar_validar_fecha_completo_pol(fecha_carga,1,4,ano_vehiculo);
-     ingresar_validar_fecha_completo_pol(fecha_carga,2,4,ano_vehiculo);
-     ingresar_validar_fecha_completo_pol(fecha_carga,3,4,ano_vehiculo);
-     valido:=EsFechaMayor_o_igual(vigencia_desde,fecha_carga);
-     if not valido then
-     begin
-           TextBackground(red);
-           gotoxy(35,15);
-           write('ERROR: LA FECHA DE VIGENCIA DESDE ES ANTERIOR A LA FECHA DE CARGA!');
-           readkey();
-           normvideo;
-           gotoxy(35,15);
-           write('                                                                                        ');
-     end;
-     until valido;
-end;
-
-procedure ingresar_validar_FVD(fecha_carga:reg_fecha1;VAR vigencia_desde:reg_fecha1; ano_vehiculo:cardinal);
-VAR valido:boolean;
-begin
-     valido:=false;
-     repeat
-     clrscr;
-     gotoxy(35,8);
-     writeln('Ingrese fecha de vigencia desde de la póliza: ');
-     ingresar_validar_fecha_completo_pol(vigencia_desde,1,4,ano_vehiculo);
-     ingresar_validar_fecha_completo_pol(vigencia_desde,2,4,ano_vehiculo);
-     ingresar_validar_fecha_completo_pol(vigencia_desde,3,4,ano_vehiculo);
-     valido:=EsFechaMayor_o_igual(vigencia_desde,fecha_carga);
-     if not valido then
-     begin
-           TextBackground(red);
-           gotoxy(35,15);
-           write('ERROR: LA FECHA DE VIGENCIA DESDE ES ANTERIOR A LA FECHA DE CARGA!');
-           readkey();
-           normvideo;
-           gotoxy(35,15);
-           write('                                                                                        ');
-     end;
-     until valido;
-end;
-
-procedure carga_registro_pol (var r:t_reg_polizas ; dni_1:string;Patente_1:string;pos:integer);
-begin
-  with r do
-    begin
-      dni:=dni_1;
-      patente:=patente_1;
-      numero_poliza:=pos+1;
-      ingresar_marca_modelo(marca,modelo);
-      ingresar_ano(ano_vehiculo);
-      Ingresar_cobertura(cobertura);
-      calcular_valores_pol(r);  //suma asegurada y valor de cuota se calculan aca
-      clrscr;
-      gotoxy(35,8);
-      writeln('Ingrese fecha de carga: ');
-      ingresar_validar_fecha_completo_pol(fecha_carga,1,4,ano_vehiculo);
-      ingresar_validar_fecha_completo_pol(fecha_carga,2,4,ano_vehiculo);
-      ingresar_validar_fecha_completo_pol(fecha_carga,3,4,ano_vehiculo);
-      clrscr;
-      ingresar_validar_FVD(fecha_carga, vigencia_desde, ano_vehiculo);
-      ingreso_automatico_vig_hasta(vigencia_hasta,Vigencia_desde);  //se precarga esto
-      estado:=True;
-     end;
-    end;
-
-
-procedure ingresar_validar_patente(var patente:string);
-begin
-  repeat
-    gotoxy(30,8);
-    write('                                                                                                                                   ');
-    gotoxy(30,8);
-    write('Ingrese patente formato nuevo o viejo (AB123BB, ABC012) ');
-    readln(patente);
-    patente:=upcase(patente);
-    if not (Validar_formato_patente(patente) or Validar_formato_patente_vieja(patente)) then
-      begin
-          TextBackground(red);
-          gotoxy(35,12);
-          writeln('PATENTE INVALIDA. PULSE UNA TECLA PARA VOLVER A INGRESAR');
-          readkey();
-          NormVideo;
-          gotoxy(35,12);
-          write('                                                               ');
-      end;
-  until Validar_formato_patente(patente) or Validar_formato_patente_vieja(patente);
-end;
-procedure ingresar_validar_poliza(var poliza:string);
-var
-  control:boolean;
-  i,cod:integer;
-  num:longint;
-begin
-  repeat
-    control:=true;
-    clrscr;
-    gotoxy(35,10);
-    write('Ingrese un numero de poliza: ');
-    readln(poliza);
-    if poliza='' then
-      control:=false
-    else
-      for i := 1 to length(poliza) do
-          begin
-           if (not (poliza[i] in ['0'..'9'])) then
-              control := false;
-           end;
-
-           if control then
-           begin
-               val(poliza,num,cod);
-               if (cod<>0) or (num<=0) or (num>2000000) then
-               Control:=false;
-           end;
-           if not(control) then
-             begin
-                TextBackground(red);
-                gotoxy(35,12);
-                writeln('POLIZA INVALIDA. PULSE UNA TECLA PARA VOLVER A INGRESAR');
-                readkey();
-                NormVideo;
-             end;
-  until control=true;
-end;
-//fecha ingresar validar
-procedure ingresar_validar_fecha_completo_pol(var reg: reg_fecha1; opc: BYTE; opc_mostrar:byte; ano_vehiculo:word);        //procedimiento similar a un existente, implementacion de los gotoxy variables;
-var
- vc:boolean;
- i:byte;
-begin
- vc:=false;
- if opc_mostrar = 1 then
-   i:=opc_mostrar+9
- else
-   i:=opc_mostrar+5;
-   case opc of
-     1:
-       begin
-         repeat
-           gotoxy(35,i);
-           write('                                                                                                       ');    //limpia esa linea
-           gotoxy(35,i);
-           write('Dia: ');
-           vc:=validar_rango_fecha(reg.dia, 1, 31);
-           if not vc then
-             begin
-               gotoxy(35,i+2);
-               TextBackground(red);
-               write('ERROR, DIA FUERA DE RANGO. PULSE UNA TECLA PARA VOLVER A INGRESAR');
-               readkey();
-               normvideo;
-               gotoxy(35,i+2);
-               write('                                                                      ');  //limpia la linea
-             end;
-         until vc=True;
-       end;
-     2:
-       begin
-         repeat
-           gotoxy(35,i+1);
-           write('                                                                                                         ');    //limpia esa linea
-           gotoxy(35,i+1);
-           write('Mes: ');
-           vc:=validar_rango_fecha(reg.mes, 1, 12);
-           if not vc then
-             begin
-               gotoxy(35,i+3);                                                             //validar_rango_fecha(reg.ano, 1900, 2049);
-               TextBackground(red);
-               write('ERROR, MES FUERA DE RANGO PULSE UNA TECLA PARA VOLVER A INGRESAR');
-               readkey();
-               normvideo;
-               gotoxy(35,i+3);
-               write('                                                                     ');  //limpia la linea
-             end;
-           until vc=True;
-         end;
-     3:
-       begin
-         repeat
-           gotoxy(35,i+2);
-           write('                                                                                                          ');    //limpia esa linea
-           gotoxy(35,i+2);
-           write('Año: ');
-           vc:=validar_rango_fecha(reg.ano, ano_vehiculo, 2026); //la poliza no puede ser creada antes que el año del vehiculo
-           if not vc then
-             begin
-               gotoxy(35,i+4);
-               TextBackground(red);
-               write('ERROR, AÑO FUERA DE RANGO. PULSE UNA TECLA PARA VOLVER A INGRESAR');
-               readkey();
-               normvideo;
-               gotoxy(35,i+4);
-               write('                                                                      ');  //limpia la linea
-             end;
-           until vc=True;
-         end;
-   end;
-end;
-
 procedure menu_chevy(var modelo:shortstring);
 var
   es_valido:boolean;
@@ -647,7 +337,307 @@ begin
     end;
   until es_valido;
 end;
+{BUSQUEDA}
+procedure busqueda_patente (var a: t_archivo_polizas; patente_buscada:string; var pos: longint);
+var
+  i: cardinal;
+  encontrado: boolean;
+  leido: t_reg_polizas;
+begin
+  encontrado := false;
+  i := 0;
+  pos := -1;
+  while (i < filesize(a)) and not encontrado do
+  begin
+    leer_dato_pol(a, i, leido);
+    if leido.patente = patente_buscada then
+    begin
+      encontrado := true;
+      pos := i;
+    end
+    else
+      i := i + 1;
+  end;
+end;
+procedure busqueda_poliza (var a: t_archivo_polizas; poliza:integer; var pos: longint;var enc:boolean);
+var
+  i: cardinal;
+  encontrado: boolean;
+  leido: t_reg_polizas;
+begin
+  encontrado := false;
+  i := 0;
+  pos := -1;
+  while (i < filesize(a)) and not encontrado do
+  begin
+    leer_dato_pol(a, i, leido);
+    if leido.numero_poliza = poliza then
+    begin
+      encontrado := true;
+      pos := i;
+    end
+    else
+      i := i + 1;
+  end;
+end;
+// TRADUCE MARCA, MODELO Y COBERTURA A LOS TIPOS DE LA TABLA Y CALCULA SUMA ASEGURADA Y CUOTA
+procedure calcular_valores_pol (var r:t_reg_polizas);
+var
+  M:T_MATRIZ;
+  VP:T_VECTOR_PORCENTAJE;
+  ma:T_MARCA;
+  mo:T_MODELO;
+  ts:T_TIPO_SEGURO;
+begin
+  CARGAR(M);
+  CARGA_PORCENTAJE(VP);
+  case r.marca of
+    'Chevrolet':  ma:=CHEVROLET;
+    'Ford':       ma:=FORD;
+    'Fiat':       ma:=FIAT;
+    'Renault':    ma:=RENAULT;
+    'Volkswagen': ma:=VW;
+  end;
+  case r.modelo of
+    'CORSA':  mo:=CORSA;
+    'SPIN':   mo:=SPIN;
+    'FIESTA': mo:=FIESTA;
+    'FOCUS':  mo:=FOCUS;
+    'KA':     mo:=KA;
+    'SPAZIO': mo:=SPAZIO;
+    'KWID':   mo:=KWID;
+    'VENTO':  mo:=VENTO;
+    'GOLF':   mo:=GOLF;
+  end;
+  case r.cobertura of
+    'RC':   ts:=RESP_CIVIL;
+    'IRT':  ts:=IRT;
+    'IRTP': ts:=IRTPDT;
+    'TC':   ts:=TERCERO;
+    'TR':   ts:=TODORIESGO;
+  end;
+  r.suma_asegurada:=M[ma,mo,r.ano_vehiculo];
+  r.valor_cuota:=r.suma_asegurada * (VALOR_BASE_PORCENTAJE/100 + VP[ts]);
+end;
+ procedure ingresar_ano (var ano: cardinal);
+var
+  es_valido: boolean;
+  s: shortstring;
+  cod: integer;
+  num: longint;
+begin
+  es_valido:=false;
+  repeat
+    clrscr;
+    gotoxy(35, 10);
+    write('Año del vehiculo: ');
+    readln(s);
 
+    val(s, num, cod);
+    es_valido := (cod = 0) and (length(s) = 4) and (num >= 2020) and (num <= 2026);
+
+    if es_valido then
+      ano := cardinal(num)
+    else
+      begin
+        gotoxy(35, 12);
+        textbackground(red);
+        writeln('AÑO INVALIDO. PULSE UNA TECLA PARA VOLVER A INGRESAR');
+        readkey();
+        normvideo;
+      end;
+  until es_valido;
+end;
+
+
+// se precarga la fecha de vigencia hasta para 1 año despues.
+procedure ingreso_automatico_vig_hasta(var fecha_hasta,fecha_desde:reg_fecha1);
+begin
+     fecha_hasta.dia:= Fecha_desde.dia;
+     fecha_hasta.mes:= Fecha_desde.mes ;
+     fecha_hasta.ano:=Fecha_desde.ano +1; // se le suma 1 para que se venza en un año exacto
+end;
+procedure ingresar_validar_fecha_carga(VAR fecha_carga:reg_fecha1;vigencia_desde:reg_fecha1; ano_vehiculo:cardinal);
+VAR valido:boolean;
+begin
+     valido:=false;
+     repeat
+     clrscr;
+     gotoxy(35,8);
+     writeln('Ingrese la nueva fecha de carga de la póliza: ');
+     ingresar_validar_fecha_completo_pol(fecha_carga,1,4,ano_vehiculo);
+     ingresar_validar_fecha_completo_pol(fecha_carga,2,4,ano_vehiculo);
+     ingresar_validar_fecha_completo_pol(fecha_carga,3,4,ano_vehiculo);
+     valido:=EsFechaMayor_o_igual(vigencia_desde,fecha_carga);
+     if not valido then
+     begin
+           TextBackground(red);
+           gotoxy(35,15);
+           write('ERROR: LA FECHA DE VIGENCIA DESDE ES ANTERIOR A LA FECHA DE CARGA!');
+           readkey();
+           normvideo;
+           gotoxy(35,15);
+           write('                                                                                        ');
+     end;
+     until valido;
+end;
+
+procedure ingresar_validar_FVD(fecha_carga:reg_fecha1;VAR vigencia_desde:reg_fecha1; ano_vehiculo:cardinal);
+VAR valido:boolean;
+begin
+     valido:=false;
+     repeat
+     clrscr;
+     gotoxy(35,8);
+     writeln('Ingrese fecha de vigencia desde de la póliza: ');
+     ingresar_validar_fecha_completo_pol(vigencia_desde,1,4,ano_vehiculo);
+     ingresar_validar_fecha_completo_pol(vigencia_desde,2,4,ano_vehiculo);
+     ingresar_validar_fecha_completo_pol(vigencia_desde,3,4,ano_vehiculo);
+     valido:=EsFechaMayor_o_igual(vigencia_desde,fecha_carga);
+     if not valido then
+     begin
+           TextBackground(red);
+           gotoxy(35,15);
+           write('ERROR: LA FECHA DE VIGENCIA DESDE ES ANTERIOR A LA FECHA DE CARGA!');
+           readkey();
+           normvideo;
+           gotoxy(35,15);
+           write('                                                                                        ');
+     end;
+     until valido;
+end;
+procedure ingresar_validar_patente(var patente:string);
+begin
+  repeat
+    gotoxy(30,8);
+    write('                                                                                                                                   ');
+    gotoxy(30,8);
+    write('Ingrese patente formato nuevo o viejo (AB123BB, ABC012) ');
+    readln(patente);
+    patente:=upcase(patente);
+    if not (Validar_formato_patente(patente) or Validar_formato_patente_vieja(patente)) then
+      begin
+          TextBackground(red);
+          gotoxy(35,12);
+          writeln('PATENTE INVALIDA. PULSE UNA TECLA PARA VOLVER A INGRESAR');
+          readkey();
+          NormVideo;
+          gotoxy(35,12);
+          write('                                                               ');
+      end;
+  until Validar_formato_patente(patente) or Validar_formato_patente_vieja(patente);
+end;
+procedure ingresar_validar_poliza(var poliza:string);
+var
+  control:boolean;
+  i,cod:integer;
+  num:longint;
+begin
+  repeat
+    control:=true;
+    clrscr;
+    gotoxy(35,10);
+    write('Ingrese un numero de poliza: ');
+    readln(poliza);
+    if poliza='' then
+      control:=false
+    else
+      for i := 1 to length(poliza) do
+          begin
+           if (not (poliza[i] in ['0'..'9'])) then
+              control := false;
+           end;
+
+           if control then
+           begin
+               val(poliza,num,cod);
+               if (cod<>0) or (num<=0) or (num>2000000) then
+               Control:=false;
+           end;
+           if not(control) then
+             begin
+                TextBackground(red);
+                gotoxy(35,12);
+                writeln('POLIZA INVALIDA. PULSE UNA TECLA PARA VOLVER A INGRESAR');
+                readkey();
+                NormVideo;
+             end;
+  until control=true;
+end;
+//fecha ingresar validar
+procedure ingresar_validar_fecha_completo_pol(var reg: reg_fecha1; opc: BYTE; opc_mostrar:byte; ano_vehiculo:word);        //procedimiento similar a un existente, implementacion de los gotoxy variables;
+var
+ vc:boolean;
+ i:byte;
+begin
+ vc:=false;
+ if opc_mostrar = 1 then
+   i:=opc_mostrar+9
+ else
+   i:=opc_mostrar+5;
+   case opc of
+     1:
+       begin
+         repeat
+           gotoxy(35,i);
+           write('                                                                                                       ');    //limpia esa linea
+           gotoxy(35,i);
+           write('Dia: ');
+           vc:=validar_rango_fecha(reg.dia, 1, 31);
+           if not vc then
+             begin
+               gotoxy(35,i+2);
+               TextBackground(red);
+               write('ERROR, DIA FUERA DE RANGO. PULSE UNA TECLA PARA VOLVER A INGRESAR');
+               readkey();
+               normvideo;
+               gotoxy(35,i+2);
+               write('                                                                      ');  //limpia la linea
+             end;
+         until vc=True;
+       end;
+     2:
+       begin
+         repeat
+           gotoxy(35,i+1);
+           write('                                                                                                         ');    //limpia esa linea
+           gotoxy(35,i+1);
+           write('Mes: ');
+           vc:=validar_rango_fecha(reg.mes, 1, 12);
+           if not vc then
+             begin
+               gotoxy(35,i+3);                                                             //validar_rango_fecha(reg.ano, 1900, 2049);
+               TextBackground(red);
+               write('ERROR, MES FUERA DE RANGO PULSE UNA TECLA PARA VOLVER A INGRESAR');
+               readkey();
+               normvideo;
+               gotoxy(35,i+3);
+               write('                                                                     ');  //limpia la linea
+             end;
+           until vc=True;
+         end;
+     3:
+       begin
+         repeat
+           gotoxy(35,i+2);
+           write('                                                                                                          ');    //limpia esa linea
+           gotoxy(35,i+2);
+           write('Año: ');
+           vc:=validar_rango_fecha(reg.ano, ano_vehiculo, 2026); //la poliza no puede ser creada antes que el año del vehiculo
+           if not vc then
+             begin
+               gotoxy(35,i+4);
+               TextBackground(red);
+               write('ERROR, AÑO FUERA DE RANGO. PULSE UNA TECLA PARA VOLVER A INGRESAR');
+               readkey();
+               normvideo;
+               gotoxy(35,i+4);
+               write('                                                                      ');  //limpia la linea
+             end;
+           until vc=True;
+         end;
+   end;
+end;
 procedure ingresar_marca_modelo (var marca,modelo:shortstring);
 var
   es_valido:boolean;
@@ -712,7 +702,21 @@ begin
     end;
   until es_valido;
 end;
-
+procedure dar_baja_polizas_de_un_cliente (var a:t_archivo_polizas ; dni:string);
+var
+  i:word;
+  aux:t_reg_polizas;
+begin
+  for i:= 1 to filesize(a)-1 do
+    begin
+      leer_dato_pol(a,i,aux);
+      if aux.dni = dni then
+        begin
+          aux.estado:=false;
+          guardar_registro_pol(a,i,aux);
+        end;
+    end;
+end;
 procedure ingresar_cobertura (var cobertura:shortstring);
 var
   es_valido:boolean;
@@ -776,6 +780,7 @@ var
   marca,modelo,cobertura:shortstring;
   ano:cardinal;
 begin
+  apilar(p,reg);
   campo_valido_pol(campo);
   clrscr;
    if campo <> '0' then
@@ -821,7 +826,6 @@ begin
     end;
     calcular_valores_pol(reg);
     clrscr;
-    apilar(p,reg);
     mostrar_registro_pol(reg);
 end;
 procedure no_confirmar_pol (var r:t_reg_polizas;var vc:boolean ; var p:t_pila);
@@ -863,8 +867,6 @@ repeat
   '1':begin
         clrscr;
         modificar_registro_pol(r,campo,p);
-        clrscr;
-        mostrar_registro_pol(r);
         vc_aux:=True;
       end;
   '2':

@@ -48,7 +48,7 @@ begin
           mensaje_opcion_invalida_con_clrscr(35,10);
   end;
 end;
-procedure menu_cliente_encontrado (var arch_clientes:t_archivo_clientes ; dni1:string; var pos:word;var arbol_clientes_apynom:T_PUNT_ARBOL ; var p:t_pila);
+procedure menu_cliente_encontrado (var arch_clientes:t_archivo_clientes ;var arch_polizas:t_archivo_polizas ; dni1:string; var pos:word;var arbol_clientes_apynom:T_PUNT_ARBOL ; var p:t_pila);
 var
   registro_clientes : t_reg_clientes;
   VC,confirmar:boolean;
@@ -89,6 +89,7 @@ begin
       '1': begin
             vc:=True;
             mensaje_y_cambio_estado_cliente(registro_clientes);
+            dar_baja_polizas_de_un_cliente(arch_polizas,dni1);
             guardar_registro(arch_clientes,pos,registro_clientes);
            end;
       '2': begin
@@ -112,7 +113,7 @@ begin
       end;
     end;
 end;
-procedure menu_clientes (var arch_clientes:t_archivo_clientes;var arbol,arbol_clientes_dni:T_PUNT_ARBOL);
+procedure menu_clientes (var arch_clientes:t_archivo_clientes; var arch_polizas:t_Archivo_polizas ;var arbol,arbol_clientes_dni:T_PUNT_ARBOL);
 var
   res:char;
   dni:string;
@@ -129,7 +130,7 @@ begin
       if not(enc) then
         menu_Cliente_no_encontrado(arch_clientes,dni,arbol,arbol_clientes_dni,p)
       else
-        menu_cliente_encontrado(arch_clientes,dni,pos.pos_arch,arbol,p);
+        menu_cliente_encontrado(arch_clientes,arch_polizas,dni,pos.pos_arch,arbol,p);
     end;
 end;
 procedure menu_principal;
@@ -170,7 +171,7 @@ repeat
 
     case opcion of
     '0': ;
-    '1': menu_clientes(arch_clientes,arbol_clientes,arbol_clientes_dni);
+    '1': menu_clientes(arch_clientes,arch_polizas,arbol_clientes,arbol_clientes_dni);
     '2': menu_poliza(arch_polizas,arch_clientes,arbol_polizas_patente,arbol_clientes_dni);
     '3': menu_listados(arch_clientes , arch_polizas,arbol_clientes,arbol_clientes_dni,arbol_polizas_patente);
     '4':menu_estadistica(arch_polizas,arch_clientes);
