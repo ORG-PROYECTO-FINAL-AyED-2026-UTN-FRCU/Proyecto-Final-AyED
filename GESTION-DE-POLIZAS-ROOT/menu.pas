@@ -144,9 +144,9 @@ begin
   abrir_crear(arch_clientes);
   abrir_crear_pol(arch_polizas);
 
-  CREAR_ARBOL(arbol_clientes);                           // arbol 1: ordena por apynom, arbol  //arbol 2: ordena por dni;
-  CREAR_ARBOL(arbol_clientes_dni);                       // arbol 3: ordena por patente, para el listado 4;
-  CREAR_ARBOL(arbol_polizas_patente);
+  CREAR_ARBOL(arbol_clientes);                           // arbol 1: ordena por apynom, arbol
+  CREAR_ARBOL(arbol_clientes_dni);                       //arbol 2: ordena por dni;
+  CREAR_ARBOL(arbol_polizas_patente);                    // arbol 3: ordena por patente, para el listado 4;
 
   CARGAR_ARBOL_CLIENTES(arbol_clientes,arch_clientes);
   CARGAR_ARBOL_CLIENTES_DNI(arbol_clientes_dni,arch_clientes);
