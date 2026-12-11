@@ -776,6 +776,7 @@ var
   marca,modelo,cobertura:shortstring;
   ano:cardinal;
 begin
+  apilar(p,reg);
   campo_valido_pol(campo);
   clrscr;
    if campo <> '0' then
@@ -821,7 +822,6 @@ begin
     end;
     calcular_valores_pol(reg);
     clrscr;
-    apilar(p,reg);
     mostrar_registro_pol(reg);
 end;
 procedure no_confirmar_pol (var r:t_reg_polizas;var vc:boolean ; var p:t_pila);
@@ -863,8 +863,6 @@ repeat
   '1':begin
         clrscr;
         modificar_registro_pol(r,campo,p);
-        clrscr;
-        mostrar_registro_pol(r);
         vc_aux:=True;
       end;
   '2':
