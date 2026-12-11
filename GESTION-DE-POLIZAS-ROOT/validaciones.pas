@@ -125,7 +125,7 @@ begin
       control := true;
       for i := 1 to length(dato) do
         begin
-         if not (upcase(dato[i]) in ['A'..'Z',' ']) then
+         if not (upcase(dato[i]) in ['A'..'Z',' ','Ñ','Á','É','Í','Ó','Ú']) then
            begin
             control := false;
            end;
@@ -157,7 +157,7 @@ begin
       control := true;
       for i := 1 to length(dato) do
         begin
-         if not (upcase(dato[i]) in ['A'..'Z',' ','0'..'9','.',',','-']) then
+         if not (upcase(dato[i]) in ['A'..'Z',' ','0'..'9','.',',','-','Ñ','Á','É','Í','Ó','Ú']) then
            begin
             control := false;
            end;
