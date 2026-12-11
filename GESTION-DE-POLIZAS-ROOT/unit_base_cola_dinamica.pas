@@ -12,7 +12,7 @@ TYPE
       sig:t_punt;
   end;
   t_cola=record
-      tam:byte;
+      tam:cardinal;
       fre,fin:t_punt;
       end;
 

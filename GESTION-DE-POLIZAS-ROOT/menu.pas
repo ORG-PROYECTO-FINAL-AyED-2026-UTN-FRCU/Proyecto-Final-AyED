@@ -93,20 +93,25 @@ begin
             guardar_registro(arch_clientes,pos,registro_clientes);
            end;
       '2': begin
-             vc:=true;
-             clrscr;
-             dato_arbol.clave:=UpperCase(registro_clientes.apellido+registro_clientes.nombres);
-             dato_arbol.pos_arch:=pos;
-             modificar_reg_confirmacion(registro_clientes,campo,p);
-             confirmar_clientes(registro_clientes,confirmar,p);
-             if confirmar then
+             if registro_clientes.estado = true then
                begin
-                 guardar_registro(arch_clientes,pos,registro_clientes);
-                 suprime(arbol_clientes_apynom,dato_arbol);
+                 vc:=true;
+                 clrscr;
                  dato_arbol.clave:=UpperCase(registro_clientes.apellido+registro_clientes.nombres);
                  dato_arbol.pos_arch:=pos;
-                 AGREGAR(arbol_clientes_apynom,dato_arbol);
-               end;
+                 modificar_reg_confirmacion(registro_clientes,campo,p);
+                 confirmar_clientes(registro_clientes,confirmar,p);
+                 if confirmar then
+                   begin
+                     guardar_registro(arch_clientes,pos,registro_clientes);
+                     suprime(arbol_clientes_apynom,dato_arbol);
+                     dato_arbol.clave:=UpperCase(registro_clientes.apellido+registro_clientes.nombres);
+                     dato_arbol.pos_arch:=pos;
+                     AGREGAR(arbol_clientes_apynom,dato_arbol);
+                   end;
+               end
+             else
+              mensaje_opcion_invalida_con_clrscr(35,10);
            end;
       else
         mensaje_opcion_invalida_con_clrscr(35,10);

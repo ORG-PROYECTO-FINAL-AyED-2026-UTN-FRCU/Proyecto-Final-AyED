@@ -30,6 +30,7 @@ implementation
 //AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES QUE USAN VALIDACIONES PARA EL INGRESO DE DATOS. (1).
 procedure ingresar_dni_opciones (var dni:string; var es_valido : boolean;var res:char);
 begin
+es_valido:=false;
     repeat
     clrscr;
     gotoxy(35,8);
@@ -285,7 +286,7 @@ begin
            write('                                                                                                          ');    //limpia esa linea
            gotoxy(35,i+2);
            write('Año: ');
-           vc:=validar_rango_fecha(reg.ano, 1900, 2049);
+           vc:=validar_rango_fecha(reg.ano, 1900, 2026);
            if not vc then
              mensaje_entrada_invalida_sin_clrscr(35,i+4)
            until vc=True;
