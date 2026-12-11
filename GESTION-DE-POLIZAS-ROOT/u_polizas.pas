@@ -780,7 +780,7 @@ var
   marca,modelo,cobertura:shortstring;
   ano:cardinal;
 begin
-  apilar(p,reg);
+  apilar(p,reg);     //apila el registro antes de modificarlo
   campo_valido_pol(campo);
   clrscr;
    if campo <> '0' then

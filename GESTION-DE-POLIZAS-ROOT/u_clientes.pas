@@ -426,6 +426,7 @@ var dato_modificado:shortstring;
   dir_modificada:reg_direccion ;
   fecha_modificada:reg_fecha;
 begin
+  apilar(p,reg);     //apila el registro antes de modificarlo
    clrscr;
   campo_valido_confirmar(campo);
   clrscr;
@@ -451,7 +452,6 @@ begin
     '6':Ingresar_mail(dato_modificado,2);
 
     end;
-      apilar(p,reg);
       modificar_registro(Reg,campo,dato_modificado,fecha_modificada,dir_modificada);
     end;
   clrscr;
