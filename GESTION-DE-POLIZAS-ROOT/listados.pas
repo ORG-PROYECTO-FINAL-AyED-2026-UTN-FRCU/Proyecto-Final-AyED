@@ -4,7 +4,7 @@ unit listados;
 
 interface
 uses
-  u_clientes,u_polizas,crt,ARCHIVO_POLIZAS,archivo_clientes,validaciones,u_arbol,SysUtils,lista_soc_dinamica,unit_base_cola_dinamica,gestion_experiencia_usuario;
+  u_clientes,u_polizas,crt,ARCHIVO_POLIZAS,archivo_clientes,validaciones,u_arbol,SysUtils,lista_soc_dinamica,unit_base_cola_dinamica,gestion_experiencia_usuario,archivo_texto;
 procedure Listado_clientes(var a:t_archivo_clientes; var reg:t_reg_clientes;var auxy:integer;var arbol:T_PUNT_ARBOL);
 Procedure mostrar_dato_listado_clientes(var A:t_archivo_clientes;var arbol:T_PUNT_ARBOL);
 procedure listado_de_polizas_vigentes (var a:t_archivo_polizas;var ac:t_archivo_clientes;var arbol_clientes:t_punt_arbol);
@@ -322,35 +322,35 @@ procedure mostrar_registro_pol_apynom (r:t_reg_polizas;nombre,apellido:string);
 begin
   with r do
     begin
-      gotoxy(40,10);
+      gotoxy(40,8);
       writeln('Poliza: ', numero_poliza);
-      gotoxy(40,11);
+      gotoxy(40,9);
       writeln('DNI: ', dni);
-      gotoxy(40,12);
+      gotoxy(40,10);
       writeln('Nombre: ', Nombre);
-      gotoxy(40,13);
+      gotoxy(40,11);
       writeln('Apellido: ', apellido);
-      gotoxy(40,14);
+      gotoxy(40,12);
       writeln('Marca: ', marca);
-      gotoxy(40,15);
+      gotoxy(40,13);
       writeln('Modelo: ', modelo);
-      gotoxy(40,16);
+      gotoxy(40,14);
       writeln('Año del vehiculo: ', Ano_Vehiculo);
-      gotoxy(40,17);
+      gotoxy(40,15);
       WriteLn('Fecha de carga: ', fecha_carga.dia,'/',fecha_carga.mes,'/',fecha_carga.ano);
-      gotoxy(40,18);
+      gotoxy(40,16);
       writeln('Patente: ', patente);
-      gotoxy(40,19);
+      gotoxy(40,17);
       writeln('Suma asegurada: $', Suma_asegurada:0:2);
-      gotoxy(40,20);
+      gotoxy(40,18);
       writeln('Cobertura: ', cobertura);
-      gotoxy(40,21);
+      gotoxy(40,19);
       WriteLn('Vigencia desde: ', vigencia_desde.dia,'/',vigencia_desde.mes,'/',vigencia_desde.ano);
-      gotoxy(40,22);
+      gotoxy(40,20);
       WriteLn('Vigencia hasta: ', vigencia_hasta.dia,'/',vigencia_hasta.mes,'/',vigencia_hasta.ano);
-      gotoxy(40,23);
+      gotoxy(40,21);
       writeln('Valor de cuota: $', Valor_cuota:0:2);
-      gotoxy(40,24);
+      gotoxy(40,22);
       if estado = true then
          begin
               write('Estado: ');
@@ -395,7 +395,32 @@ begin
   mensaje_patente_no_encontrada;
 end;
 //AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES RELACIONADAS A LISTADO (5) CONSULTA POR POLIZA.
-
+procedure Confirmar_impresion (r: t_reg_polizas; nombre, apellido: string);
+Var
+  resp:char;
+  vc:boolean;
+  arch_txt: Text;
+begin
+   vc:=false;
+repeat
+  gotoxy(40,24);
+  writeln('¿Desea imprimir poliza?');
+  gotoxy(40,25);
+  writeln('0: no');
+  gotoxy(40,26);
+  write('1: si') ;
+  resp:=readkey;
+  case resp of
+    '0': vc:=True;
+    '1': begin
+          imprimir_poliza(arch_txt,r,nombre,apellido);
+          vc:=True;
+         end
+    else
+      mensaje_opcion_invalida_sin_clrscr(36,28);
+  end;
+until vc;
+end;
 procedure consulta_poliza(var ap:t_archivo_polizas ;var a:t_archivo_clientes;var arbol_clientes_dni:T_PUNT_ARBOL);
           var
             poliza:string;
@@ -419,11 +444,7 @@ procedure consulta_poliza(var ap:t_archivo_polizas ;var a:t_archivo_clientes;var
                           apellido:=reg_clientes.apellido;
                           clrscr;
                           mostrar_registro_pol_apynom(reg_poliza,nombre,apellido);
-                          textbackground(blue);
-                          gotoxy(38,26);
-                          write('Pulse una tecla para continuar');
-                          normvideo;
-                          readkey;
+                          confirmar_impresion(reg_poliza,nombre,apellido);
                     end
                   else
                   mensaje_poliza_no_encontrada

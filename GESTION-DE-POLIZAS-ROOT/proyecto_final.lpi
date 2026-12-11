@@ -61,6 +61,11 @@
         <Filename Value="unit_pila_pol.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
+      <Unit>
+        <Filename Value="archivo_texto.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="Archivo_texto"/>
+      </Unit>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
