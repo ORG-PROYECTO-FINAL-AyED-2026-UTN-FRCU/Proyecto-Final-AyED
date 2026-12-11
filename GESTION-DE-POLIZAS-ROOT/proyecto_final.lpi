@@ -57,6 +57,10 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="Gestion_experiencia_usuario"/>
       </Unit>
+      <Unit>
+        <Filename Value="unit_pila_pol.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
