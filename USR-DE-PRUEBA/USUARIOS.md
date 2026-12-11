@@ -6,10 +6,30 @@ DIRECCION: J.P Varela 972
 PATENTE 1: AAA000
 PATENTE 2: AA000AA
 
-DNI: 1234567
+DNI 47521438 
+NOMBRE: Brian
+APELLIDO: Girolami
+DIRECCION: M Moreno 732
+PATENTE 1: CA912RP
+PATENTE 2: CAR912
+
+DNI 47522656 
+NOMBRE: Guillermina
+APELLIDO: Pedemonti
+DIRECCION: Parana 830
+PATENTE 1:FDA830 
+PATENTE 2:AR234HL 
+
+DNI: 1231231
+NOMBRE: Cristiano
+Apellido: Ronaldo
+estado: baja logica
+
+
+DNI: 47521462
 nombre y apellido: Santiago Gareis
-Calle: Mitre
-Fecha nac: 02/11/2005
+Calle: M MORENO 835
+Fecha nac: 05/09/2006
 PATENTE 1: BB111BB
 PATENTE 2: BBB111
 
@@ -18,12 +38,28 @@ apellido y nombre: Luis Alberto Suarez
 Patente: ABC012
 
 DNI: 45453232
+APELLIDO: Popelka
+nombre: Aida
 PATENTE: VVV999 / NN999NN
 ESTADO: BAJA LOGICA / INACTIVO
 
+DNI: 31024002
+Nombre: Franco
+Apellido: Colapinto
+Patente 1:HE456GH
+Patente 2:RL830FD
+
 
 DNI: 76762121
+Nombre:Rocio
+Apellido:Solari
 PATENTES: FFF321
+PATENTE 2: AA767XX
 -----------
 
+
+DNI: 16403471
+Nombre:Irma Ester 
+Apellido: Hernandez 
+Patente:YV601QW 
 
