@@ -3,7 +3,6 @@ unit validaciones;
 interface
   uses crt,sysutils,archivo_clientes, archivo_polizas;
   function validar_formato_cardinal(s: string; var num: cardinal): boolean;
-  function Validar_ano(ano:integer): boolean;
   function ValidarDNI(dni:string): BOOLEAN;
   function EsFechaMayor_o_igual(f1, f2: reg_fecha1): boolean;
   function validar_formato_word(s: string; var num: word): boolean;
@@ -264,35 +263,6 @@ begin
              vc:=true;
   Validar_formato_patente_vieja:=vc;
 end;
-
-function Validar_ano(ano:integer): boolean;
-var
-  codigo: integer;
-  valido: boolean;
-  s:string;
-begin
-  valido := true;
-
-  // 1. Validar que tenga exactamente 4 caracteres y sean dígitos
-  if length(s) <> 4 then
-    valido := false
-  else
-  begin
-    // 2. Intentar convertir a número entero/word
-    val(s, ano, codigo);
-    if codigo <> 0 then
-      valido := false
-    else
-    begin
-      // 3. Validar el rango permitidO
-        if (ano < 1930) or (ano > 2050) then
-        valido := false;
-    end;
-  end;
-
-  Validar_ano := valido;
-end;
-
 
 
  {validar_formato_cardinal}
