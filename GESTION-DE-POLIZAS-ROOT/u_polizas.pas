@@ -6,7 +6,7 @@ uses
 const
   ruta_polizas='arch_polizas.dat';
 procedure abrir_crear_pol (var a:t_archivo_polizas);
-procedure leer_dato_pol (var a:t_archivo_polizas ; pos:cardinal ; var dato:t_reg_polizas);
+procedure leer_dato_pol (var a:t_archivo_polizas ; pos:word ; var dato:t_reg_polizas);
 procedure guardar_registro_pol (var a:t_archivo_polizas ; pos:cardinal ; registro:t_reg_polizas);
 procedure mostrar_registro_pol (r:t_reg_polizas);
 procedure campo_valido_pol(var campo:char);
@@ -33,6 +33,7 @@ procedure busqueda_poliza (var a: t_archivo_polizas; poliza:integer; var pos: lo
 procedure calcular_valores_pol (var r:t_reg_polizas);
 procedure Confirmar_pol(var r:t_reg_polizas; var confirmar:boolean;var p:t_pila);
 procedure modificar_registro_pol (var Reg: t_reg_polizas; campo: char ; var p:t_pila);
+procedure dar_baja_polizas_de_un_cliente (var a:t_archivo_polizas ; dni:string);
 implementation
 Procedure abrir_crear_pol(var a:t_archivo_polizas);
 begin
@@ -43,7 +44,7 @@ begin
   if IOResult <> 0 then
     ReWrite(a);
 end;
-procedure leer_dato_pol (var a:t_archivo_polizas ; pos:cardinal ; var dato:t_reg_polizas);
+procedure leer_dato_pol (var a:t_archivo_polizas ; pos:word ; var dato:t_reg_polizas);
 begin
   seek(a,pos);
   read(a,dato);
@@ -712,7 +713,21 @@ begin
     end;
   until es_valido;
 end;
-
+procedure dar_baja_polizas_de_un_cliente (var a:t_archivo_polizas ; dni:string);
+var
+  i:word;
+  aux:t_reg_polizas;
+begin
+  for i:= 1 to filesize(a)-1 do
+    begin
+      leer_dato_pol(a,i,aux);
+      if aux.dni = dni then
+        begin
+          aux.estado:=false;
+          guardar_registro_pol(a,i,aux);
+        end;
+    end;
+end;
 procedure ingresar_cobertura (var cobertura:shortstring);
 var
   es_valido:boolean;
