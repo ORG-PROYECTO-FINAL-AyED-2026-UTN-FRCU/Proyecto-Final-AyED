@@ -144,8 +144,10 @@ var
   i:word;
   control:boolean;
   cont_espacios:byte;
+  cont_numeros:byte;
 begin
   cont_espacios:=0;
+  cont_numeros:=0;
   if (length(dato) < 2) then
     begin
       control := false;
@@ -161,8 +163,10 @@ begin
            end;
          if dato[i]=' ' then
          cont_espacios:=cont_espacios+1;
+         if dato[i] in ['0'..'9'] then
+         cont_numeros:=cont_numeros+1;
         end;
-      if cont_espacios>3 then
+      if (cont_espacios>3) OR (cont_numeros>3) then
       control:=false;
     end;
   validar_string_Calle:=control;
