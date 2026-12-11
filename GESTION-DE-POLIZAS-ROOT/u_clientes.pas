@@ -2,7 +2,7 @@ unit u_clientes;
 {$codepage UTF8}
 interface
 uses
-    archivo_clientes,validaciones,crt,gestion_experiencia_usuario;
+    archivo_clientes,validaciones,crt,gestion_experiencia_usuario,unit_pila;
 const
   ruta = 'arch_clientes.DAT';
   //ESTOS SON PROCEDIMIENTOS USADOS CON VALIDACONES PARA EL INGRESO SEGURO DE DATOS SANITIZADOS
@@ -24,8 +24,8 @@ procedure mostrar_registro (r:t_reg_clientes);
 procedure carga_registro (var r:t_reg_clientes ; dni_1:string);
 //procedure busqueda_dni (var a:t_archivo_clientes ; buscado : string; var pos:longint);
 //otros
-procedure Confirmar_clientes(var reg:t_reg_clientes;var confirmar:boolean);
-procedure modificar_reg_Confirmacion (var Reg: t_reg_clientes; campo: char);
+procedure Confirmar_clientes(var reg:t_reg_clientes;var confirmar:boolean ; var p:t_pila);
+procedure modificar_reg_Confirmacion (var Reg: t_reg_clientes; campo: char ; var p:t_pila);
 implementation
 //AQUI SE ENCUENTRAN LOS PROCEDIMIENTOS Y FUNCIONES QUE USAN VALIDACIONES PARA EL INGRESO DE DATOS. (1).
 procedure ingresar_dni_opciones (var dni:string; var es_valido : boolean;var res:char);
@@ -420,7 +420,7 @@ begin
   else
     pos:=-1;
 end;
-procedure modificar_reg_Confirmacion (var Reg: t_reg_clientes; campo: char);
+procedure modificar_reg_Confirmacion (var Reg: t_reg_clientes; campo: char ; var p:t_pila);
 var dato_modificado:shortstring;
   dir_modificada:reg_direccion ;
   fecha_modificada:reg_fecha;
@@ -450,23 +450,25 @@ begin
     '6':Ingresar_mail(dato_modificado,2);
 
     end;
+      apilar(p,reg);
       modificar_registro(Reg,campo,dato_modificado,fecha_modificada,dir_modificada);
     end;
   clrscr;
   mostrar_registro(reg);
 end;
-procedure no_confirmar (var reg:t_reg_clientes;var vc:boolean);
+procedure no_confirmar (var reg:t_reg_clientes;var vc:boolean ; var p:t_pila);
 var
   resp:char;
   campo:char;
-  vc_aux:Boolean;
+  vc_aux,vc2:Boolean;
 begin
  vc_aux:=false;
 repeat
+  vc2:=false;  //simplemente sirve como control si la pila esta o no vacia, en cada iteracion se reinicia.
   gotoxy(50,22);
   write('                                   ');
   gotoxy(50,22);
-  Writeln('¿Desea Modificar datos?');
+  Writeln('Ingrese una opcion');
   gotoxy(50,23);
   write('                                   ');
   gotoxy(50,23);
@@ -475,6 +477,14 @@ repeat
   write('                                   ');
   gotoxy(50,24);
   Write('1: Modificar');
+  if not pila_vacia(p) then
+   begin
+      vc2:=True;
+      gotoxy(50,25);
+      write('                                   ');
+      gotoxy(50,25);
+      Write('2: Deshacer cambios');
+   end;
   Resp:=readkey;
   Case Resp of
   '0': begin
@@ -483,15 +493,26 @@ repeat
          mensaje_datos_descartados;
        end;
   '1':begin
-        Modificar_Reg_confirmacion(Reg,campo);
+        Modificar_Reg_confirmacion(Reg,campo,p);
         vc_aux:=True;
       end;
+  '2':begin
+        if vc2 = True then
+          begin
+            clrscr;
+            desapilar(p,reg);
+            mostrar_registro(reg);
+            vc_aux:=True;
+          end
+        else
+          mensaje_opcion_invalida_sin_clrscr(36,27);
+      end
   else
-    mensaje_opcion_invalida_sin_clrscr(36,26);
+    mensaje_opcion_invalida_sin_clrscr(36,27);
   end;
 until vc_aux =true;
 end;
-procedure Confirmar_clientes(var reg:t_reg_clientes; var confirmar:boolean);
+procedure Confirmar_clientes(var reg:t_reg_clientes; var confirmar:boolean ; var p:t_pila);
 Var resp:char;
     vc:boolean;
 begin
@@ -507,7 +528,7 @@ repeat
   resp:=readkey;
   case resp of
     '0':Begin
-          no_confirmar(reg,vc);
+          no_confirmar(reg,vc,p);
         end;
     '1':begin
           vc:=true;

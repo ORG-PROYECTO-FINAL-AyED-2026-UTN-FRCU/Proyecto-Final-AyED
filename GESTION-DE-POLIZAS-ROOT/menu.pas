@@ -2,11 +2,11 @@ unit menu;
 {$codepage UTF8}
 interface
   uses
-    archivo_clientes,archivo_polizas, u_clientes,validaciones, menu_polizas,u_polizas,crt,listados,u_arbol,u_estadisticas,gestion_experiencia_usuario,SysUtils;
+    archivo_clientes,archivo_polizas, u_clientes,validaciones, menu_polizas,u_polizas,crt,listados,u_arbol,u_estadisticas,gestion_experiencia_usuario,unit_pila,sysutils;
 
   procedure menu_principal;
 implementation
-procedure menu_Cliente_no_encontrado(var arch_clientes:t_archivo_clientes;dni1:string;var arbol,arbol_clientes_dni:T_PUNT_ARBOL);
+procedure menu_Cliente_no_encontrado(var arch_clientes:t_archivo_clientes;dni1:string;var arbol,arbol_clientes_dni:T_PUNT_ARBOL; var p:t_pila);
 var
   registro_clientes:t_reg_clientes;
   VC,confirmar:boolean;
@@ -32,7 +32,7 @@ begin
             clrscr;
             pos:=filesize(arch_clientes);
             carga_registro(registro_clientes,dni1);
-            confirmar_clientes(registro_clientes,confirmar);
+            confirmar_clientes(registro_clientes,confirmar,p);
             if confirmar then
               begin
                    guardar_registro(arch_clientes,pos,registro_clientes);
@@ -48,7 +48,7 @@ begin
           mensaje_opcion_invalida_con_clrscr(35,10);
   end;
 end;
-procedure menu_cliente_encontrado (var arch_clientes:t_archivo_clientes ; dni1:string; var pos:word;var arbol_clientes_apynom:T_PUNT_ARBOL);
+procedure menu_cliente_encontrado (var arch_clientes:t_archivo_clientes ; dni1:string; var pos:word;var arbol_clientes_apynom:T_PUNT_ARBOL ; var p:t_pila);
 var
   registro_clientes : t_reg_clientes;
   VC,confirmar:boolean;
@@ -96,8 +96,8 @@ begin
              clrscr;
              dato_arbol.clave:=UpperCase(registro_clientes.apellido+registro_clientes.nombres);
              dato_arbol.pos_arch:=pos;
-             modificar_reg_confirmacion(registro_clientes,campo);
-             confirmar_clientes(registro_clientes,confirmar);
+             modificar_reg_confirmacion(registro_clientes,campo,p);
+             confirmar_clientes(registro_clientes,confirmar,p);
              if confirmar then
                begin
                  guardar_registro(arch_clientes,pos,registro_clientes);
@@ -118,16 +118,18 @@ var
   dni:string;
   es_valido,enc : boolean;
   pos:T_DATO_ARBOL;
+  p:t_pila;
 begin
+    crear_pila(p);
     ingresar_dni_opciones(dni,es_valido,res);
   if (es_valido = True) and (res <> '0') then
     begin
       PREORDEN(arbol_clientes_dni,dni,enc,pos);
       //busqueda_dni(arch_clientes,dni,pos);    //abria q borrar el procedimiento
       if not(enc) then
-        menu_Cliente_no_encontrado(arch_clientes,dni,arbol,arbol_clientes_dni)
+        menu_Cliente_no_encontrado(arch_clientes,dni,arbol,arbol_clientes_dni,p)
       else
-        menu_cliente_encontrado(arch_clientes,dni,pos.pos_arch,arbol);
+        menu_cliente_encontrado(arch_clientes,dni,pos.pos_arch,arbol,p);
     end;
 end;
 procedure menu_principal;

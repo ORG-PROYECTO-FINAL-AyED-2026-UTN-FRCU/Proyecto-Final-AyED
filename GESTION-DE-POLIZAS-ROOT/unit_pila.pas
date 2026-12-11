@@ -1,61 +1,57 @@
 unit unit_pila;
 
 interface
-
-const
-  N = 10;
-
+uses
+  archivo_clientes;
 type
-  t_dato = char;
-
+  t_dato = t_reg_clientes;
+  t_punt = ^t_nodo;
+  t_nodo = record
+    info : t_dato;
+    sig : t_punt;
+  end;
   t_pila = record
-    tope, tam: 0..N;
-    elem: array [1..N] of t_dato;
+    tam : word;
+    tope : t_punt;
   end;
-
-procedure crearpila(var p: t_pila);
-procedure apilar(var p: t_pila; x: t_dato);
-function pila_llena(p: t_pila): boolean;
-function pila_vacia(p: t_pila): boolean;
-procedure desapilar(var p: t_pila; var x: t_dato);
-
+procedure crear_pila (var p:t_pila);
+function pila_vacia (var p:t_pila):boolean;
+function pila_llena (var p:t_pila):boolean;
+procedure apilar (var p:t_pila ; x:t_dato);
+procedure desapilar (var p:t_pila ; var x:t_dato);
 implementation
-
-procedure crearpila(var p: t_pila);
+procedure crear_pila (var p:t_pila);
 begin
-  p.tam := 0;
-  p.tope := 0;
+  p.tam:=0;
+  p.tope:= nil;
 end;
-
-procedure apilar(var p: t_pila; x: t_dato);
+function pila_vacia (var p:t_pila):boolean;
 begin
-  if not pila_llena(p) then
-  begin
-    p.tope := p.tope + 1;
-    p.elem[p.tope] := x;
-    inc(p.tam);
-  end;
+  pila_vacia := p.tam = 0;
 end;
-
-function pila_llena(p: t_pila): boolean;
+function pila_llena (var p:t_pila):boolean;
 begin
-  pila_llena := (p.tam = N);
+  pila_llena := getheapstatus.totalfree < sizeof(t_nodo);
 end;
-
-function pila_vacia(p: t_pila): boolean;
+procedure apilar (var p:t_pila ; x:t_dato);
+var
+  dir:t_punt;
 begin
-  pila_vacia := (p.tam = 0);
+  new(dir);
+  dir^.info := x;
+  dir^.sig := p.tope;
+  p.tope := dir;
+  p.tam := p.tam + 1;
 end;
-
-procedure desapilar(var p: t_pila; var x: t_dato);
+procedure desapilar (var p:t_pila ; var x:t_dato);
+var
+  dir:t_punt;
 begin
-  if not pila_vacia(p) then
-  begin
-    x := p.elem[p.tope];
-    p.tope := p.tope - 1;
-    dec(p.tam);
-  end;
+  x:= p.tope^.info;
+  dir:=p.tope;
+  p.tope := dir^.sig;
+  dispose(dir);
+  p.tam := p.tam - 1;
 end;
-
 end.
 
