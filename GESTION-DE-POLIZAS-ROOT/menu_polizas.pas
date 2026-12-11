@@ -173,18 +173,22 @@ if es_valido_dni = True then                    // este if filtra si el usuario 
     preorden(arbol_clientes_dni,dni,enc,dato_arbol);
     if not(enc) then
       begin
+        textbackground(red);
         gotoxy(35,15);
         writeln('CLIENTE NO ENCONTRADO. DAR DE ALTA');
         readkey();
+        normvideo;
       end
     else
       begin
         leer_dato(arch_clientes,dato_arbol.pos_arch,aux);
         if aux.estado = False then
           begin
+            textbackground(red);
             gotoxy(35,15);
             writeln('ESTADO DEL CLIENTE: INACTIVO. DAR DE ALTA');
             readkey();
+            normvideo;
           end
         else
           menu_patente(arch_polizas,dni,pos,arbol_poliza_patente);
