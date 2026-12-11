@@ -2,7 +2,7 @@ unit u_polizas;
 interface
 {$codepage UTF8}
 uses
-  Classes, SysUtils,ARCHIVO_POLIZAS,validaciones,crt,TABLAS_PROYECTO_FINAL, u_clientes,gestion_experiencia_usuario;
+  Classes, SysUtils,ARCHIVO_POLIZAS,validaciones,crt,TABLAS_PROYECTO_FINAL, u_clientes,gestion_experiencia_usuario,unit_pila_pol;
 const
   ruta_polizas='arch_polizas.dat';
 procedure abrir_crear_pol (var a:t_archivo_polizas);
@@ -31,10 +31,8 @@ procedure carga_registro_pol (var r:t_reg_polizas ; dni_1:string;Patente_1:strin
 procedure busqueda_patente (var a: t_archivo_polizas; patente_buscada:string; var pos: longint);
 procedure busqueda_poliza (var a: t_archivo_polizas; poliza:integer; var pos: longint;var enc:boolean);
 procedure calcular_valores_pol (var r:t_reg_polizas);
-procedure mensaje_poliza_no_encontrada;
-procedure mensaje_patente_no_encontrada;
-procedure Confirmar_pol(var r:t_reg_polizas; var confirmar:boolean);
-procedure modificar_registro_pol (var Reg: t_reg_polizas; campo: char);
+procedure Confirmar_pol(var r:t_reg_polizas; var confirmar:boolean;var p:t_pila);
+procedure modificar_registro_pol (var Reg: t_reg_polizas; campo: char ; var p:t_pila);
 implementation
 Procedure abrir_crear_pol(var a:t_archivo_polizas);
 begin
@@ -97,26 +95,6 @@ begin
     else
       i := i + 1;
   end;
-end;
-procedure mensaje_poliza_no_encontrada;
-begin
-  clrscr;
-  textbackground(green);
-  gotoxy(35,16);
-  write('LA POLIZA INGRESADA NO SE ENCUENTRA EN EL SISTEMA');
-  readkey;
-  normvideo;
-  clrscr;
-end;
-procedure mensaje_patente_no_encontrada;
-begin
-  clrscr;
-  textbackground(green);
-  gotoxy(35,16);
-  write('LA PATENTE INGRESADA NO SE ENCUENTRA EN EL SISTEMA');
-  readkey;
-  normvideo;
-  clrscr;
 end;
 // TRADUCE MARCA, MODELO Y COBERTURA A LOS TIPOS DE LA TABLA Y CALCULA SUMA ASEGURADA Y CUOTA
 procedure calcular_valores_pol (var r:t_reg_polizas);
@@ -793,7 +771,7 @@ begin
     end;
   until es_valido;
 end;
-procedure modificar_registro_pol (var Reg: t_reg_polizas; campo: char);
+procedure modificar_registro_pol (var Reg: t_reg_polizas; campo: char ; var p:t_pila);
 var
   marca,modelo,cobertura:shortstring;
   ano:cardinal;
@@ -843,20 +821,22 @@ begin
     end;
     calcular_valores_pol(reg);
     clrscr;
+    apilar(p,reg);
     mostrar_registro_pol(reg);
 end;
-procedure no_confirmar_pol (var r:t_reg_polizas;var vc:boolean);
+procedure no_confirmar_pol (var r:t_reg_polizas;var vc:boolean ; var p:t_pila);
 var
   resp:char;
   campo:char;
-  vc_aux:Boolean;
+  vc_aux,vc2:Boolean;
 begin
  vc_aux:=false;
 repeat
+  vc2:=false; //simplemente sirve como control si la pila esta o no vacia, en cada iteracion se reinicia.
   gotoxy(50,22);
   write('                                   ');
   gotoxy(50,22);
-  Writeln('¿Desea Modificar datos?');
+  Writeln('Ingrese una opcion');
   gotoxy(50,23);
   write('                                   ');
   gotoxy(50,23);
@@ -865,6 +845,14 @@ repeat
   write('                                   ');
   gotoxy(50,24);
   Write('1: Modificar');
+  if not pila_vacia(p) then
+    begin
+      vc2:=True;
+      gotoxy(50,25);
+      write('                                   ');
+      gotoxy(50,25);
+      Write('2: Deshacer cambios');
+    end;
   Resp:=readkey;
   Case Resp of
   '0': begin
@@ -874,25 +862,29 @@ repeat
        end;
   '1':begin
         clrscr;
-        modificar_registro_pol(r,campo);
+        modificar_registro_pol(r,campo,p);
         clrscr;
         mostrar_registro_pol(r);
         vc_aux:=True;
       end;
-  else
+  '2':
     begin
-      textbackground(red);
-      gotoxy(36,26);
-      writeln('OPCION SELECCIONADA INVALIDA. PULSE UNA TECLA PARA VOLVER A INGRESAR.');
-      readkey();
-      normvideo;
-      gotoxy(36,26);
-      write('                                                                             ');
-    end;
+      if vc2 = True then
+          begin
+            clrscr;
+            desapilar(p,r);
+            mostrar_registro_pol(r);
+            vc_aux:=True;
+          end
+        else
+          mensaje_opcion_invalida_sin_clrscr(36,27);
+    end
+  else
+     mensaje_opcion_invalida_sin_clrscr(36,27);
   end;
 until vc_aux =true;
 end;
-procedure Confirmar_pol(var r:t_reg_polizas; var confirmar:boolean);
+procedure Confirmar_pol(var r:t_reg_polizas; var confirmar:boolean; var p:t_pila);
 Var resp:char;
     vc:boolean;
 begin
@@ -908,7 +900,7 @@ repeat
   resp:=readkey;
   case resp of
     '0':Begin
-          no_confirmar_pol(r,vc);
+          no_confirmar_pol(r,vc,p);
         end;
     '1':begin
           vc:=true;

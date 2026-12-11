@@ -1,14 +1,14 @@
 unit Menu_Polizas;
 interface
 uses
-  ARCHIVO_POLIZAS,archivo_clientes,validaciones,u_clientes,u_polizas,crt,u_arbol,gestion_experiencia_usuario;
+  ARCHIVO_POLIZAS,archivo_clientes,validaciones,u_clientes,u_polizas,crt,u_arbol,gestion_experiencia_usuario,unit_pila_pol;
 const
   ruta_polizas='arch_polizas.dat';
 procedure menu_poliza (var arch_polizas:t_archivo_polizas;var arch_clientes:t_archivo_clientes;var arbol_poliza_patente,arbol_clientes_dni:T_PUNT_ARBOL);
-procedure menu_poliza_encontrado (var arch_polizas:t_archivo_polizas ; var pos:longint);
-procedure menu_poliza_no_encontrado(var arch_polizas:t_archivo_polizas;dni1:string;patente_1:string;var arbol_poliza_patente:T_PUNT_ARBOL);
+procedure menu_poliza_encontrado (var arch_polizas:t_archivo_polizas ; var pos:longint; var p:t_pila);
+procedure menu_poliza_no_encontrado(var arch_polizas:t_archivo_polizas;dni1:string;patente_1:string;var arbol_poliza_patente:T_PUNT_ARBOL ; var p:t_pila);
 implementation
-procedure menu_poliza_encontrado (var arch_polizas:t_archivo_polizas ; var pos:longint);
+procedure menu_poliza_encontrado (var arch_polizas:t_archivo_polizas ; var pos:longint ; var p:t_pila);
 var
   registro_polizas : t_reg_polizas;
   VC,confirmar:boolean;
@@ -73,8 +73,8 @@ begin
                begin
                  vc:=true;
                  clrscr;
-                 modificar_registro_pol(registro_polizas,campo);
-                 confirmar_pol(registro_polizas,confirmar);
+                 modificar_registro_pol(registro_polizas,campo,p);
+                 confirmar_pol(registro_polizas,confirmar,p);
                  if confirmar then
                    guardar_registro_pol(arch_polizas,pos,registro_polizas);
                  end
@@ -85,7 +85,7 @@ begin
 end;
 end;
 {MENU NO ENCONTRADO}
-procedure menu_poliza_no_encontrado(var arch_polizas:t_archivo_polizas;dni1:string;patente_1:string;var arbol_poliza_patente:T_PUNT_ARBOL);
+procedure menu_poliza_no_encontrado(var arch_polizas:t_archivo_polizas;dni1:string;patente_1:string;var arbol_poliza_patente:T_PUNT_ARBOL ; var p:t_pila);
 var
   registro_polizas:t_reg_polizas;
   VC,confirmar:boolean;
@@ -113,7 +113,7 @@ begin
             carga_registro_pol(registro_polizas,dni1,patente_1,pos);
             clrscr;
             mostrar_registro_pol(registro_polizas);
-            Confirmar_pol(registro_polizas,confirmar);
+            Confirmar_pol(registro_polizas,confirmar,p);
             if confirmar then
               begin
                  guardar_registro_pol(arch_polizas,pos,registro_polizas);
@@ -132,7 +132,9 @@ var
   patente:string;
   es_valido:boolean;
   aux:t_reg_polizas;
+  p:t_pila;
 begin
+  crear_pila(p);
   mensaje_cliente_encontrado;
   ingresar_validar_patente(patente);
   busqueda_patente(arch_polizas,patente,pos);
@@ -140,7 +142,7 @@ begin
     begin
       leer_dato_pol(arch_polizas,pos,aux);
       if aux.dni = dni then
-        menu_poliza_encontrado(arch_polizas,pos)
+        menu_poliza_encontrado(arch_polizas,pos,p)
       else
         begin
           textbackground(red);
@@ -152,7 +154,7 @@ begin
         end;
     end
   else
-    menu_poliza_no_encontrado(arch_polizas,dni,patente,arbol_poliza_patente);
+    menu_poliza_no_encontrado(arch_polizas,dni,patente,arbol_poliza_patente,p);
 end;
 {MENU POLIZA PRINCIPAL}
 procedure menu_poliza (var arch_polizas:t_archivo_polizas; var arch_clientes:t_archivo_clientes;var arbol_poliza_patente,arbol_clientes_dni:T_PUNT_ARBOL);

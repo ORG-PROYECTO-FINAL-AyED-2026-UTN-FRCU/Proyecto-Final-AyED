@@ -13,6 +13,8 @@ procedure mensaje_entrada_invalida_sin_clrscr (x,y:byte);
 procedure mensaje_continuar_menu;
 procedure mensaje_y_cambio_estado_cliente (var r:t_reg_clientes);
 procedure mostrar_estado_cliente (estado:boolean);
+procedure mensaje_poliza_no_encontrada;
+procedure mensaje_patente_no_encontrada;
 implementation
 procedure mensaje_cliente_encontrado;
 begin
@@ -124,6 +126,26 @@ begin
       writeln('INACTIVO');
     end;
   normvideo;
+end;
+procedure mensaje_poliza_no_encontrada;
+begin
+  clrscr;
+  textbackground(green);
+  gotoxy(35,16);
+  write('LA POLIZA INGRESADA NO SE ENCUENTRA EN EL SISTEMA');
+  readkey;
+  normvideo;
+  clrscr;
+end;
+procedure mensaje_patente_no_encontrada;
+begin
+  clrscr;
+  textbackground(green);
+  gotoxy(35,16);
+  write('LA PATENTE INGRESADA NO SE ENCUENTRA EN EL SISTEMA');
+  readkey;
+  normvideo;
+  clrscr;
 end;
 end.
 
