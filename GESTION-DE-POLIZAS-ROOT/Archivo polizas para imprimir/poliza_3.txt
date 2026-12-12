@@ -1,0 +1,19 @@
+==================================================
+              COMPROBANTE DE POLIZA               
+==================================================
+Poliza           : 3
+DNI              : 57255539
+Nombre           : Santiago
+Apellido         : Rameau
+Marca            : Ford
+Modelo           : KA
+Ano del vehiculo: 2020
+Fecha de carga   : 5/2/2025
+Patente          : AAA000
+Suma asegurada   : $12000.00
+Cobertura        : RC
+Vigencia desde   : 1/3/2025
+Vigencia hasta   : 1/3/2026
+Valor de cuota   : $1440.00
+Estado           : ACTIVO
+==================================================

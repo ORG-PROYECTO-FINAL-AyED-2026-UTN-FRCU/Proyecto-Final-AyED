@@ -21,6 +21,7 @@ type
     celular : string[15];
     email : string[30];
     estado : boolean;
+    cant_polizas_activas:byte;
   end;
   t_archivo_clientes = file of t_reg_clientes;
 implementation

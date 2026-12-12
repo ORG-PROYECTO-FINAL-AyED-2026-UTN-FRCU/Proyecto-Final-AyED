@@ -5,20 +5,21 @@ uses
 const
   ruta_polizas='arch_polizas.dat';
 procedure menu_poliza (var arch_polizas:t_archivo_polizas;var arch_clientes:t_archivo_clientes;var arbol_poliza_patente,arbol_clientes_dni:T_PUNT_ARBOL);
-procedure menu_poliza_encontrado (var arch_polizas:t_archivo_polizas ; var pos:longint; var p:t_pila);
-procedure menu_poliza_no_encontrado(var arch_polizas:t_archivo_polizas;dni1:string;patente_1:string;var arbol_poliza_patente:T_PUNT_ARBOL ; var p:t_pila);
+procedure menu_poliza_encontrado (var arch_polizas:t_archivo_polizas;var arch_clientes:t_archivo_clientes; var pos_poliza,pos_cliente:longint; var p:t_pila);
+procedure menu_poliza_no_encontrado(var arch_polizas:t_archivo_polizas;var arch_clientes:t_archivo_clientes; dni1:string;patente_1:string;var arbol_poliza_patente:T_PUNT_ARBOL ; var p:t_pila;var pos_cliente:longint);
 implementation
-procedure menu_poliza_encontrado (var arch_polizas:t_archivo_polizas ; var pos:longint ; var p:t_pila);
+procedure menu_poliza_encontrado (var arch_polizas:t_archivo_polizas;var arch_clientes:t_archivo_clientes; var pos_poliza,pos_cliente:longint; var p:t_pila);
 var
   registro_polizas : t_reg_polizas;
   VC,confirmar:boolean;
   respuesta:char;
   campo:char;
   reg_arbol:T_DATO_ARBOL;
+  reg_clientes:t_reg_clientes;
 begin
   campo:=' ';
   clrscr;
-  leer_dato_pol(arch_polizas,pos,registro_polizas);
+  leer_dato_pol(arch_polizas,pos_poliza,registro_polizas);
   mostrar_registro_pol(registro_polizas);
   textbackground(Blue);
   gotoxy(35,22);
@@ -52,20 +53,26 @@ begin
             clrscr;
             textbackground(green);
             gotoxy(30,14);
+            leer_dato(arch_clientes,pos_cliente,reg_clientes);
             if registro_polizas.estado = true then
               begin
+                dec(reg_clientes.cant_polizas_activas);
+                if reg_clientes.cant_polizas_activas=0 then
+                  reg_clientes.estado:=false;
                 registro_polizas.estado:=False;
                 writeln('POLIZA DADA DE BAJA CORRECTAMENTE. PULSE UNA TECLA PARA CONTINUAR');
                 readkey;
               end
             else
               begin
+                inc(reg_clientes.cant_polizas_activas);
                 registro_polizas.estado:=True;
                 writeln('POLIZA DADA DE ALTA CORRECTAMENTE. PULSE UNA TECLA PARA CONTINUAR');
                 readkey;
               end;
+               guardar_registro(arch_clientes,pos_cliente,reg_clientes);
               normvideo;
-              guardar_registro_pol(arch_polizas,pos,registro_polizas);
+              guardar_registro_pol(arch_polizas,pos_poliza,registro_polizas);
               clrscr;
            end;
       '2': begin
@@ -76,7 +83,7 @@ begin
                  modificar_registro_pol(registro_polizas,campo,p);
                  confirmar_pol(registro_polizas,confirmar,p);
                  if confirmar then
-                   guardar_registro_pol(arch_polizas,pos,registro_polizas);
+                   guardar_registro_pol(arch_polizas,pos_poliza,registro_polizas);
                  end
       else
         mensaje_opcion_invalida_con_clrscr(35,10);
@@ -85,13 +92,14 @@ begin
 end;
 end;
 {MENU NO ENCONTRADO}
-procedure menu_poliza_no_encontrado(var arch_polizas:t_archivo_polizas;dni1:string;patente_1:string;var arbol_poliza_patente:T_PUNT_ARBOL ; var p:t_pila);
+procedure menu_poliza_no_encontrado(var arch_polizas:t_archivo_polizas;var arch_clientes:t_archivo_clientes; dni1:string;patente_1:string;var arbol_poliza_patente:T_PUNT_ARBOL ; var p:t_pila;var pos_cliente:longint);
 var
   registro_polizas:t_reg_polizas;
   VC,confirmar:boolean;
   respuesta:char;
   pos:integer;
 dato_arbol1:t_dato_arbol;
+reg_clientes:t_reg_clientes;
 begin
   vc:=false;
   while vc=false do
@@ -120,6 +128,9 @@ begin
                  dato_arbol1.clave:=registro_polizas.patente;
                  dato_arbol1.pos_arch:=pos;
                  Agregar(arbol_poliza_patente,dato_arbol1);
+                 leer_dato(arch_clientes,pos_cliente,reg_clientes);
+                 inc(reg_clientes.cant_polizas_activas);
+                 guardar_registro(arch_clientes,pos_cliente,reg_clientes);
               end;
           end
         else
@@ -127,22 +138,23 @@ begin
   end;
 end;
 
-procedure menu_patente(var arch_polizas:t_archivo_polizas; dni:string; pos:longint;var arbol_poliza_patente:T_PUNT_ARBOL);
+procedure menu_patente(var arch_polizas:t_archivo_polizas;var arch_clientes:t_archivo_clientes; dni:string; pos_cliente:longint;var arbol_poliza_patente:T_PUNT_ARBOL);
 var
   patente:string;
   es_valido:boolean;
   aux:t_reg_polizas;
   p:t_pila;
+  pos_poliza:longint;
 begin
   crear_pila(p);
   mensaje_cliente_encontrado;
   ingresar_validar_patente(patente);
-  busqueda_patente(arch_polizas,patente,pos);
-  if pos <> -1 then
+  busqueda_patente(arch_polizas,patente,pos_poliza);
+  if pos_poliza <> -1 then
     begin
-      leer_dato_pol(arch_polizas,pos,aux);
+      leer_dato_pol(arch_polizas,pos_poliza,aux);
       if aux.dni = dni then
-        menu_poliza_encontrado(arch_polizas,pos,p)
+        menu_poliza_encontrado(arch_polizas,arch_clientes,pos_poliza,pos_cliente,p)
       else
         begin
           textbackground(red);
@@ -154,7 +166,7 @@ begin
         end;
     end
   else
-    menu_poliza_no_encontrado(arch_polizas,dni,patente,arbol_poliza_patente,p);
+    menu_poliza_no_encontrado(arch_polizas,arch_clientes,dni,patente,arbol_poliza_patente,p,pos_cliente);
 end;
 {MENU POLIZA PRINCIPAL}
 procedure menu_poliza (var arch_polizas:t_archivo_polizas; var arch_clientes:t_archivo_clientes;var arbol_poliza_patente,arbol_clientes_dni:T_PUNT_ARBOL);
@@ -191,7 +203,7 @@ if es_valido_dni = True then                    // este if filtra si el usuario 
             normvideo;
           end
         else
-          menu_patente(arch_polizas,dni,pos,arbol_poliza_patente);
+          menu_patente(arch_polizas,arch_clientes,dni,dato_arbol.pos_arch,arbol_poliza_patente);
       end;
   end;
 end;

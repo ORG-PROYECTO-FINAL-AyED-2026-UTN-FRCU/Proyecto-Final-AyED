@@ -1,0 +1,19 @@
+==================================================
+              COMPROBANTE DE POLIZA               
+==================================================
+Poliza           : 9
+DNI              : 76762121
+Nombre           : rocio
+Apellido         : solari
+Marca            : Ford
+Modelo           : FOCUS
+Ano del vehiculo: 2022
+Fecha de carga   : 4/3/2022
+Patente          : FFF321
+Suma asegurada   : $23000.00
+Cobertura        : RC
+Vigencia desde   : 4/3/2022
+Vigencia hasta   : 4/3/2023
+Valor de cuota   : $2760.00
+Estado           : INACTIVO
+==================================================

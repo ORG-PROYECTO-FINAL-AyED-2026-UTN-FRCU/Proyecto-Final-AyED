@@ -1,0 +1,19 @@
+==================================================
+              COMPROBANTE DE POLIZA               
+==================================================
+Poliza           : 2
+DNI              : 47521438
+Nombre           : Brian
+Apellido         : Girolami
+Marca            : Volkswagen
+Modelo           : GOLF
+Ano del vehiculo: 2021
+Fecha de carga   : 9/12/2026
+Patente          : CAR912
+Suma asegurada   : $22500.00
+Cobertura        : RC
+Vigencia desde   : 11/12/2026
+Vigencia hasta   : 11/12/2027
+Valor de cuota   : $2700.00
+Estado           : ACTIVO
+==================================================

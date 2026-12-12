@@ -398,6 +398,7 @@ begin
       ingresar_validar_celular(celular,1);
       Ingresar_mail(email,1);
       estado:=True;
+      cant_polizas_activas:=0;
      end;
   end;
 procedure busqueda_dni (var a:t_archivo_clientes ; buscado : string; var pos:longint);
