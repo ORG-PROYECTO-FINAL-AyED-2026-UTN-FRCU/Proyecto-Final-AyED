@@ -2,7 +2,7 @@ unit u_polizas;
 interface
 {$codepage UTF8}
 uses
-  Classes, SysUtils,ARCHIVO_POLIZAS,validaciones,crt,TABLAS_PROYECTO_FINAL, u_clientes,gestion_experiencia_usuario,unit_pila_pol;
+  Classes, SysUtils,ARCHIVO_POLIZAS,validaciones,crt,TABLAS_PROYECTO_FINAL, u_clientes,gestion_experiencia_usuario,unit_pila_pol,ARCHIVO_CLIENTES;
 const
   ruta_polizas='arch_polizas.dat';
 procedure abrir_crear_pol (var a:t_archivo_polizas);
@@ -25,12 +25,13 @@ procedure ingresar_validar_fecha_completo_pol(var reg: reg_fecha1; opc: BYTE; op
 procedure ingresar_validar_patente(var patente:string);
 procedure ingresar_validar_poliza(var poliza:string);
 procedure ingresar_cobertura (var COBERTURA:shortstring);
-procedure busqueda_patente (var a: t_archivo_polizas; patente_buscada:string; var pos: longint);
+procedure busqueda_patente (var a: t_archivo_polizas; patente_buscada:string; var pos: longint;var enc_activo:boolean);
 procedure busqueda_poliza (var a: t_archivo_polizas; poliza:integer; var pos: longint;var enc:boolean);
 procedure calcular_valores_pol (var r:t_reg_polizas);
 procedure Confirmar_pol(var r:t_reg_polizas; var confirmar:boolean;var p:t_pila);
 procedure modificar_registro_pol (var Reg: t_reg_polizas; campo: char ; var p:t_pila);
 procedure dar_baja_polizas_de_un_cliente (var a:t_archivo_polizas ; dni:string);
+procedure alta_baja_poliza_encontrada(var arch_polizas:t_archivo_polizas;var arch_clientes:t_archivo_clientes ;var registro_polizas:t_reg_polizas;var reg_clientes:t_reg_clientes;pos_cliente,pos_poliza:cardinal;var p:t_pila);
 implementation
 Procedure abrir_crear_pol(var a:t_archivo_polizas);
 begin
@@ -338,22 +339,25 @@ begin
   until es_valido;
 end;
 {BUSQUEDA}
-procedure busqueda_patente (var a: t_archivo_polizas; patente_buscada:string; var pos: longint);
+procedure busqueda_patente (var a: t_archivo_polizas; patente_buscada:string; var pos: longint;var enc_activo:boolean);
 var
   i: cardinal;
   encontrado: boolean;
   leido: t_reg_polizas;
 begin
-  encontrado := false;
   i := 0;
   pos := -1;
-  while (i < filesize(a)) and not encontrado do
+  enc_activo:=false;
+  while (i < filesize(a)) and (not enc_activo) do
   begin
     leer_dato_pol(a, i, leido);
     if leido.patente = patente_buscada then
     begin
-      encontrado := true;
       pos := i;
+      if leido.estado then
+        enc_activo:=true
+        else
+          i:=i+1;
     end
     else
       i := i + 1;
@@ -816,7 +820,7 @@ begin
         end;
     '4': begin
          ingresar_validar_FVD(reg.fecha_carga,reg.vigencia_desde,reg.ano_vehiculo);
-           ingreso_automatico_vig_hasta(reg.vigencia_hasta,reg.vigencia_desde);
+         ingreso_automatico_vig_hasta(reg.vigencia_hasta,reg.vigencia_desde);
          end;
      '5': begin
            ingresar_validar_fecha_carga(reg.fecha_carga,reg.vigencia_desde,reg.ano_vehiculo);
@@ -926,5 +930,53 @@ repeat
   end;
 until vc;
 end;
+procedure alta_baja_poliza_encontrada(var arch_polizas:t_archivo_polizas;var arch_clientes:t_archivo_clientes ;var registro_polizas:t_reg_polizas;var reg_clientes:t_reg_clientes;pos_cliente,pos_poliza:cardinal;var p:t_pila);
+     var
+         vc,confirmar:boolean;
+         resp:char;
+         campo:char;
+         pos_pol_nueva:longint;
+
+          begin
+          pos_pol_nueva:=filesize(arch_polizas);//para crear la poliza nueva
+          vc:=false;
+            if registro_polizas.estado then
+              begin
+                dec(reg_clientes.cant_polizas_activas);
+                if reg_clientes.cant_polizas_activas=0 then
+                  reg_clientes.estado:=false;
+                registro_polizas.estado:=False;
+                textbackground(green);
+                guardar_registro(arch_clientes,pos_cliente,reg_clientes);                   //quedan las posiciones viejas de los archivos, por que se modifica sobre los archivos existentes el campo estado;
+                guardar_registro_pol(arch_polizas,pos_poliza,registro_polizas);
+                gotoxy(30,14);
+                writeln('POLIZA DADA DE BAJA CORRECTAMENTE. PULSE UNA TECLA PARA CONTINUAR');
+                readkey;
+                NormVideo;
+              end
+            else
+              begin                                                                                    //aca entra si se quiere dar de alta y ya tenemos los datos del vehiculo cargados;
+                inc(reg_clientes.cant_polizas_activas);
+                registro_polizas.estado:=True;
+                registro_polizas.numero_poliza:=pos_pol_nueva+1;
+                      begin
+                        clrscr;
+                        gotoxy(40,8);
+                        textcolor(blue);
+                        write('INGRESE LA NUEVA FECHA DE VIGENCIA DESDE: ');
+                        normvideo;
+                        ingresar_validar_FVD(registro_polizas.fecha_carga,registro_polizas.vigencia_desde,registro_polizas.ano_vehiculo);
+                        ingreso_automatico_vig_hasta(registro_polizas.vigencia_hasta,registro_polizas.vigencia_desde);
+                        clrscr;
+                        mostrar_registro_pol(registro_polizas);
+                        confirmar_pol(registro_polizas,confirmar,p);
+                        if confirmar then
+                           guardar_registro_pol(arch_polizas,pos_pol_nueva,registro_polizas);
+                        vc:=true;
+                        end;
+
+              end;
+              clrscr;
+          end;
 end.
 
