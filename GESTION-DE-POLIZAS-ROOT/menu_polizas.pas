@@ -49,7 +49,8 @@ begin
             leer_dato(arch_clientes,pos_cliente,reg_clientes);
             alta_baja_poliza_encontrada(arch_polizas,arch_clientes,registro_polizas,reg_clientes,pos_cliente,pos_poliza,p);
            end;
-      '2': begin
+      '2':
+        begin
              if registro_polizas.estado = true then
                begin
                  vc:=true;
@@ -59,9 +60,17 @@ begin
                  if confirmar then
                    guardar_registro_pol(arch_polizas,pos_poliza,registro_polizas);
                  end
-      else
-        mensaje_opcion_invalida_con_clrscr(35,10);
+            else
+               begin
+                 mensaje_opcion_invalida_con_clrscr(35,10);
+                 mostrar_registro_pol(registro_polizas);
+               end;
       end;
+      else
+        begin
+        mensaje_opcion_invalida_con_clrscr(35,10);
+        mostrar_registro_pol(registro_polizas);
+        end;
     end;
 end;
 end;
