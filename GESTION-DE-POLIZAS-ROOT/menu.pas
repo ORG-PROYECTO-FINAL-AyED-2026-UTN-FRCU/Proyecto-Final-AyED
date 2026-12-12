@@ -60,26 +60,20 @@ begin
   mensaje_cliente_encontrado;
   leer_dato(arch_clientes,pos,registro_clientes);
   mostrar_registro(registro_clientes);
-  textbackground(Blue);
-  gotoxy(35,18);
-  writeln('PRESIONE UNA TECLA PARA CONTINUAR');
-  readkey;
-  normvideo;
-  clrscr;
   vc:=false;
   while vc=false do
     begin
-      gotoxy(35,8);
+      gotoxy(35,20);
       writeln('0: VOLVER');
-      gotoxy(35,9);
+      gotoxy(35,21);
       if registro_clientes.estado = true then
         begin
           writeln('1: DAR DE BAJA');
-          gotoxy(35,10);
+          gotoxy(35,22);
           writeln('2: MODIFICAR');
         end
       else
-        writeln('1: DAR DE ALTA');
+        writeln('1: REACTIVAR CLIENTE');
       respuesta:=readkey;
       case respuesta of
       '0': begin

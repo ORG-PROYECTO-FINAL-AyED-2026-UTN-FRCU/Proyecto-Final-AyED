@@ -47,7 +47,9 @@ begin
     gotoxy(52,4);
     writeln('POLIZAS VENDIDAS');
     writeln('              DESDE: ',fvd.dia,'/',fvd.mes,'/',fvd.ano,'                                                       HASTA:',FVDH.dia,'/',FVDH.mes,'/',FVDH.ano);
-    write('------------------------------------------------------------------------------------------------------------------------')
+    writeln('------------------------------------------------------------------------------------------------------------------------');
+    gotoxy(52,7);
+    write('TIPO DE COBERTURA:');
 end;
 
 procedure mostrar_polizas_distribucion_FVD(var ap:t_archivo_polizas;FVD,FVDH:reg_fecha1);
@@ -66,11 +68,11 @@ begin
       5:tipo:='TERCERO COMPLETO';
       end;
       busqueda_polizas_entre_fechas(ap,fvd,fvdh,i,cant_polizas);
-      gotoxy(38,8+i);
-      write('Polizas vendidas ', tipo,': ',cant_polizas);
+      gotoxy(52,8+i);
+      write(tipo,': ',cant_polizas);
     end;
     textbackground(blue);
-    gotoxy(42,16);
+    gotoxy(52,16);
     write('Pulse una tecla para continuar');
     normvideo;
     readkey();
@@ -148,7 +150,7 @@ begin
   porcentaje:=calculo_porcentaje(ap,ano);
   clrscr;
   gotoxy(7,15);
-  write('La cantidad de polizas vigentes de vehiculos fabricados en ',ano,' sobre el total de polizas vigentes es: ');
+  write('La cantidad de polizas vigentes de vehiculos patentados en ',ano,' sobre el total de polizas vigentes es: ');
   textcolor(green);
   writeln(porcentaje:0:2,'%');
   normvideo;
@@ -340,7 +342,7 @@ begin
       gotoxy(35,10);
       writeln('0: VOLVER');
       gotoxy(35,12);
-      writeln('1: DISTRIBUCION(FECHA DE VIGENCIA DESDE)');
+      writeln('1: DISTRIBUCION DE POLIZAS EMITIDAS ENTRE DOS FECHAS(FECHA DE VIGENCIA DESDE)');
       gotoxy(35,14);
       writeln('2: PORCENTAJE DE LA CARTERA DE POLIZAS VIGENTES');
       gotoxy(35,16);

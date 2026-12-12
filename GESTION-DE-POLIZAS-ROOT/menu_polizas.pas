@@ -176,6 +176,8 @@ var
   aux:t_reg_polizas;
   p:t_pila;
   pos_poliza:longint;
+  tam_antes:longint;
+  dato:T_DATO_ARBOL;
 begin
   crear_pila(p);
   mensaje_cliente_encontrado;
@@ -183,6 +185,7 @@ begin
   busqueda_patente(arch_polizas,patente,pos_poliza,enc_activo);
   if pos_poliza <> -1 then
     begin
+      tam_antes:=filesize(arch_polizas);
       leer_dato_pol(arch_polizas,pos_poliza,aux);
       if (aux.dni = dni) then
         menu_poliza_encontrado(arch_polizas,arch_clientes,pos_poliza,pos_cliente,p)
@@ -197,6 +200,14 @@ begin
           readkey;
           normvideo;
           clrscr;
+        end;
+      if filesize(arch_polizas) > tam_antes then     //actualiza el arbol de patentes
+        begin
+          dato.clave:=patente;
+          dato.pos_arch:=pos_poliza;
+          suprime(arbol_poliza_patente,dato);
+          dato.pos_arch:=tam_antes;
+          Agregar(arbol_poliza_patente,dato);
         end;
     end
   else

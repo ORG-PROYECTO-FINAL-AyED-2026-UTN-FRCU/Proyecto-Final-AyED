@@ -105,7 +105,7 @@ begin
   else
     begin
       r.estado:=True;
-      writeln('CLIENTE DADO DE ALTA CORRECTAMENTE. PULSE UNA TECLA PARA CONTINUAR');
+      writeln('CLIENTE REACTIVADO CORRECTAMENTE. PULSE UNA TECLA PARA CONTINUAR');
       readkey;
     end;
   normvideo;

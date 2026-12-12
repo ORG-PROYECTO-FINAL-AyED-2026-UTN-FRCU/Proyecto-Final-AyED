@@ -145,6 +145,22 @@ begin
     write('VALOR VEHICULO: $', r.suma_asegurada:0:2);
     gotoxy(x,y+10);
     write('CUOTA: $', r.valor_cuota:0:2);
+    gotoxy(x,y+11);
+    if r.estado = true then
+         begin
+              write('Estado: ');
+              textcolor(green);
+              writeln('ACTIVO');
+           textcolor(lightgray);
+         end
+      else
+          begin
+               write('Estado: ');
+               textcolor(red);
+               writeln('INACTIVO');
+               textcolor(lightgray);
+          end;
+
 end;
 procedure mostrar_polizas(var a:t_archivo_polizas ; dni:string; reg:t_reg_clientes);
 var
@@ -153,7 +169,7 @@ var
   ctt:integer;
 begin
   x:=1;              // X e Y sera para ubicar el gotoxy al mostrar
-  y:=6;
+  y:=5;
   ctt:=0;
   tam:=filesize(a);
   for i:= 0 to tam-1 do
@@ -167,8 +183,8 @@ begin
           if x = 121 then
             begin
               x:=1;
-              if y = 6 then
-                y:=19
+              if y = 5 then
+                y:=18
               else
                 y:=6;
             end;

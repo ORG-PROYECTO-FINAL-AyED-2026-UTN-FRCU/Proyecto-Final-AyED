@@ -141,22 +141,35 @@ procedure CARGAR_ARBOL_CLIENTES_DNI(VAR RAIZ:T_PUNT_ARBOL;var archivo:t_archivo_
                   end;
             end;
 procedure CARGAR_ARBOL_POLIZAS_PATENTE(VAR RAIZ:T_PUNT_ARBOL;var archivo_polizas:t_archivo_polizas);
-          var
-                  i:integer;
-                  tam:integer;
-                  dato_salida:t_reg_polizas;
-                  dato_arbol:t_dato_arbol;
-                  begin
-                  CREAR_ARBOL(raiz);
-                    tam:=filesize(archivo_polizas);
-                    for i:=0 to tam-1 do
-                        begin
-                          leer_dato_pol(archivo_polizas,i,dato_salida);
-                          dato_arbol.clave:=dato_salida.patente;
-                          dato_arbol.pos_arch:=i;
-                          AGREGAR(raiz,dato_arbol);
-                        end;
-                  end;
+var
+  i,tam:integer;
+  dato_salida:t_reg_polizas;
+  dato_arbol:t_dato_arbol;
+begin
+  CREAR_ARBOL(raiz);
+  tam:=filesize(archivo_polizas);
+  // 1) las activas
+  for i:=0 to tam-1 do
+    begin
+      leer_dato_pol(archivo_polizas,i,dato_salida);
+      if dato_salida.estado then
+        begin
+          dato_arbol.clave:=dato_salida.patente;
+          dato_arbol.pos_arch:=i;
+          AGREGAR(raiz,dato_arbol);
+        end;
+    end;                                                         // las dadas de baja, de la más nueva a la más vieja
+  for i:=tam-1 downto 0 do
+    begin
+      leer_dato_pol(archivo_polizas,i,dato_salida);
+      if not dato_salida.estado then
+        begin
+          dato_arbol.clave:=dato_salida.patente;
+          dato_arbol.pos_arch:=i;
+          AGREGAR(raiz,dato_arbol);
+        end;
+    end;
+end;
 
 procedure CARGAR_ARBOL_CLIENTES(VAR RAIZ:T_PUNT_ARBOL;var archivo:t_archivo_clientes);
           var

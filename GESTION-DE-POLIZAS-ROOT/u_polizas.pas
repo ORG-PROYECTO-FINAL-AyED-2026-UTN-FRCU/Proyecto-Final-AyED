@@ -711,7 +711,7 @@ var
   i:word;
   aux:t_reg_polizas;
 begin
-  for i:= 1 to filesize(a)-1 do
+  for i:=0 to filesize(a)-1 do
     begin
       leer_dato_pol(a,i,aux);
       if aux.dni = dni then
@@ -971,7 +971,10 @@ procedure alta_baja_poliza_encontrada(var arch_polizas:t_archivo_polizas;var arc
                         mostrar_registro_pol(registro_polizas);
                         confirmar_pol(registro_polizas,confirmar,p);
                         if confirmar then
+                          begin
                            guardar_registro_pol(arch_polizas,pos_pol_nueva,registro_polizas);
+                           guardar_registro(arch_clientes,pos_cliente,reg_clientes);
+                          end;
                         vc:=true;
                         end;
 
