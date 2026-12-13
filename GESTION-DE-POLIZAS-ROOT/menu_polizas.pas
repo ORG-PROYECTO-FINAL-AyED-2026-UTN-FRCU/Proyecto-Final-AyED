@@ -102,8 +102,6 @@ begin
       gotoxy(35,26);
         begin
           writeln('1: DAR DE ALTA');
-          //gotoxy(35,27);
-          //writeln('2: MODIFICAR');
         end;
       respuesta:=readkey;
       case respuesta of
@@ -117,15 +115,6 @@ begin
                 clrscr;
                 alta_baja_poliza_encontrada(arch_polizas,arch_clientes,registro_polizas,reg_clientes,pos_cliente,pos_poliza,p);
                end;
-          //'2':
-          //  begin
-          //      clrscr;
-          //      modificar_registro_pol(registro_polizas,campo,p);
-          //      confirmar_pol(registro_polizas,confirmar,p);                       //creo que no es necesario, por que una vez que la das  de alta te deja modificar
-          //      clrscr;                                                            //esto lo pense para modificarla antes de darla de alta, pero en caso de querer modificar
-                                                                                     //se puede modificar una vez que entras a la parte de dar de alta, cuando te pide la confirmacion
-          //  end;
-
             else
               mensaje_opcion_invalida_con_clrscr(35,10);
         end;
