@@ -1,0 +1,19 @@
+==================================================
+              COMPROBANTE DE POLIZA               
+==================================================
+Poliza           : 1
+DNI              : 47521429
+Nombre           : santiago
+Apellido         : gareis
+Marca            : Chevrolet
+Modelo           : CORSA
+Ano del vehiculo: 2025
+Fecha de carga   : 2/2/2025
+Patente          : SS222SS
+Suma asegurada   : $10500.00
+Cobertura        : TR
+Vigencia desde   : 2/2/2025
+Vigencia hasta   : 2/2/2026
+Valor de cuota   : $1785.00
+Estado           : INACTIVO
+==================================================

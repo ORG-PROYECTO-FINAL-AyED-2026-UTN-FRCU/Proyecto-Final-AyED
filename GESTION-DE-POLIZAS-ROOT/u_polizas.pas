@@ -933,12 +933,10 @@ end;
 procedure alta_baja_poliza_encontrada(var arch_polizas:t_archivo_polizas;var arch_clientes:t_archivo_clientes ;var registro_polizas:t_reg_polizas;var reg_clientes:t_reg_clientes;pos_cliente,pos_poliza:cardinal;var p:t_pila);
      var
          vc,confirmar:boolean;
-         resp:char;
-         campo:char;
+         resp,resp2,campo:char;
          pos_pol_nueva:longint;
-
           begin
-          pos_pol_nueva:=filesize(arch_polizas);//para crear la poliza nueva
+          pos_pol_nueva:=filesize(arch_polizas); //para crear la poliza nueva
           vc:=false;
             if registro_polizas.estado then
               begin
@@ -960,7 +958,21 @@ procedure alta_baja_poliza_encontrada(var arch_polizas:t_archivo_polizas;var arc
                 registro_polizas.estado:=True;
                 registro_polizas.numero_poliza:=pos_pol_nueva+1;
                       begin
-                        clrscr;
+                        mostrar_registro_pol(registro_polizas);
+                        gotoxy(35,20);
+                        writeln('                               ');
+                        gotoxy(35,21);
+                        write('¿Desea cambiar de cobertura?');
+                        gotoxy(35,22);
+                        write('1: SI');
+                        gotoxy(35,23);
+                        writeln('2: NO');
+                        resp2:=readkey;
+                        if resp2 = '1' then
+                          begin
+                            Ingresar_cobertura(registro_polizas.cobertura);
+                            calcular_valores_pol(registro_polizas);  //suma asegurada y valor de cuota se calculan ac
+                          end;
                         gotoxy(40,8);
                         textcolor(blue);
                         write('INGRESE LA NUEVA FECHA DE VIGENCIA DESDE: ');
@@ -977,7 +989,6 @@ procedure alta_baja_poliza_encontrada(var arch_polizas:t_archivo_polizas;var arc
                           end;
                         vc:=true;
                         end;
-
               end;
               clrscr;
           end;
