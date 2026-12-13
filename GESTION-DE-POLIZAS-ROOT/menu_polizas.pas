@@ -199,7 +199,7 @@ begin
           normvideo;
           clrscr;
         end;
-      if filesize(arch_polizas) > tam_antes then
+      if filesize(arch_polizas) > tam_antes then     //actualiza el arbol de patentes
         begin
           dato.clave:=patente;
           dato.pos_arch:=pos_poliza;
@@ -223,7 +223,7 @@ var
   dato_arbol:T_DATO_ARBOL;
 begin
 ingresar_dni_opciones(dni,es_valido_dni,res);
-if es_valido_dni = True then
+if es_valido_dni = True then                    // este if filtra si el usuario ingreso 0 (volver) ya que si ingreso un 1, el procedimiento ingresar_dni se va a repetir hasta que ingrese uno valido
   begin
     preorden(arbol_clientes_dni,dni,enc,dato_arbol);
     if not(enc) then
