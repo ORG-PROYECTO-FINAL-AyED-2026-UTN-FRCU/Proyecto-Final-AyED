@@ -116,7 +116,7 @@ begin
       ingresar_validar_fecha_completo_pol(fecha_carga,3,4,ano_vehiculo);
       clrscr;
       ingresar_validar_FVD(fecha_carga, vigencia_desde, ano_vehiculo);
-      ingreso_automatico_vig_hasta(vigencia_hasta,Vigencia_desde);  //se precarga esto
+      ingreso_automatico_vig_hasta(vigencia_hasta,Vigencia_desde);
       estado:=True;
      end;
 end;
@@ -454,12 +454,12 @@ begin
 end;
 
 
-// se precarga la fecha de vigencia hasta para 1 año despues.
+
 procedure ingreso_automatico_vig_hasta(var fecha_hasta,fecha_desde:reg_fecha1);
 begin
      fecha_hasta.dia:= Fecha_desde.dia;
      fecha_hasta.mes:= Fecha_desde.mes ;
-     fecha_hasta.ano:=Fecha_desde.ano +1; // se le suma 1 para que se venza en un año exacto
+     fecha_hasta.ano:=Fecha_desde.ano +1;
 end;
 procedure ingresar_validar_fecha_carga(VAR fecha_carga:reg_fecha1;vigencia_desde:reg_fecha1; ano_vehiculo:cardinal);
 VAR valido:boolean;
@@ -610,7 +610,7 @@ begin
            vc:=validar_rango_fecha(reg.mes, 1, 12);
            if not vc then
              begin
-               gotoxy(35,i+3);                                                             //validar_rango_fecha(reg.ano, 1900, 2049);
+               gotoxy(35,i+3);
                TextBackground(red);
                write('ERROR, MES FUERA DE RANGO PULSE UNA TECLA PARA VOLVER A INGRESAR');
                readkey();
@@ -784,7 +784,7 @@ var
   marca,modelo,cobertura:shortstring;
   ano:cardinal;
 begin
-  apilar(p,reg);     //apila el registro antes de modificarlo
+  apilar(p,reg);
   campo_valido_pol(campo);
   clrscr;
    if campo <> '0' then
